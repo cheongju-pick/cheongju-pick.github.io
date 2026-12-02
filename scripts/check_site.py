@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""정적 검사: 데이터 형식, 중복 id, 링크 도메인, 필수 파일."""
+import json, os, re, sys
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+errors, warnings = [], []
+
+CATS = ("food", "cafe", "bar", "medical", "pharmacy", "mart", "outing", "life")
+REGIONS = ("sangdang", "seowon", "heungdeok", "cheongwon")
+PROVINCES = ("cheongju", "chungbuk", "chungnam", "gyeonggi", "seoul", "gangwon", "jeolla", "gyeongsang", "jeju")
+DEAL_CATS = ("living", "food", "baby", "appliance")
+BUS_GROUPS = ("express", "city", "outer", "call")
+DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def load(name):
+    with open(os.path.join(BASE, "data", name + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+places = load("places")["items"]
+outing = load("outing")["items"]
+deals = load("deals")
+news = load("news")
+meta = load("meta")
+bus = load("bus")
+
+# ── 생활정보 장소 ─────────────────────────────
+ids = set()
+for p in places:
+    for k in ("id", "name", "cat", "region", "addr", "lat", "lng"):
+        if not p.get(k):
+            errors.append(f"{p.get('name', '?')}: {k} 없음")
+    if p["id"] in ids:
+        errors.append(f"중복 id: {p['id']}")
+    ids.add(p["id"])
+    if p["cat"] not in CATS or p["cat"] == "outing":
+        errors.append(f"{p['name']}: 알 수 없는 cat {p['cat']} (outing 은 outing.json)")
+    if p["region"] not in REGIONS:
+        errors.append(f"{p['name']}: 알 수 없는 region {p['region']}")
+    if p["cat"] in ("food", "cafe", "bar") and not p.get("phone"):
+        errors.append(f"{p['name']}: 식당·카페·술집은 전화번호 필요")
+    if p.get("hours"):
+        if set(p["hours"].keys()) != set(DAYS):
+            errors.append(f"{p['name']}: 요일 키가 7개가 아님")
+        for d in DAYS:
+            v = (p.get("hours") or {}).get(d)
+            if v is None:
+                errors.append(f"{p['name']}: {d} 시간 없음")
+                continue
+            if v and (len(v) not in (2, 4) or not re.fullmatch(r"\d{2}:\d{2}", v[0]) or not re.fullmatch(r"\d{2}:\d{2}", v[1])):
+                errors.append(f"{p['name']}: {d} 형식 오류 {v}")
+            if v and len(v) >= 2 and v[0] == v[1]:
+                warnings.append(f"{p['name']}: {d} 오픈과 마감이 같음")
+    if p.get("map") and not p["map"].startswith("http"):
+        warnings.append(f"{p['name']}: 지도 링크가 http로 시작하지 않음")
+    if p.get("province"):
+        errors.append(f"{p['name']}: 생활정보 장소에 province 가 있음 (outing 으로 옮기세요)")
+
+# ── 아이랑·나들이 ─────────────────────────────
+oids = set()
+for p in outing:
+    for k in ("id", "name", "addr"):
+        if not p.get(k):
+            errors.append(f"outing {p.get('name', '?')}: {k} 없음")
+    if p["id"] in oids:
+        errors.append(f"중복 outing id: {p['id']}")
+    oids.add(p["id"])
+    if p.get("cat") != "outing":
+        errors.append(f"outing {p['name']}: cat 이 outing 이 아님")
+    if p.get("province") not in PROVINCES:
+        errors.append(f"outing {p['name']}: 알 수 없는 province {p.get('province')}")
+    if not p.get("lat") or not p.get("lng"):
+        warnings.append(f"outing {p['name']}: 좌표 없음")
+
+# ── 특가 ──────────────────────────────────────
+for key in ("disclosure", "priceNote", "updated", "updatedLabel", "items"):
+    if not deals.get(key):
+        errors.append(f"deals.{key} 없음")
+for it in deals["items"]:
+    if not re.match(r"^https://link\.coupang\.com/a/", it["link"]):
+        errors.append(f"{it['name']}: 쿠팡 파트너스 링크 아님 {it['link']}")
+    if it["price"] >= it["original"]:
+        errors.append(f"{it['name']}: 할인가가 정가보다 큼")
+    if it.get("cat") not in DEAL_CATS:
+        errors.append(f"{it['name']}: 알 수 없는 특가 cat {it.get('cat')}")
+    pct = round((1 - it["price"] / it["original"]) * 100)
+    if abs(pct - it["discount"]) > 2:
+        warnings.append(f"{it['name']}: 표기 할인율 {it['discount']}% vs 계산 {pct}%")
+
+# ── 소식 ──────────────────────────────────────
+for n in news["items"]:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.get("date", "")):
+        errors.append(f"소식 날짜 형식: {n.get('title')}")
+    for k in ("link", "link2"):
+        if n.get(k) and not n[k].startswith("http"):
+            errors.append(f"{n['title']}: {k} 형식 오류")
+
+# ── 버스 ──────────────────────────────────────
+for key in ("updated", "quickLinks", "groups", "items"):
+    if not bus.get(key):
+        errors.append(f"bus.{key} 없음")
+for l in bus.get("quickLinks", []):
+    if not str(l.get("url", "")).startswith("http"):
+        errors.append(f"버스 바로가기 링크 오류: {l.get('label')}")
+group_keys = {g["key"] for g in bus.get("groups", [])}
+for g in bus.get("groups", []):
+    if g["key"] not in BUS_GROUPS:
+        errors.append(f"버스 그룹 키 오류: {g['key']}")
+bno = set()
+for b in bus.get("items", []):
+    if not b.get("no"):
+        errors.append("버스 노선번호 없음")
+    if b["no"] in bno:
+        errors.append(f"버스 노선 중복: {b['no']}")
+    bno.add(b["no"])
+    if b.get("group") not in group_keys:
+        errors.append(f"{b.get('no')}: 버스 group {b.get('group')} 이 groups 에 없음")
+    for k in ("from", "to"):
+        if not b.get(k):
+            errors.append(f"{b.get('no')}: {k} 없음")
+    for k in ("first", "last"):
+        v = b.get(k)
+        if v and not re.fullmatch(r"\d{2}:\d{2}", v):
+            errors.append(f"{b.get('no')}: {k} 형식 오류 {v}")
+    rev = b.get("reverse")
+    if rev:
+        for k in ("first", "last"):
+            v = rev.get(k)
+            if v and not re.fullmatch(r"\d{2}:\d{2}", v):
+                errors.append(f"{b.get('no')}: reverse.{k} 형식 오류 {v}")
+    if not b.get("links") or not str(b["links"].get("bis", "")).startswith("http"):
+        errors.append(f"{b.get('no')}: 실시간 조회 링크 없음")
+
+# ── 필수 파일 ─────────────────────────────────
+for f in ("index.html", "css/style.css", "js/app.js", "manifest.json", "assets/hero.jpg",
+          "assets/og.jpg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-180.png",
+          "data/places.json", "data/outing.json", "data/deals.json", "data/news.json",
+          "data/meta.json", "data/bus.json"):
+    if not os.path.exists(os.path.join(BASE, f)):
+        errors.append(f"필수 파일 없음: {f}")
+
+# index.html 이 참조하는 로컬 파일 확인
+html = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
+for ref in re.findall(r'(?:href|src)="([^"#:]+)"', html):
+    if ref.startswith("http"):
+        continue
+    ref = ref.split("?")[0]
+    if not os.path.exists(os.path.join(BASE, ref)):
+        errors.append(f"index.html 참조 파일 없음: {ref}")
+
+# 이전 지역명이 남아 있는지 (브랜드 전환 확인)
+for f in ("index.html", "js/app.js", "css/style.css", "manifest.json", "data/meta.json",
+          "data/news.json", "data/places.json", "data/outing.json", "data/bus.json", "data/deals.json"):
+    path = os.path.join(BASE, f)
+    if not os.path.exists(path):
+        continue
+    txt = open(path, encoding="utf-8").read()
+    if "서" + "산" in txt or "seo" + "san" in txt.lower():
+        warnings.append(f"{f}: 이전 지역명이 남아 있음")
+
+print(f"장소 {len(places)}곳 · 나들이 {len(outing)}곳 · 특가 {len(deals['items'])}건 · 소식 {len(news['items'])}건 · 버스 {len(bus.get('items', []))}개 노선")
+for w in warnings:
+    print("WARN", w)
+for e in errors:
+    print("ERROR", e)
+print("OK" if not errors else f"{len(errors)}개 오류")
+sys.exit(1 if errors else 0)

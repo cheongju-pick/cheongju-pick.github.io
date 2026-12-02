@@ -1,0 +1,14 @@
+.tmpserve/
+data/raw/
+data/raw-food/
+data/raw-outing/
+data/raw-cj/
+data/naver-cache/
+data/daum-cache/
+data/geo-cache.json
+data/cj-select.json
+data/cj-enriched.json
+data/cj-geo-cache.json
+__pycache__/
+.DS_Store
+*.log

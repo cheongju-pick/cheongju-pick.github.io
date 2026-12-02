@@ -1,0 +1,1135 @@
+/* 청주 톡톡 — vanilla JS, no build step */
+(() => {
+  'use strict';
+
+  window.__CHEONGJU_ERRORS = [];
+  window.addEventListener('error', (e) => {
+    window.__CHEONGJU_ERRORS.push(String(e.message || e.error || 'error'));
+  });
+  window.addEventListener('unhandledrejection', (e) => {
+    window.__CHEONGJU_ERRORS.push('promise: ' + String(e.reason && e.reason.message || e.reason));
+  });
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const won = (n) => Number(n).toLocaleString('ko-KR') + '원';
+  const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const DAY_KR = { sun: '일', mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토' };
+  const DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  const EN_DAY = { Sun: 'sun', Mon: 'mon', Tue: 'tue', Wed: 'wed', Thu: 'thu', Fri: 'fri', Sat: 'sat' };
+  const CATS = [
+    { key: 'all', label: '전체', emoji: '✨' },
+    { key: 'food', label: '식당·맛집', emoji: '🍚' },
+    { key: 'cafe', label: '카페', emoji: '☕' },
+    { key: 'bar', label: '술집·야식', emoji: '🍻' },
+    { key: 'medical', label: '병의원', emoji: '🏥' },
+    { key: 'pharmacy', label: '약국', emoji: '💊' },
+    { key: 'mart', label: '마트·시장', emoji: '🛒' },
+    { key: 'outing', label: '아이랑·나들이', emoji: '🎡' },
+    { key: 'life', label: '생활·행정', emoji: '🏛️' }
+  ];
+  const CAT = Object.fromEntries(CATS.map((c) => [c.key, c]));
+  const REGIONS = [
+    { key: 'all', label: '전체' },
+    { key: 'sangdang', label: '상당구' },
+    { key: 'seowon', label: '서원구' },
+    { key: 'heungdeok', label: '흥덕구' },
+    { key: 'cheongwon', label: '청원구' }
+  ];
+  const REGION = Object.fromEntries(REGIONS.map((r) => [r.key, r.label]));
+  const PROVINCES = [
+    { key: 'all', label: '전체' },
+    { key: 'cheongju', label: '청주' },
+    { key: 'chungbuk', label: '충북·대전' },
+    { key: 'chungnam', label: '충남' },
+    { key: 'gyeonggi', label: '경기' },
+    { key: 'seoul', label: '서울' },
+    { key: 'gangwon', label: '강원' },
+    { key: 'jeolla', label: '전라' },
+    { key: 'gyeongsang', label: '경상' },
+    { key: 'jeju', label: '제주' }
+  ];
+  const PROVINCE = Object.fromEntries(PROVINCES.map((p) => [p.key, p.label]));
+  const DEAL_CATS = [
+    { key: 'all', label: '전체', emoji: '✨' },
+    { key: 'living', label: '생필품', emoji: '🧴' },
+    { key: 'food', label: '식품', emoji: '🍜' },
+    { key: 'baby', label: '육아·키즈', emoji: '🧸' },
+    { key: 'appliance', label: '생활가전', emoji: '🔌' }
+  ];
+  const DEAL_CAT = Object.fromEntries(DEAL_CATS.map((c) => [c.key, c]));
+  const DEAL_SORTS = [
+    { key: 'pick', label: '추천순' },
+    { key: 'discount', label: '할인율순' },
+    { key: 'price', label: '낮은가격순' }
+  ];
+  const BUS_GROUPS = [
+    { key: 'all', label: '전체', emoji: '🚌' },
+    { key: 'express', label: '급행·공항·오송', emoji: '✈️' },
+    { key: 'city', label: '도심 순환', emoji: '🔄' },
+    { key: 'outer', label: '오창·외곽', emoji: '🏭' },
+    { key: 'call', label: '읍면 콜버스', emoji: '📞' }
+  ];
+  const CAT_EMOJI = { food: '🍚', cafe: '☕', bar: '🍻', medical: '🏥', pharmacy: '💊', mart: '🛒', outing: '🎡', life: '🏛️' };
+  const EAT_CATS = ['food', 'cafe', 'bar'];
+  const FAV_KEY = 'cheongju-tongki-favs-v1';
+
+  const state = {
+    tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
+    openOnly: false, favOnly: false, late: false, newsCat: 'all',
+    province: 'all', dealCat: 'all', dealSort: 'pick', busGroup: 'all',
+    geo: null, geoAsked: false
+  };
+
+  let DATA = null;
+  let favs = new Set();
+  try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch (e) { favs = new Set(); }
+
+  /* ── time in KST ── */
+  function nowKST() {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value;
+    const day = EN_DAY[get('weekday')] || 'mon';
+    const hh = Number(get('hour')) % 24;
+    const mm = Number(get('minute'));
+    const dParts = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' }).format(new Date());
+    const wParts = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', weekday: 'long' }).format(new Date());
+    return { day, minutes: hh * 60 + mm, hh, mm, dateText: `${dParts} ${wParts}`, clock: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}` };
+  }
+  const toMin = (t) => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+
+  function statusOf(p, now) {
+    now = now || nowKST();
+    const visit = p.cat === 'outing';
+    const care = p.cat === 'medical' || p.cat === 'pharmacy';
+    const eat = EAT_CATS.includes(p.cat);
+    const openLabel = visit ? '지금 관람 가능' : p.cat === 'medical' ? '지금 진료 중' : '지금 영업 중';
+    const closeLabel = visit ? '관람 종료' : care ? '진료 종료' : '영업 종료';
+    if (p.always) return { key: 'always', label: care || !eat ? '상시 개방' : '24시간 영업 중', detail: '' };
+    if (!p.hours) {
+      if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래는 전화 확인' };
+      if (visit) return { key: 'unknown', label: '시간 확인', detail: p.hoursNote ? '' : '' };
+      return { key: 'unknown', label: '시간 확인', detail: '' };
+    }
+    const prevDay = DAY_KEYS[(DAY_KEYS.indexOf(now.day) + 6) % 7];
+    const prev = p.hours[prevDay];
+    if (prev && prev.length >= 2) {
+      const po = toMin(prev[0]), pc = toMin(prev[1]);
+      if (pc <= po && now.minutes < pc) {
+        return { key: 'open', label: openLabel, detail: `새벽 ${prev[1]}까지`, overnight: true };
+      }
+    }
+    const d = p.hours[now.day];
+    if (!d) return { key: 'unknown', label: '시간 확인', detail: '' };
+    if (!d.length) {
+      if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래 휴진' };
+      return { key: 'off', label: visit ? '오늘 휴무' : '오늘 휴무', detail: '' };
+    }
+    const [o, c, bs, be] = d;
+    const om = toMin(o), cm = toMin(c);
+    const overnight = cm <= om;
+    if (overnight) {
+      if (now.minutes >= om) {
+        if (bs && be && now.minutes >= toMin(bs) && now.minutes < toMin(be)) return { key: 'break', label: '점심시간', detail: `${be}부터` };
+        return { key: 'open', label: openLabel, detail: `새벽 ${c}까지`, overnight: true };
+      }
+      if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래 진료 종료' };
+      return { key: 'before', label: `${o} 오픈`, detail: '' };
+    }
+    if (now.minutes < om) return { key: 'before', label: `${o} 오픈`, detail: '' };
+    if (bs && be && now.minutes >= toMin(bs) && now.minutes < toMin(be)) return { key: 'break', label: '점심시간', detail: `${be}부터` };
+    if (now.minutes >= cm) {
+      if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래 진료 종료' };
+      return { key: 'closed', label: closeLabel, detail: '' };
+    }
+    return { key: 'open', label: openLabel, detail: `${c}까지` };
+  }
+
+  function hoursSummary(p) {
+    if (!p.hours) return '';
+    const uniq = new Set();
+    Object.values(p.hours).forEach((d) => uniq.add(d && d.length ? d[0] + '-' + d[1] : '휴무'));
+    return uniq.size === 1 ? Array.from(uniq)[0] : '';
+  }
+
+  function isNight(p) {
+    if (!p.hours) return false;
+    if (p.cat === 'medical' || p.cat === 'pharmacy') {
+      return DAY_ORDER.slice(0, 5).some((d) => p.hours[d] && p.hours[d].length && toMin(p.hours[d][1]) >= 20 * 60 + 30);
+    }
+    return closesLate(p);
+  }
+  function closesLate(p) {
+    if (!p.hours) return false;
+    return Object.values(p.hours).some((v) => {
+      if (!v || v.length < 2) return false;
+      const o = toMin(v[0]), c = toMin(v[1]);
+      if (c <= o) return true;
+      return c >= 23 * 60 + 30;
+    });
+  }
+  function closeMinutesOf(p, now) {
+    if (p.always) return 24 * 60;
+    if (!p.hours) return null;
+    const d = p.hours[now.day];
+    if (!d || d.length < 2) return null;
+    const o = toMin(d[0]), c = toMin(d[1]);
+    return c <= o ? c + 24 * 60 : c;
+  }
+
+  /* ── distance ── */
+  function haversine(a, b) {
+    const R = 6371, rad = (x) => x * Math.PI / 180;
+    const dLat = rad(b.lat - a.lat), dLon = rad(b.lng - a.lng);
+    const s = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(s));
+  }
+  function distText(km) {
+    if (km == null) return '';
+    return km < 1 ? Math.round(km * 1000) + 'm' : km.toFixed(1) + 'km';
+  }
+
+  /* ── data load ── */
+  const FILES = ['places', 'outing', 'deals', 'news', 'meta', 'bus'];
+  async function load() {
+    const out = {};
+    await Promise.all(FILES.map(async (k) => {
+      const r = await fetch(`data/${k}.json`, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(`${k}.json ${r.status}`);
+      out[k] = await r.json();
+    }));
+    DATA = out;
+    DATA.places = out.places.items || [];
+    DATA.outing = out.outing || { items: [] };
+    DATA.outing.items = DATA.outing.items || [];
+    window.__CHEONGJU_PLACE_COUNT = DATA.places.length;
+    window.__CHEONGJU_READY = true;
+  }
+
+  /* ── routing ── */
+  function applyHash() {
+    const raw = (location.hash || '#/home').replace(/^#\/?/, '');
+    const [tab, qs] = raw.split('?');
+    const params = new URLSearchParams(qs || '');
+    const nextTab = ['home', 'deals', 'life', 'news', 'bus'].includes(tab) ? tab : 'home';
+    if (nextTab !== state.tab) {
+      state.q = '';
+      state.region = 'all';
+      state.cat = 'all';
+      state.sort = 'pick';
+      state.openOnly = false;
+      state.favOnly = false;
+      state.late = false;
+      state.newsCat = 'all';
+      state.province = 'all';
+      state.busGroup = 'all';
+    }
+    state.tab = nextTab;
+    if (params.has('cat')) state.cat = params.get('cat');
+    if (params.has('province')) state.province = params.get('province');
+    state.openOnly = params.get('open') === '1';
+    state.favOnly = params.get('fav') === '1';
+    state.late = params.get('late') === '1';
+    if (params.has('q')) state.q = params.get('q');
+    render();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function go(tab, opts = {}) {
+    const p = new URLSearchParams();
+    if (opts.cat) p.set('cat', opts.cat);
+    if (opts.open) p.set('open', '1');
+    if (opts.fav) p.set('fav', '1');
+    if (opts.late) p.set('late', '1');
+    if (opts.province) p.set('province', opts.province);
+    const qs = p.toString();
+    const next = `#/${tab}${qs ? '?' + qs : ''}`;
+    if (location.hash === next) applyHash();
+    else location.hash = next;
+  }
+
+  /* ── shared bits ── */
+  function statusChip(p) {
+    const s = statusOf(p);
+    return `<span class="status ${s.key}"><i></i>${esc(s.label)}${s.detail ? ` <b style="font-weight:700">· ${esc(s.detail)}</b>` : ''}</span>`;
+  }
+  function topBadges(p) {
+    const out = [];
+    if (p.emergency) out.push('<span class="mini-tag er">응급실 24시</span>');
+    if (p.free) out.push('<span class="mini-tag free">무료</span>');
+    if (p.cat === 'medical' || p.cat === 'pharmacy') {
+      if (isNight(p)) out.push('<span class="mini-tag night">야간진료</span>');
+    } else if (EAT_CATS.includes(p.cat)) {
+      if (!p.always && closesLate(p)) out.push('<span class="mini-tag night">심야</span>');
+    }
+    return out.join('');
+  }
+  function isOpenNow(p, now) {
+    return ['open', 'always', 'er'].includes(statusOf(p, now || nowKST()).key);
+  }
+  function openCountByCat(now) {
+    const n = now || nowKST();
+    const out = { all: 0, food: 0, cafe: 0, bar: 0 };
+    DATA.places.forEach((p) => {
+      if (!isOpenNow(p, n)) return;
+      out.all += 1;
+      if (out[p.cat] != null) out[p.cat] += 1;
+    });
+    return out;
+  }
+  function telHref(phone) { return 'tel:' + String(phone).replace(/[^0-9+]/g, ''); }
+  function highlight(text, q) {
+    const safe = esc(text);
+    if (!q || q.trim().length < 1) return safe;
+    const needle = q.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try { return safe.replace(new RegExp(needle, 'gi'), (m) => `<mark>${m}</mark>`); } catch (e) { return safe; }
+  }
+  function favBtn(p, big) {
+    const on = favs.has(p.id);
+    return `<button class="fav-btn" type="button" data-action="fav" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${esc(p.name)} 즐겨찾기" title="즐겨찾기"${big ? ' style="width:40px;height:40px;border-radius:13px"' : ''}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/></svg>
+    </button>`;
+  }
+  function placeRegionLabel(p) {
+    if (p.cat === 'outing') {
+      const pr = PROVINCE[p.province] || p.region || '';
+      const area = p.area && p.province !== 'cheongju' ? ' ' + p.area : '';
+      return (pr + area).trim();
+    }
+    return REGION[p.region] || '';
+  }
+
+  function placeCard(p, opts = {}) {
+    const q = state.q;
+    const d = state.geo && p.lat ? haversine(state.geo, p) : null;
+    const tags = (p.tags || []).slice(0, 3).map((t) => `<span class="tag">#${esc(t)}</span>`).join('');
+    const tel = p.phone ? `<a class="act" href="${esc(telHref(p.phone))}" data-action="tel" data-id="${esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.4a12 12 0 005.9 5.9l1.4-2 4 1.5v3a2 2 0 01-2.2 2A16.5 16.5 0 014.6 5.7a2 2 0 012-2.2z"/></svg>전화</a>` : '';
+    const map = p.map ? `<a class="act" href="${esc(p.map)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>지도</a>` : '';
+    return `<article class="place-card" data-id="${esc(p.id)}">
+      <div class="place-top">
+        <span class="cat-badge">${CAT_EMOJI[p.cat] || '📍'} ${esc(CAT[p.cat] ? CAT[p.cat].label : '장소')} · ${esc(placeRegionLabel(p))}</span>
+        ${favBtn(p)}
+      </div>
+      <button type="button" data-action="open-place" data-id="${esc(p.id)}" style="text-align:left;display:block;width:100%">
+        <h3 class="place-name">${highlight(p.name, q)}</h3>
+        <div class="status-row">${statusChip(p)}${topBadges(p)}${p.rating ? `<span class="rating">★ ${p.rating}${p.ratingCount ? `<small>(${p.ratingCount})</small>` : ''}</span>` : ''}${d != null ? `<span class="dist">${distText(d)}</span>` : ''}</div>
+        ${p.sub ? `<div class="place-sub">${highlight(p.sub, q)}</div>` : ''}
+      </button>
+      <div class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>${highlight(p.addr, q)}</span></div>
+      ${tags ? `<div class="tags">${tags}</div>` : ''}
+      <div class="place-actions">${tel}${map}<button class="act" type="button" data-action="open-place" data-id="${esc(p.id)}">자세히</button></div>
+    </article>`;
+  }
+
+  function placeSheet(p) {
+    const today = nowKST().day;
+    const rows = DAY_ORDER.map((d) => {
+      const v = p.hours ? p.hours[d] : undefined;
+      let txt = '확인 필요';
+      if (v === undefined || v === null) txt = '확인 필요';
+      else if (!v.length) txt = '휴무';
+      else {
+        const overnight = v[1] <= v[0];
+        txt = `${v[0]} – ${v[1]}${overnight ? ' <span style="color:#8698AA">(다음 날)</span>' : ''}` + (v[2] ? ` <span style="color:#8698AA">(휴게 ${v[2]}–${v[3]})</span>` : '');
+      }
+      return `<tr class="${d === today ? 'today' : ''}"><th>${DAY_KR[d]}</th><td>${txt}</td></tr>`;
+    }).join('');
+    const tel = p.phone ? `<a class="cta" href="${esc(telHref(p.phone))}">전화 ${esc(p.phone)}</a>` : '';
+    const map = p.map ? `<a class="cta line" href="${esc(p.map)}" target="_blank" rel="noopener">지도에서 보기</a>` : '';
+    const on = favs.has(p.id);
+    return `<div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <span class="sheet-cat">${CAT_EMOJI[p.cat] || '📍'} ${esc(CAT[p.cat] ? CAT[p.cat].label : '장소')} · ${esc(placeRegionLabel(p))}</span>
+          <h2 id="sheetTitle">${esc(p.name)}</h2>
+          <div class="sheet-sub">${esc(p.sub || '')}${p.rating ? ` · <b>★ ${p.rating}</b>${p.ratingCount ? ` <span style="color:#8698AA">(${p.ratingCount}명)</span>` : ''}` : ''}</div>
+        </div>
+        <button class="sheet-close" type="button" data-action="close-sheet" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-status">${statusChip(p)}${topBadges(p)}</div>
+      ${p.desc ? `<p class="sheet-desc">${esc(p.desc)}</p>` : ''}
+      <div class="sheet-block">
+        <h3>${p.cat === 'outing' ? '운영 시간' : '영업시간'}</h3>
+        <table class="hours-table"><tbody>${rows}</tbody></table>
+        ${p.hoursNote ? `<p class="hours-note">${esc(p.hoursNote)}</p>` : ''}
+        ${p.hours ? '<p class="hours-note">2026-12-02 확인 기준 · 방문 전 전화 확인을 권합니다.</p>' : ''}
+      </div>
+      <div class="sheet-map">
+        <div><b>${esc(p.addr)}</b>${p.phone ? esc(p.phone) : (p.cat === 'outing' ? '전화번호는 시설 홈페이지 확인' : '전화번호 확인 필요')}</div>
+      </div>
+      <div class="sheet-actions">
+        ${tel}
+        ${map}
+        <button class="cta line" type="button" data-action="fav" data-id="${esc(p.id)}" aria-pressed="${on}">${on ? '★ 즐겨찾기 해제' : '☆ 즐겨찾기에 저장'}</button>
+      </div>`;
+  }
+
+  function dealCard(it) {
+    const isToday = it.date === DATA.deals.updated;
+    const dc = DEAL_CAT[it.cat] || DEAL_CAT.all;
+    return `<article class="deal-card" data-cat="${esc(it.cat || 'all')}" data-discount="${it.discount}" data-price="${it.price}">
+      <div class="deal-thumb" aria-hidden="true">${it.emoji || '🛍️'}</div>
+      <div class="deal-body">
+        <div class="deal-badges">
+          <span class="pill-pct">${it.discount}%</span>
+          <span class="pill-cat">${dc.emoji} ${esc(dc.label)}</span>
+          ${it.badge ? `<span class="pill-wow">${esc(it.badge)}</span>` : ''}
+          ${isToday ? '' : `<span class="pill-date">${esc(it.date.slice(5).replace('-', '/'))}</span>`}
+        </div>
+        <h3>${esc(it.name)}</h3>
+        <div class="deal-feats">${(it.features || []).slice(0, 3).map((f) => `<span>${esc(f)}</span>`).join('')}</div>
+        <div class="deal-price-sm"><strong>${won(it.price)}</strong><s>${won(it.original)}</s></div>
+        <a class="cta small" href="${esc(it.link)}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 최저가 보기 →</a>
+      </div>
+    </article>`;
+  }
+
+  function newsCard(n) {
+    const [, mm, dd] = n.date.split('-');
+    const links = [
+      n.link ? `<a class="news-link" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.linkLabel || '자세히')} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : '',
+      n.link2 ? `<a class="news-link" href="${esc(n.link2)}" target="_blank" rel="noopener">${esc(n.link2Label || '더 보기')} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : ''
+    ].join('');
+    return `<article class="news-card">
+      <div class="date-chip"><small>${esc(mm)}월</small><b>${esc(dd)}</b></div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-cat">${esc(n.cat)}</span>
+          ${n.hot ? '<span class="news-hot">이번 주</span>' : ''}
+        </div>
+        <h3>${esc(n.title)}</h3>
+        <p>${esc(n.summary)}</p>
+        <div class="news-foot"><span class="news-src">${esc(n.meta || '')}</span>${links}</div>
+      </div>
+    </article>`;
+  }
+
+  /* ── views ── */
+  function viewHome() {
+    const now = nowKST();
+    const counts = openCountByCat(now);
+    const openCount = counts.all;
+    const todays = DATA.deals.items.filter((d) => d.date === DATA.deals.updated);
+    const top = todays.slice().sort((a, b) => b.discount - a.discount)[0];
+    const openPlaces = DATA.places
+      .filter((p) => isOpenNow(p, now))
+      .sort((a, b) => {
+        const ae = EAT_CATS.includes(a.cat) ? 1 : 0, be = EAT_CATS.includes(b.cat) ? 1 : 0;
+        if (ae !== be) return be - ae;
+        return (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0);
+      })
+      .slice(0, 8);
+    const lateNight = DATA.places.filter((p) => EAT_CATS.includes(p.cat) && isOpenNow(p, now) && (p.always || (closeMinutesOf(p, now) || 0) > 24 * 60)).length;
+    const weekendPicks = DATA.outing.items.filter((p) => p.province === 'cheongju').slice(0, 4);
+    const news = DATA.news.items.slice(0, 3);
+
+    return `
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 640px)" srcset="assets/hero-mobile.jpg?v=20261202-cj" type="image/jpeg">
+          <source srcset="assets/hero.jpg?v=20261202-cj" type="image/jpeg">
+          <img src="assets/hero.jpg?v=20261202-cj" alt="청주 상당산성 일출을 바라보는 네 가족 수채화 일러스트" fetchpriority="high" width="1600" height="697">
+        </picture>
+      </div>
+      <div class="hero-inner">
+        <span class="kicker"><i></i>충북 청주 · 생활정보 + 특가</span>
+        <h1 id="heroTitle">청주 생활의<br>모든 순간을<br><span class="accent">한눈에.</span></h1>
+        <p>식당·카페·술집부터 병원·약국, 마트, 아이랑 갈 곳과 버스 시간까지. 새벽 두 시에 앱을 열어도 지금 문 연 가게가 바로 보입니다.</p>
+        <div class="hero-cta">
+          <a class="cta hot" href="#/life?open=1">🔥 지금 문 연 가게 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="cta ghost" href="#/life?cat=food">식당·술집 찾기</a>
+          <a class="cta ghost" href="#/bus">🚌 버스정보</a>
+        </div>
+        <span class="hero-date">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          ${now.dateText} · 지금 ${now.clock}
+        </span>
+      </div>
+    </section>
+
+    <div class="live-strip">
+      <button class="live-stat" type="button" data-action="go" data-tab="life" data-open="1" aria-label="지금 문 연 곳 보기">
+        <span class="ico" aria-hidden="true">🟢</span>
+        <span class="live-text"><span class="num open" id="openCount">${openCount}<small>곳</small></span><span class="lbl">지금 문 연 가게</span></span>
+      </button>
+      <button class="live-stat" type="button" data-action="go" data-tab="deals">
+        <span class="ico" aria-hidden="true">🏷️</span>
+        <span class="live-text"><span class="num">${todays.length}<small>건</small></span><span class="lbl">오늘의 특가</span></span>
+      </button>
+      <button class="live-stat" type="button" data-action="go" data-tab="news">
+        <span class="ico" aria-hidden="true">📌</span>
+        <span class="live-text"><span class="num">${DATA.news.items.length}<small>건</small></span><span class="lbl">청주 소식</span></span>
+      </button>
+      <button class="live-stat" type="button" data-action="go" data-tab="bus">
+        <span class="ico" aria-hidden="true">🚌</span>
+        <span class="live-text"><span class="num">${DATA.bus.items.length}<small>개</small></span><span class="lbl">버스 노선</span></span>
+      </button>
+    </div>
+
+    <div class="open-cats" role="group" aria-label="지금 문 연 곳 카테고리">
+      <button type="button" data-action="go" data-tab="life" data-open="1" data-cat="food"><span>🍚</span>식당·맛집 <b>${counts.food}</b></button>
+      <button type="button" data-action="go" data-tab="life" data-open="1" data-cat="cafe"><span>☕</span>카페 <b>${counts.cafe}</b></button>
+      <button type="button" data-action="go" data-tab="life" data-open="1" data-cat="bar"><span>🍻</span>술집·야식 <b>${counts.bar}</b></button>
+      ${lateNight ? `<button type="button" class="late" data-action="go" data-tab="life" data-open="1" data-late="1"><span>🌙</span>새벽까지 여는 곳 <b>${lateNight}</b></button>` : ''}
+    </div>
+
+    <section class="section" aria-labelledby="quickTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">QUICK</span><h2 id="quickTitle">무엇을 찾으세요?</h2></div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick eat" type="button" data-action="go" data-tab="life" data-cat="food"><span class="qi">🍚</span><strong>식당·맛집</strong><small>한식·고기·국밥</small></button>
+        <button class="quick eat" type="button" data-action="go" data-tab="life" data-cat="cafe"><span class="qi">☕</span><strong>카페</strong><small>디저트·브런치</small></button>
+        <button class="quick eat" type="button" data-action="go" data-tab="life" data-cat="bar"><span class="qi">🍻</span><strong>술집·야식</strong><small>포차·이자카야</small></button>
+        <button class="quick" type="button" data-action="go" data-tab="life" data-cat="medical"><span class="qi">🏥</span><strong>병원·약국</strong><small>야간·주말 진료</small></button>
+        <button class="quick" type="button" data-action="go" data-tab="life" data-cat="mart"><span class="qi">🛒</span><strong>마트·시장</strong><small>장보기</small></button>
+        <button class="quick" type="button" data-action="go" data-tab="life" data-cat="outing"><span class="qi">🎡</span><strong>아이랑·나들이</strong><small>청주·전국 명소</small></button>
+        <button class="quick" type="button" data-action="go" data-tab="bus"><span class="qi">🚌</span><strong>버스정보</strong><small>첫차·막차·실시간</small></button>
+        <button class="quick" type="button" data-action="go" data-tab="deals"><span class="qi">🏷️</span><strong>오늘의 특가</strong><small>쿠팡 최저가</small></button>
+        <button class="quick" type="button" data-action="go" data-tab="news"><span class="qi">📣</span><strong>소식·혜택</strong><small>공연·청주페이</small></button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="openTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">OPEN NOW</span><h2 id="openTitle">🟢 지금 문 연 가게</h2><span class="sub">${now.dateText} ${now.clock} 기준 · 식당·카페·술집부터 야간 약국까지</span></div>
+        <a class="more" href="#/life?open=1">전체 ${openCount}곳 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="scroller">${openPlaces.map((p) => placeCard(p)).join('') || '<p class="result-line">지금은 문을 연 곳이 없어요. 영업시간을 확인해 보세요.</p>'}</div>
+    </section>
+
+    <section class="section" aria-labelledby="dealTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">TODAY'S DEAL</span><h2 id="dealTitle">🔥 오늘의 쿠팡 특가</h2><span class="sub">${esc(DATA.deals.updatedLabel || '12월 2일')} 확인 · 최대 ${Math.max(...todays.map((d) => d.discount))}% 할인</span></div>
+        <a class="more" href="#/deals">전체 ${DATA.deals.items.length}건 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="deal-grid">${todays.slice(0, 4).map(dealCard).join('')}</div>
+      <p class="disclosure"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${esc(DATA.deals.disclosure)}</p>
+    </section>
+
+    <section class="section" aria-labelledby="newsTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">CHEONGJU NEWS</span><h2 id="newsTitle">이번 주 청주 소식</h2><span class="sub">공연·축제·혜택을 골랐어요</span></div>
+        <a class="more" href="#/news">전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="news-grid">${news.map(newsCard).join('')}</div>
+    </section>
+
+    <section class="section" aria-labelledby="pickTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">WITH KIDS</span><h2 id="pickTitle">주말에 아이랑</h2><span class="sub">청주 근교부터 전국 명소까지</span></div>
+        <a class="more" href="#/life?cat=outing">아이랑·나들이 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="places-grid">${weekendPicks.map((p) => placeCard(p)).join('')}</div>
+    </section>
+    `;
+  }
+
+  function haystack(p) {
+    return [p.name, p.sub, p.addr, p.desc, (p.tags || []).join(' '), CAT[p.cat] && CAT[p.cat].label,
+      REGION[p.region], PROVINCE[p.province], p.area].join(' ').toLowerCase();
+  }
+  const SYN = {
+    '삼겹살': ['고기', '구이', '돼지'], '고기': ['삼겹살', '갈비', '구이'], '갈비': ['고기'],
+    '해장': ['국밥', '순대', '콩나물', '해장국'], '해장국': ['해장', '국밥', '순대', '콩나물', '감자탕'],
+    '국밥': ['해장', '순대'], '야식': ['치킨', '족발', '분식', '곱창', '닭발', '야식'],
+    '포차': ['주점', '안주', '호프', '야식'], '술집': ['주점', '호프', '이자카야', '펍', '꼬치'],
+    '이자카야': ['주점', '꼬치', '펍'], '호프': ['맥주', '펍', '주점'], '치킨': ['야식'],
+    '카페': ['커피', '디저트'], '커피': ['카페'], '회식': ['고기', '한식', '회식'],
+    '버스': ['노선', '급행', '콜버스'], '놀이터': ['공원', '나들이'], '동물원': ['나들이', '아이랑']
+  };
+
+  function filteredPlaces() {
+    const q = state.q.trim().toLowerCase();
+    const isOuting = state.cat === 'outing';
+    const pool = isOuting ? DATA.outing.items : DATA.places;
+    let list = pool.filter((p) => {
+      if (isOuting) {
+        if (state.province !== 'all' && p.province !== state.province) return false;
+        return true;
+      }
+      if (state.region !== 'all' && p.region !== state.region) return false;
+      if (state.cat !== 'all' && p.cat !== state.cat) return false;
+      if ((state.openOnly || state.late) && !isOpenNow(p)) return false;
+      if (state.late && !(p.always || (closeMinutesOf(p, nowKST()) || 0) > 24 * 60)) return false;
+      if (state.favOnly && !favs.has(p.id)) return false;
+      return true;
+    });
+    if (q) {
+      const exact = list.filter((p) => haystack(p).includes(q));
+      const syn = SYN[q] || [];
+      if (exact.length >= 3 || !syn.length) {
+        list = exact;
+      } else {
+        const ids = new Set(exact.map((p) => p.id));
+        const near = list.filter((p) => !ids.has(p.id) && syn.some((t) => haystack(p).includes(t)));
+        list = exact.concat(near);
+      }
+    }
+    const now = nowKST();
+    if (state.sort === 'distance') {
+      if (state.geo) list.sort((a, b) => haversine(state.geo, a) - haversine(state.geo, b));
+      else list.sort((a, b) => (b.pick ? 1 : 0) - (a.pick ? 1 : 0));
+    } else if (state.sort === 'name') {
+      list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    } else if (state.sort === 'open') {
+      list.sort((a, b) => (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0));
+    } else if (state.openOnly) {
+      list.sort((a, b) => (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0) || (b.pick ? 1 : 0) - (a.pick ? 1 : 0));
+    } else {
+      list.sort((a, b) => (b.pick ? 1 : 0) - (a.pick ? 1 : 0) || a.name.localeCompare(b.name, 'ko'));
+    }
+    return list;
+  }
+
+  function viewLife() {
+    const list = filteredPlaces();
+    const now = nowKST();
+    const counts = openCountByCat(now);
+    const isOuting = state.cat === 'outing';
+    const onlyOpen = (state.openOnly || state.late) && !isOuting;
+    const cnt = (k) => DATA.places.filter((p) => p.cat === k).length;
+    const outingCnt = DATA.outing.items.length;
+    const cjOuting = DATA.outing.items.filter((p) => p.province === 'cheongju').length;
+    return `
+    <section class="section" style="margin-top:14px" aria-labelledby="lifeTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">CHEONGJU LIFE</span><h2 id="lifeTitle">청주 생활정보 <span style="color:#7C8F9F;font-weight:750;font-size:15px">${DATA.places.length}곳</span></h2>
+        <span class="sub">식당·맛집 ${cnt('food')} · 카페 ${cnt('cafe')} · 술집·야식 ${cnt('bar')} · 병의원·약국 ${cnt('medical') + cnt('pharmacy')} · 마트 ${cnt('mart')} · 아이랑·나들이 ${outingCnt}(청주 ${cjOuting}) · 생활·행정 ${cnt('life')}</span></div>
+      </div>
+      <div class="open-banner ${onlyOpen ? 'on' : ''}">
+        <button class="open-toggle" type="button" data-action="toggle-open" aria-pressed="${onlyOpen}">
+          <span class="ot-dot" aria-hidden="true"></span>
+          <span class="ot-text"><strong>${onlyOpen ? '지금 문 연 곳만 보고 있어요' : '지금 문 연 곳만 보기'}</strong><small>${now.clock} 기준 · 청주 ${counts.all}곳 영업 중 (식당 ${counts.food} · 카페 ${counts.cafe} · 술집·야식 ${counts.bar})</small></span>
+          <span class="ot-switch" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="q" type="search" inputmode="search" placeholder="상호명, 메뉴·업종, 동네, 태그로 검색 (예: 해장국, 성안길)" value="${esc(state.q)}" aria-label="생활정보 검색" autocomplete="off">
+          ${state.q ? '<button class="clear-btn" type="button" data-action="clear-q" aria-label="검색어 지우기">✕</button>' : ''}
+        </div>
+        ${isOuting
+          ? `<div class="segmented prov" role="group" aria-label="지역 선택">
+              ${PROVINCES.map((r) => `<button class="seg" type="button" data-action="province" data-province="${r.key}" aria-pressed="${state.province === r.key}">${r.label}</button>`).join('')}
+            </div>`
+          : `<div class="segmented" role="group" aria-label="권역 선택">
+              ${REGIONS.map((r) => `<button class="seg" type="button" data-action="region" data-region="${r.key}" aria-pressed="${state.region === r.key}">${r.label}</button>`).join('')}
+            </div>`}
+        <div class="chips" role="group" aria-label="분류 선택">
+          ${CATS.map((c) => `<button class="chip" type="button" data-action="cat" data-cat="${c.key}" aria-pressed="${state.cat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label}</button>`).join('')}
+        </div>
+        <div class="filter-row">
+          ${isOuting ? '' : `<button class="fchip" type="button" data-action="toggle-open" aria-pressed="${onlyOpen}">🟢 지금 문 연 곳 <b style="font-weight:850">${counts.all}</b></button>
+          <button class="fchip" type="button" data-action="toggle-late" aria-pressed="${state.late}">🌙 새벽까지 여는 곳</button>`}
+          <button class="fchip" type="button" data-action="toggle-fav" aria-pressed="${state.favOnly}">★ 즐겨찾기 ${favs.size ? `<b style="font-weight:850">${favs.size}</b>` : ''}</button>
+          <span class="sortsel">
+            <label for="sort">정렬</label>
+            <select id="sort" aria-label="정렬 방식">
+              <option value="pick"${state.sort === 'pick' ? ' selected' : ''}>추천순</option>
+              <option value="open"${state.sort === 'open' ? ' selected' : ''}>🌙 늦게까지 여는 순</option>
+              <option value="distance"${state.sort === 'distance' ? ' selected' : ''}>📍 가까운 순</option>
+              <option value="name"${state.sort === 'name' ? ' selected' : ''}>이름순</option>
+            </select>
+          </span>
+        </div>
+      </div>
+      <div class="result-line" id="resultLine">${resultText(list)}</div>
+      <div class="places-grid" id="placeList">${list.map((p) => placeCard(p)).join('')}</div>
+      ${list.length ? '' : emptyState()}
+      <p class="disclosure" style="margin-top:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${isOuting ? '나들이 명소의 운영시간·요금은 2026-12-02에 확인한 값이며, 계절·행사에 따라 바뀔 수 있습니다. 방문 전 시설 홈페이지나 전화로 확인하세요.' : '영업시간은 2026-12-02 확인 기준이에요. 자정을 넘겨 여는 술집·야식집도 반영했지만, 방문 전 전화 한 번으로 확인하시면 헛걸음이 없습니다. 배달앱에 안 올라온 동네 가게도 전화번호로 바로 주문할 수 있어요.'}</p>
+    </section>`;
+  }
+
+  function resultText(list) {
+    const bits = [];
+    if (state.cat === 'outing') {
+      if (state.province !== 'all') bits.push(PROVINCE[state.province]);
+    } else {
+      if (state.region !== 'all') bits.push(REGION[state.region]);
+      if (state.cat !== 'all') bits.push(CAT[state.cat].label);
+      if (state.openOnly && !state.late) bits.push('지금 영업 중');
+      if (state.late) bits.push('새벽까지 영업');
+    }
+    if (state.favOnly) bits.push('즐겨찾기');
+    if (state.sort === 'distance' && state.geo) bits.push('가까운 순');
+    const now = nowKST();
+    const late = state.openOnly && state.cat !== 'outing' ? list.filter((p) => p.always || (closeMinutesOf(p, now) || 0) > 24 * 60).length : 0;
+    return `<span><b>${list.length}</b>곳${bits.length ? ' · ' + bits.map(esc).join(' · ') : ''}${late ? ` · 🌙 새벽까지 <b>${late}</b>곳` : ''}</span>
+      <span>${state.sort === 'distance' && state.geo ? '내 위치 기준' : `${now.clock} 기준`}</span>`;
+  }
+
+  function emptyState() {
+    return `<div class="empty">
+      <div class="e-emoji">🔎</div>
+      <h3>조건에 맞는 곳이 없어요</h3>
+      <p>검색어를 줄이거나 다른 권역·분류를 골라 보세요.</p>
+      <button class="cta small" type="button" data-action="reset">필터 초기화</button>
+    </div>`;
+  }
+
+  function sortDeals(items) {
+    const list = items.slice();
+    if (state.dealSort === 'discount') list.sort((a, b) => b.discount - a.discount);
+    else if (state.dealSort === 'price') list.sort((a, b) => a.price - b.price);
+    else list.sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || b.discount - a.discount);
+    return list;
+  }
+
+  function filteredDeals() {
+    let list = DATA.deals.items.filter((it) => state.dealCat === 'all' || it.cat === state.dealCat);
+    list = sortDeals(list);
+    return list;
+  }
+
+  function viewDeals() {
+    const all = DATA.deals.items;
+    const todays = all.filter((d) => d.date === DATA.deals.updated);
+    const top = sortDeals(todays)[0] || sortDeals(all)[0];
+    const list = filteredDeals();
+    const cnt = (k) => all.filter((d) => k === 'all' || d.cat === k).length;
+    return `
+    <section class="section" style="margin-top:14px" aria-labelledby="dealsTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">COUPANG PARTNERS</span><h2 id="dealsTitle">🔥 오늘의 쿠팡 특가</h2><span class="sub">${esc(DATA.deals.updatedLabel || '2026년 12월 2일')} 확인 · ${all.length}건 · 쿠팡 화면에서 직접 확인한 상품</span></div>
+      </div>
+
+      <div class="deal-hero">
+        <div>
+          <div class="deal-hero-top">TODAY'S BEST · ${esc((top.date || '').slice(5).replace('-', '/'))}</div>
+          <h3>${esc(top.name)}</h3>
+          <p class="lead">${esc((top.features || []).slice(0, 3).join(' · '))}</p>
+          <div class="deal-price">
+            <span class="pct">${top.discount}%</span>
+            <span class="now">${won(top.price)}</span>
+            <s>${won(top.original)}</s>
+          </div>
+        </div>
+        <div class="deal-hero-side">
+          <span class="deal-hero-emoji" aria-hidden="true">${top.emoji || '🛍️'}</span>
+          <a class="cta" href="${esc(top.link)}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 최저가 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="disclosure"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${esc(DATA.deals.disclosure)}</span></p>
+
+      <div class="deal-toolbar">
+        <div class="chips" role="group" aria-label="특가 카테고리">
+          ${DEAL_CATS.map((c) => `<button class="chip" type="button" data-action="deal-cat" data-cat="${c.key}" aria-pressed="${state.dealCat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label} <b>${cnt(c.key)}</b></button>`).join('')}
+        </div>
+        <div class="deal-sorts" role="group" aria-label="정렬">
+          ${DEAL_SORTS.map((s) => `<button class="seg" type="button" data-action="deal-sort" data-sort="${s.key}" aria-pressed="${state.dealSort === s.key}">${s.label}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="result-line" id="dealLine"><span><b>${list.length}</b>건 · ${DEAL_CAT[state.dealCat].label} · ${DEAL_SORTS.find((s) => s.key === state.dealSort).label}</span><span>가격은 확인 시점 기준</span></div>
+
+      <div class="deal-grid" id="dealList">${list.map(dealCard).join('')}</div>
+
+      <p class="disclosure" style="margin-top:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${esc(DATA.deals.priceNote)}</p>
+
+      <a class="archive-item" href="https://blog.naver.com/wns9022" target="_blank" rel="noopener" style="margin-top:14px;background:#EAF1F8;border-color:#D3E0EE">
+        <div class="a-main"><strong>통키의 데일리 브리핑 블로그</strong><small>매일 아침 쿠팡최저가와 청주 소식을 글로 정리해요</small></div>
+        <div class="a-price"><b>바로가기 ↗</b></div>
+      </a>
+    </section>`;
+  }
+
+  function viewNews() {
+    const cats = ['전체', ...Array.from(new Set(DATA.news.items.map((n) => n.cat)))];
+    const list = DATA.news.items.filter((n) => state.newsCat === 'all' || n.cat === state.newsCat);
+    return `
+    <section class="section" style="margin-top:14px" aria-labelledby="newsPageTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">CHEONGJU NOW</span><h2 id="newsPageTitle">청주 소식 · 혜택</h2><span class="sub">공연, 축제, 교통, 생활 혜택을 모았어요</span></div>
+      </div>
+      <div class="chips" role="group" aria-label="소식 분류" style="margin-top:0">
+        ${cats.map((c) => {
+          const key = c === '전체' ? 'all' : c;
+          return `<button class="chip" type="button" data-action="news-cat" data-cat="${esc(key)}" aria-pressed="${state.newsCat === key}">${esc(c)}</button>`;
+        }).join('')}
+      </div>
+      <div class="news-grid" style="margin-top:14px">${list.map(newsCard).join('')}</div>
+      <p class="disclosure" style="margin-top:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>공연·행사 일정은 주최 측 사정으로 바뀔 수 있어요. 예매 전 공식 공지를 확인해 주세요.</p>
+    </section>`;
+  }
+
+  function busCard(b) {
+    const first = b.first ? `<b>${esc(b.first)}</b>` : '<b class="dim">확인 필요</b>';
+    const last = b.last ? `<b>${esc(b.last)}</b>` : '<b class="dim">확인 필요</b>';
+    const rev = b.reverse && (b.reverse.first || b.reverse.last)
+      ? `<div class="bus-rev"><span>${esc(b.reverse.from)} → ${esc(b.reverse.to)}</span><b>${esc(b.reverse.first || '—')} ~ ${esc(b.reverse.last || '—')}</b></div>` : '';
+    return `<article class="bus-card">
+      <div class="bus-head">
+        <span class="bus-no${String(b.no).length > 3 ? ' wide' : ''}">${esc(b.no)}</span>
+        <div class="bus-title">
+          <strong>${esc(b.name)}</strong>
+          <small>${esc(b.type || '')}${b.fare ? ' · ' + esc(b.fare) : ''}</small>
+        </div>
+      </div>
+      <div class="bus-route"><span class="dot from"></span>${esc(b.from)}<span class="arrow">→</span>${esc(b.to)}<span class="dot to"></span></div>
+      <div class="bus-via">${(b.via || []).map((v) => `<span>${esc(v)}</span>`).join('')}</div>
+      <div class="bus-times">
+        <div class="bt"><small>첫차</small>${first}</div>
+        <div class="bt"><small>막차</small>${last}</div>
+        <div class="bt"><small>배차</small><b class="sm">${b.interval ? esc(b.interval) : 'BIS 확인'}</b></div>
+      </div>
+      ${rev}
+      <p class="bus-note">${esc(b.note || '')}</p>
+      <div class="bus-actions">
+        <a class="cta small" href="${esc(b.links && b.links.bis || 'http://dcbis.go.kr')}" target="_blank" rel="noopener">실시간 위치 보기</a>
+        <a class="cta small line" href="${esc(b.links && b.links.kakao || 'https://map.kakao.com')}" target="_blank" rel="noopener">카카오맵 노선</a>
+      </div>
+    </article>`;
+  }
+
+  function viewBus() {
+    const bus = DATA.bus;
+    const groups = (bus.groups || []).filter((g) => state.busGroup === 'all' || g.key === state.busGroup);
+    return `
+    <section class="section" style="margin-top:14px" aria-labelledby="busTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">CHEONGJU BUS</span><h2 id="busTitle">🚌 청주 버스정보</h2><span class="sub">급행·순환·읍면 콜버스의 첫차·막차와 실시간 조회 링크</span></div>
+      </div>
+
+      <div class="bus-quick">
+        ${(bus.quickLinks || []).map((l, i) => `<a class="bus-quick-btn ${i === 0 ? 'primary' : 'line'}" href="${esc(l.url)}" target="_blank" rel="noopener">
+          <strong>${esc(l.label)}</strong><small>${esc(l.sub || '')}</small></a>`).join('')}
+      </div>
+
+      <div class="chips" role="group" aria-label="노선 구분" style="margin-top:16px">
+        ${BUS_GROUPS.map((g) => `<button class="chip" type="button" data-action="bus-group" data-group="${g.key}" aria-pressed="${state.busGroup === g.key}"><span class="c-emoji">${g.emoji}</span>${g.label}</button>`).join('')}
+      </div>
+
+      ${groups.map((g) => {
+        const items = bus.items.filter((b) => b.group === g.key);
+        if (!items.length) return '';
+        return `<section class="section bus-group" style="margin-top:26px">
+          <div class="section-head"><div class="titles"><span class="eyebrow">${esc(g.emoji)}</span><h2 style="font-size:19px">${esc(g.label)} <span style="color:#7C8F9F;font-weight:750;font-size:14px">${items.length}개 노선</span></h2><span class="sub">${esc(g.desc || '')}</span></div></div>
+          <div class="bus-grid">${items.map(busCard).join('')}</div>
+        </section>`;
+      }).join('')}
+
+      <div class="bus-tips">
+        <h3>🚏 타기 전에 이것만은</h3>
+        <ul>${(bus.tips || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="bus-src">${esc(bus.source || '')}</p>
+      </div>
+    </section>`;
+  }
+
+  /* ── render ── */
+  function render() {
+    if (!DATA) return;
+    const view = $('#view');
+    const html = { home: viewHome, deals: viewDeals, life: viewLife, news: viewNews, bus: viewBus }[state.tab]();
+    view.innerHTML = html;
+    view.classList.remove('enter');
+    void view.offsetWidth;
+    view.classList.add('enter');
+    document.body.dataset.tab = state.tab;
+
+    $$('.tab, .htab').forEach((a) => {
+      if (a.dataset.tab === state.tab) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+
+    const slot = $('#ribbon');
+    if (state.tab === 'home') {
+      const top = DATA.deals.items
+        .filter((d) => d.date === DATA.deals.updated)
+        .sort((a, b) => b.discount - a.discount)[0];
+      slot.innerHTML = top ? `<button class="ribbon" type="button" data-action="go" data-tab="deals" aria-label="오늘의 쿠팡 특가 보기">
+        <span class="ribbon-flame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.2 2.5c.4 3-1.2 4.4-2.6 5.9C8.1 9.9 7 11.6 7 14a5.2 5.2 0 0010.4 0c0-2.2-1-3.8-2.2-5.2-.5 1.1-1.1 1.7-1.9 2.1.4-3.2-.2-6-.9-7.4-.3-.7-.5-1-.2-1z" fill="#FFC08A" stroke="none"/></svg></span>
+        <span class="ribbon-copy">
+          <small>오늘의 쿠팡 특가</small>
+          <strong>${esc(top.name)} <em>${won(top.price)}</em></strong>
+        </span>
+        <span class="ribbon-side">
+          <span class="ribbon-pct">${top.discount}%</span>
+          <span class="ribbon-go">보러가기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>` : '';
+    } else {
+      slot.innerHTML = '';
+    }
+    updateFavCount();
+  }
+
+  function updateFavCount() {
+    const el = $('#favCount');
+    if (!el) return;
+    el.textContent = String(favs.size);
+    el.hidden = favs.size === 0;
+    $$('[data-action="toggle-fav"]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(state.favOnly));
+      b.innerHTML = `★ 즐겨찾기 ${favs.size ? `<b style="font-weight:850">${favs.size}</b>` : ''}`;
+    });
+  }
+
+  function refreshList() {
+    const list = filteredPlaces();
+    const box = $('#placeList');
+    const line = $('#resultLine');
+    if (box) box.innerHTML = list.map((p) => placeCard(p)).join('');
+    if (line) line.innerHTML = resultText(list);
+    const empty = $('.empty');
+    if (empty) empty.remove();
+    if (!list.length) {
+      const grid = $('#placeList');
+      if (grid) grid.insertAdjacentHTML('afterend', emptyState());
+    }
+  }
+
+  function refreshDeals() {
+    const list = filteredDeals();
+    const box = $('#dealList');
+    const line = $('#dealLine');
+    if (box) box.innerHTML = list.map(dealCard).join('');
+    if (line) line.innerHTML = `<span><b>${list.length}</b>건 · ${DEAL_CAT[state.dealCat].label} · ${DEAL_SORTS.find((s) => s.key === state.dealSort).label}</span><span>가격은 확인 시점 기준</span>`;
+    $$('[data-action="deal-cat"]').forEach((b) => b.setAttribute('aria-pressed', String(state.dealCat === b.dataset.cat)));
+    $$('[data-action="deal-sort"]').forEach((b) => b.setAttribute('aria-pressed', String(state.dealSort === b.dataset.sort)));
+  }
+
+  /* ── toast ── */
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ── sheet / modal ── */
+  function findPlace(id) {
+    return DATA.places.find((x) => x.id === id) || DATA.outing.items.find((x) => x.id === id);
+  }
+  function openSheet(id) {
+    const p = findPlace(id);
+    if (!p) return;
+    $('#sheet').innerHTML = placeSheet(p);
+    $('#sheetWrap').hidden = false;
+    document.body.style.overflow = 'hidden';
+    const btn = $('.sheet-close');
+    if (btn) btn.focus();
+  }
+  function closeSheet() {
+    $('#sheetWrap').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function openModal() {
+    $('#modalWrap').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    $('#modalWrap').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ── favorites ── */
+  function toggleFav(id) {
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favs))); } catch (e) {}
+    $$(`[data-action="fav"][data-id="${CSS.escape(id)}"]`).forEach((b) => {
+      const on = favs.has(id);
+      b.setAttribute('aria-pressed', String(on));
+      if (b.classList.contains('fav-btn')) b.setAttribute('aria-label', (on ? '즐겨찾기 해제: ' : '즐겨찾기: ') + id);
+      if (b.classList.contains('cta')) b.textContent = on ? '★ 즐겨찾기 해제' : '☆ 즐겨찾기에 저장';
+    });
+    updateFavCount();
+    if (state.favOnly) refreshList();
+    const p = findPlace(id);
+    toast(favs.has(id) ? `${p ? p.name : '이곳'}을(를) 즐겨찾기에 저장했어요` : '즐겨찾기에서 뺐어요');
+  }
+
+  /* ── geolocation ── */
+  function askGeo(thenSort = true) {
+    if (!navigator.geolocation) {
+      toast('이 브라우저에서는 위치를 쓸 수 없어요. 권역 필터를 이용해 주세요.');
+      return;
+    }
+    toast('현재 위치를 확인하는 중…');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        state.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        state.geoAsked = true;
+        if (thenSort) state.sort = 'distance';
+        if (state.tab !== 'life') go('life'); else render();
+        toast('내 위치에서 가까운 순으로 정렬했어요');
+      },
+      (err) => {
+        state.geoAsked = true;
+        const denied = err && err.code === 1;
+        toast(denied
+          ? '위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용하면 가까운 순으로 볼 수 있어요.'
+          : '위치를 확인하지 못했어요. 잠시 후 다시 시도하거나 권역 필터를 이용해 주세요.');
+        if (state.tab === 'life') render();
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+    );
+  }
+
+  /* ── events ── */
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const a = el.dataset.action;
+    if (a === 'go') {
+      e.preventDefault();
+      const opts = {};
+      if (el.dataset.cat) opts.cat = el.dataset.cat;
+      if (el.dataset.open) opts.open = true;
+      if (el.dataset.fav) opts.fav = true;
+      if (el.dataset.late) { opts.open = true; opts.late = true; }
+      go(el.dataset.tab, opts);
+    } else if (a === 'fav') {
+      e.preventDefault();
+      toggleFav(el.dataset.id);
+    } else if (a === 'open-place') {
+      e.preventDefault();
+      openSheet(el.dataset.id);
+    } else if (a === 'close-sheet') {
+      closeSheet();
+    } else if (a === 'close-modal') {
+      closeModal();
+    } else if (a === 'region') {
+      state.region = el.dataset.region;
+      render();
+    } else if (a === 'province') {
+      state.province = el.dataset.province;
+      render();
+    } else if (a === 'cat') {
+      state.cat = el.dataset.cat;
+      if (state.cat === 'outing') { state.openOnly = false; state.late = false; }
+      render();
+    } else if (a === 'bus-group') {
+      state.busGroup = el.dataset.group;
+      render();
+    } else if (a === 'deal-cat') {
+      state.dealCat = el.dataset.cat;
+      refreshDeals();
+    } else if (a === 'deal-sort') {
+      state.dealSort = el.dataset.sort;
+      refreshDeals();
+    } else if (a === 'toggle-open') {
+      state.openOnly = !state.openOnly;
+      if (!state.openOnly) state.late = false;
+      render();
+    } else if (a === 'toggle-late') {
+      state.late = !state.late;
+      if (state.late) state.openOnly = true;
+      render();
+    } else if (a === 'toggle-fav') {
+      state.favOnly = !state.favOnly;
+      render();
+    } else if (a === 'news-cat') {
+      state.newsCat = el.dataset.cat;
+      render();
+    } else if (a === 'clear-q') {
+      state.q = '';
+      render();
+      const q = $('#q');
+      if (q) q.focus();
+    } else if (a === 'reset') {
+      Object.assign(state, { q: '', region: 'all', cat: 'all', sort: 'pick', openOnly: false, favOnly: false, late: false, province: 'all' });
+      render();
+    } else if (a === 'install') {
+      openModal();
+    } else if (a === 'geo') {
+      askGeo(true);
+    } else if (a === 'tel') {
+      /* let the browser handle tel: */
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'q') {
+      state.q = e.target.value;
+      const clear = $('.clear-btn');
+      if (state.q && !clear) {
+        e.target.parentElement.insertAdjacentHTML('beforeend', '<button class="clear-btn" type="button" data-action="clear-q" aria-label="검색어 지우기">✕</button>');
+      } else if (!state.q && clear) {
+        clear.remove();
+      }
+      refreshList();
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'sort') {
+      const v = e.target.value;
+      if (v === 'distance' && !state.geo) { askGeo(true); return; }
+      state.sort = v;
+      render();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!$('#sheetWrap').hidden) closeSheet();
+      else if (!$('#modalWrap').hidden) closeModal();
+    }
+  });
+
+  $('#installBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (window.__deferredInstall) {
+      window.__deferredInstall.prompt();
+      window.__deferredInstall = null;
+    } else {
+      openModal();
+    }
+  });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    window.__deferredInstall = e;
+  });
+
+  $('#favJump').addEventListener('click', () => {
+    state.favOnly = true;
+    go('life', { fav: true });
+  });
+
+  window.addEventListener('hashchange', applyHash);
+
+  setInterval(() => {
+    if (!DATA) return;
+    const hero = $('.hero-date');
+    if (hero) {
+      const n = nowKST();
+      hero.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${n.dateText} · 지금 ${n.clock}`;
+    }
+    if (document.hidden) return;
+    if (state.tab === 'life') refreshList();
+    else if (state.tab === 'home') {
+      const n = nowKST();
+      const c = $('#openCount');
+      if (c) c.innerHTML = `${openCountByCat(n).all}<small>곳</small>`;
+    }
+  }, 60000);
+
+  load().then(() => {
+    applyHash();
+  }).catch((err) => {
+    window.__CHEONGJU_ERRORS.push('load: ' + err.message);
+    const view = $('#view');
+    if (view) {
+      view.innerHTML = `<div class="empty" style="margin-top:40px">
+        <div class="e-emoji">📡</div>
+        <h3>정보를 불러오지 못했어요</h3>
+        <p>${esc(err.message)} — 잠시 후 새로고침해 주세요.</p>
+        <button class="cta small" type="button" onclick="location.reload()">새로고침</button>
+      </div>`;
+    }
+  });
+})();

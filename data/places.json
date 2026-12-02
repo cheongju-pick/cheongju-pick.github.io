@@ -1,0 +1,4509 @@
+{
+ "updated": "2026-12-02",
+ "items": [
+  {
+   "id": "상상공장",
+   "name": "상상공장",
+   "cat": "bar",
+   "sub": "술집",
+   "region": "sangdang",
+   "addr": "충청북도 청주시 상당구 북문로1가 128-1 지하1층",
+   "phone": "043-224-7370",
+   "lat": 36.636376,
+   "lng": 127.488729,
+   "map": "https://maps.google.com/?cid=14462835121919033735&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "17:00",
+     "00:30"
+    ],
+    "wed": [
+     "17:00",
+     "00:30"
+    ],
+    "thu": [
+     "17:00",
+     "00:30"
+    ],
+    "fri": [
+     "17:00",
+     "00:30"
+    ],
+    "sat": [
+     "17:00",
+     "00:30"
+    ],
+    "sun": [
+     "17:00",
+     "00:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "술집",
+    "심야"
+   ],
+   "desc": "충청북도 청주시 상당구 북문로1가 128-1 지하1층 · 매일 17:00~00:30 · 전화 043-224-7370",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.5,
+   "ratingCount": 86
+  },
+  {
+   "id": "성안꼴닭",
+   "name": "성안꼴닭",
+   "cat": "bar",
+   "sub": "술집",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 사직대로361번길 22-2",
+   "phone": "043-222-0315",
+   "lat": 36.637795,
+   "lng": 127.487594,
+   "map": "https://maps.google.com/?cid=856383444623314387&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "18:00",
+     "02:00"
+    ],
+    "tue": [
+     "18:00",
+     "02:00"
+    ],
+    "wed": [
+     "18:00",
+     "02:00"
+    ],
+    "thu": [
+     "18:00",
+     "02:00"
+    ],
+    "fri": [
+     "18:00",
+     "02:00"
+    ],
+    "sat": [
+     "18:00",
+     "02:00"
+    ],
+    "sun": [
+     "18:00",
+     "02:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "술집",
+    "심야"
+   ],
+   "desc": "충북 청주시 상당구 사직대로361번길 22-2 · 매일 18:00~02:00 · 전화 043-222-0315",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 13
+  },
+  {
+   "id": "3번출구",
+   "name": "3번출구",
+   "cat": "cafe",
+   "sub": "카페",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 중앙로 30",
+   "phone": "010-2589-1592",
+   "lat": 36.639763,
+   "lng": 127.488815,
+   "map": "https://maps.google.com/?cid=5500959571805697537&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [],
+    "thu": [],
+    "fri": [],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 상당구 중앙로 30 · 휴무 · 전화 010-2589-1592",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 116
+  },
+  {
+   "id": "cafe-gonggi",
+   "name": "Cafe Gonggi",
+   "cat": "cafe",
+   "sub": "카페",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 상당로26번길 15-7",
+   "phone": "043-223-5732",
+   "lat": 36.630888,
+   "lng": 127.491685,
+   "map": "https://maps.google.com/?cid=6784813536066328584&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페"
+   ],
+   "desc": "충북 청주시 상당구 상당로26번길 15-7 · 매일 10:00~22:00 · 전화 043-223-5732",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.8,
+   "ratingCount": 48
+  },
+  {
+   "id": "떡마마-청주율량점",
+   "name": "떡마마 청주율량점",
+   "cat": "food",
+   "sub": "맛집",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 공항로 94 1",
+   "phone": "043-241-8800",
+   "lat": 36.665632,
+   "lng": 127.486906,
+   "map": "https://maps.google.com/?cid=16354804394927649779&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "21:00"
+    ],
+    "tue": [
+     "09:00",
+     "21:00"
+    ],
+    "wed": [
+     "09:00",
+     "21:00"
+    ],
+    "thu": [
+     "09:00",
+     "21:00"
+    ],
+    "fri": [
+     "09:00",
+     "21:00"
+    ],
+    "sat": [
+     "09:00",
+     "21:00"
+    ],
+    "sun": [
+     "09:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집"
+   ],
+   "desc": "충북 청주시 청원구 공항로 94 1 · 매일 09:00~21:00 · 전화 043-241-8800",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 167
+  },
+  {
+   "id": "안동국밥",
+   "name": "안동국밥",
+   "cat": "food",
+   "sub": "율량동 · 국밥·해장",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 1순환로 136 1",
+   "phone": "043-212-4477",
+   "lat": 36.66432,
+   "lng": 127.497773,
+   "map": "https://maps.google.com/?cid=15228451767119012740&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "06:30",
+     "02:00"
+    ],
+    "tue": [
+     "06:30",
+     "02:00"
+    ],
+    "wed": [
+     "06:30",
+     "02:00"
+    ],
+    "thu": [
+     "06:30",
+     "02:00"
+    ],
+    "fri": [
+     "06:30",
+     "02:00"
+    ],
+    "sat": [
+     "06:30",
+     "02:00"
+    ],
+    "sun": [
+     "06:30",
+     "02:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "국밥·해장",
+    "율량동",
+    "심야"
+   ],
+   "desc": "충북 청주시 청원구 1순환로 136 1 · 매일 06:30~02:00 · 전화 043-212-4477",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.0,
+   "ratingCount": 216
+  },
+  {
+   "id": "루프5",
+   "name": "루프5",
+   "cat": "bar",
+   "sub": "율량동 · 술집",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 율량로190번길 63 5",
+   "phone": "010-5576-4567",
+   "lat": 36.665535,
+   "lng": 127.495478,
+   "map": "https://maps.google.com/?cid=3162301106489809767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "18:30",
+     "02:00"
+    ],
+    "tue": [],
+    "wed": [
+     "06:30",
+     "02:00"
+    ],
+    "thu": [
+     "06:30",
+     "03:00"
+    ],
+    "fri": [
+     "06:30",
+     "03:00"
+    ],
+    "sat": [
+     "18:30",
+     "03:00"
+    ],
+    "sun": [
+     "18:30",
+     "02:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "술집",
+    "율량동",
+    "심야"
+   ],
+   "desc": "충북 청주시 청원구 율량로190번길 63 5 · 평일 06:30~02:00·06:30~03:00·18:30~02:00, 주말 18:30~02:00·18:30~03:00 · 전화 010-5576-4567",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.6,
+   "ratingCount": 30
+  },
+  {
+   "id": "두꺼비식당",
+   "name": "두꺼비식당",
+   "cat": "food",
+   "sub": "맛집",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 진재로31번길 29 1",
+   "phone": "043-263-8847",
+   "lat": 36.633386,
+   "lng": 127.427823,
+   "map": "https://maps.google.com/?cid=4139266538336098571&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "07:00",
+     "23:00"
+    ],
+    "tue": [
+     "07:00",
+     "23:00"
+    ],
+    "wed": [
+     "07:00",
+     "23:00"
+    ],
+    "thu": [
+     "07:00",
+     "23:00"
+    ],
+    "fri": [
+     "07:00",
+     "23:00"
+    ],
+    "sat": [
+     "07:00",
+     "23:00"
+    ],
+    "sun": [
+     "07:00",
+     "23:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집"
+   ],
+   "desc": "충북 청주시 흥덕구 진재로31번길 29 1 · 매일 07:00~23:00 · 전화 043-263-8847",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 288
+  },
+  {
+   "id": "신림춘천집-청주지웰시티점",
+   "name": "신림춘천집 청주지웰시티점",
+   "cat": "food",
+   "sub": "맛집",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 진재로110번길 7 1",
+   "phone": "0507-1340-5527",
+   "lat": 36.641067,
+   "lng": 127.431082,
+   "map": "https://maps.google.com/?cid=15676739208009790388&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:30",
+     "22:00"
+    ],
+    "tue": [
+     "11:30",
+     "22:00"
+    ],
+    "wed": [
+     "11:30",
+     "22:00"
+    ],
+    "thu": [
+     "11:30",
+     "22:00"
+    ],
+    "fri": [
+     "11:30",
+     "22:00"
+    ],
+    "sat": [
+     "11:30",
+     "22:00"
+    ],
+    "sun": [
+     "11:30",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집"
+   ],
+   "desc": "충북 청주시 흥덕구 진재로110번길 7 1 · 매일 11:30~22:00 · 전화 0507-1340-5527",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 209
+  },
+  {
+   "id": "편편집-청주복대점",
+   "name": "편편집 청주복대점",
+   "cat": "food",
+   "sub": "복대동 · 맛집",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 죽천로 97-8",
+   "phone": "043-716-0535",
+   "lat": 36.63787,
+   "lng": 127.433881,
+   "map": "https://maps.google.com/?cid=8769051687616487283&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:00",
+     "22:00"
+    ],
+    "tue": [
+     "11:00",
+     "22:00"
+    ],
+    "wed": [
+     "11:00",
+     "22:00"
+    ],
+    "thu": [
+     "11:00",
+     "22:00"
+    ],
+    "fri": [
+     "11:00",
+     "22:00"
+    ],
+    "sat": [
+     "11:00",
+     "22:00"
+    ],
+    "sun": [
+     "11:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "복대동"
+   ],
+   "desc": "충북 청주시 흥덕구 죽천로 97-8 · 매일 11:00~22:00 · 전화 043-716-0535",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.8,
+   "ratingCount": 45
+  },
+  {
+   "id": "창심관-지웰시티점",
+   "name": "창심관 지웰시티점",
+   "cat": "food",
+   "sub": "고기·구이",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 진재로 108 1",
+   "phone": "043-233-6568",
+   "lat": 36.640788,
+   "lng": 127.430742,
+   "map": "https://maps.google.com/?cid=2436307441321141034&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:00",
+     "00:30"
+    ],
+    "tue": [
+     "11:00",
+     "00:30"
+    ],
+    "wed": [
+     "11:00",
+     "00:30"
+    ],
+    "thu": [
+     "11:00",
+     "00:30"
+    ],
+    "fri": [
+     "11:00",
+     "00:30"
+    ],
+    "sat": [
+     "11:30",
+     "23:00"
+    ],
+    "sun": [
+     "11:30",
+     "23:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "고기·구이",
+    "심야"
+   ],
+   "desc": "충북 청주시 흥덕구 진재로 108 1 · 평일 11:00~00:30, 주말 11:30~23:00 · 전화 043-233-6568",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.9,
+   "ratingCount": 32
+  },
+  {
+   "id": "목구멍-청주점",
+   "name": "목구멍 청주점",
+   "cat": "food",
+   "sub": "고기·구이",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 진재로 101",
+   "phone": "043-234-7792",
+   "lat": 36.640248,
+   "lng": 127.430259,
+   "map": "https://maps.google.com/?cid=7481006664334855229&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "16:30",
+     "03:00"
+    ],
+    "tue": [
+     "16:30",
+     "03:00"
+    ],
+    "wed": [
+     "16:30",
+     "03:00"
+    ],
+    "thu": [
+     "16:30",
+     "03:00"
+    ],
+    "fri": [
+     "16:30",
+     "03:00"
+    ],
+    "sat": [
+     "16:30",
+     "03:00"
+    ],
+    "sun": [
+     "16:30",
+     "03:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "고기·구이",
+    "심야"
+   ],
+   "desc": "충북 청주시 흥덕구 진재로 101 · 매일 16:30~03:00 · 전화 043-234-7792",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 82
+  },
+  {
+   "id": "먹성집-복대점",
+   "name": "먹성집 복대점",
+   "cat": "food",
+   "sub": "복대동 · 맛집",
+   "region": "heungdeok",
+   "addr": "충청북도 청주시 흥덕구 복대동",
+   "phone": "0507-1386-0138",
+   "lat": 36.64107,
+   "lng": 127.430795,
+   "map": "https://maps.google.com/?cid=17482594070065849627&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "17:00",
+     "01:00"
+    ],
+    "tue": [
+     "17:00",
+     "01:00"
+    ],
+    "wed": [
+     "17:00",
+     "01:00"
+    ],
+    "thu": [
+     "17:00",
+     "01:00"
+    ],
+    "fri": [
+     "17:00",
+     "01:00"
+    ],
+    "sat": [
+     "17:00",
+     "01:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "복대동",
+    "심야"
+   ],
+   "desc": "충청북도 청주시 흥덕구 복대동 3239 · 매일 17:00~01:00 · 전화 0507-1386-0138",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.6,
+   "ratingCount": 14
+  },
+  {
+   "id": "episode",
+   "name": "EPISODE",
+   "cat": "bar",
+   "sub": "술집",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 대신로73번길 75 1",
+   "phone": "043-264-1505",
+   "lat": 36.6394,
+   "lng": 127.431064,
+   "map": "https://maps.google.com/?cid=2115043719926409716&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "17:00",
+     "03:00"
+    ],
+    "tue": [
+     "17:00",
+     "03:00"
+    ],
+    "wed": [
+     "17:00",
+     "03:00"
+    ],
+    "thu": [
+     "17:00",
+     "03:00"
+    ],
+    "fri": [
+     "17:00",
+     "03:00"
+    ],
+    "sat": [
+     "17:00",
+     "03:00"
+    ],
+    "sun": [
+     "17:00",
+     "03:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "술집",
+    "심야"
+   ],
+   "desc": "충북 청주시 흥덕구 대신로73번길 75 1 · 매일 17:00~03:00 · 전화 043-264-1505",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.6,
+   "ratingCount": 19
+  },
+  {
+   "id": "쭈미쭈미",
+   "name": "쭈미쭈미",
+   "cat": "food",
+   "sub": "산남동 · 맛집",
+   "region": "seowon",
+   "addr": "충청북도 청주시 서원구 산남동 33-4",
+   "phone": "043-293-2580",
+   "lat": 36.608345,
+   "lng": 127.475801,
+   "map": "https://maps.google.com/?cid=17195240517888896310&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:00",
+     "21:30"
+    ],
+    "tue": [
+     "11:00",
+     "21:30"
+    ],
+    "wed": [
+     "11:00",
+     "21:30"
+    ],
+    "thu": [
+     "11:00",
+     "21:30"
+    ],
+    "fri": [
+     "11:00",
+     "21:30"
+    ],
+    "sat": [
+     "11:00",
+     "21:30"
+    ],
+    "sun": [
+     "11:00",
+     "21:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "산남동"
+   ],
+   "desc": "충청북도 청주시 서원구 산남동 33-4 · 매일 11:00~21:30 · 전화 043-293-2580",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 415
+  },
+  {
+   "id": "outro-coffee",
+   "name": "Outro Coffee",
+   "cat": "cafe",
+   "sub": "낭성면 · 카페",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 낭성면 산성로 676 1",
+   "phone": "043-221-6222",
+   "lat": 36.650547,
+   "lng": 127.546281,
+   "map": "https://maps.google.com/?cid=17286920576103958298&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "11:00",
+     "19:50"
+    ],
+    "wed": [
+     "11:00",
+     "19:50"
+    ],
+    "thu": [
+     "11:00",
+     "19:50"
+    ],
+    "fri": [
+     "11:00",
+     "19:50"
+    ],
+    "sat": [
+     "11:00",
+     "19:50"
+    ],
+    "sun": [
+     "11:00",
+     "19:50"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페",
+    "낭성면"
+   ],
+   "desc": "충북 청주시 상당구 낭성면 산성로 676 1 · 매일 11:00~19:50 · 전화 043-221-6222",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 205
+  },
+  {
+   "id": "부엉이곳간",
+   "name": "부엉이곳간",
+   "cat": "cafe",
+   "sub": "산남동 · 카페",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 산남동 503",
+   "phone": "043-284-1279",
+   "lat": 36.611536,
+   "lng": 127.469831,
+   "map": "https://maps.google.com/?cid=15999777863187521522&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "21:00"
+    ],
+    "tue": [
+     "08:30",
+     "21:00"
+    ],
+    "wed": [
+     "08:30",
+     "21:00"
+    ],
+    "thu": [
+     "08:30",
+     "21:00"
+    ],
+    "fri": [
+     "08:30",
+     "21:00"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페",
+    "산남동",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 서원구 산남동 503 · 평일 08:30~21:00, 주말 휴무 · 전화 043-284-1279",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 38
+  },
+  {
+   "id": "산남동트럭",
+   "name": "산남동트럭",
+   "cat": "bar",
+   "sub": "술집",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 산남로70번길 26",
+   "phone": "010-4858-4573",
+   "lat": 36.612276,
+   "lng": 127.466452,
+   "map": "https://maps.google.com/?cid=12118616931727854568&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "16:30",
+     "01:00"
+    ],
+    "tue": [
+     "16:30",
+     "01:00"
+    ],
+    "wed": [
+     "16:30",
+     "01:00"
+    ],
+    "thu": [
+     "16:30",
+     "01:00"
+    ],
+    "fri": [
+     "16:30",
+     "03:00"
+    ],
+    "sat": [
+     "16:30",
+     "03:00"
+    ],
+    "sun": [
+     "16:30",
+     "01:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "술집",
+    "심야"
+   ],
+   "desc": "충북 청주시 서원구 산남로70번길 26 · 매일 16:30~01:00 · 전화 010-4858-4573",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.9,
+   "ratingCount": 69
+  },
+  {
+   "id": "오성당",
+   "name": "오성당",
+   "cat": "food",
+   "sub": "가경동 · 맛집",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 풍산로 55 1",
+   "phone": "043-256-7197",
+   "lat": 36.627596,
+   "lng": 127.436294,
+   "map": "https://maps.google.com/?cid=5054026816852656641&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:00",
+     "20:30"
+    ],
+    "tue": [
+     "11:00",
+     "20:30"
+    ],
+    "wed": [
+     "11:00",
+     "20:30"
+    ],
+    "thu": [
+     "11:00",
+     "20:30"
+    ],
+    "fri": [
+     "11:00",
+     "20:30"
+    ],
+    "sat": [
+     "11:00",
+     "20:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "가경동"
+   ],
+   "desc": "충북 청주시 흥덕구 풍산로 55 1 · 평일 11:00~20:30, 주말 11:00~20:00 · 전화 043-256-7197",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.1,
+   "ratingCount": 414
+  },
+  {
+   "id": "브루클린바이브-청주-가경점",
+   "name": "브루클린바이브 청주 가경점",
+   "cat": "food",
+   "sub": "맛집",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 서현로 60 1",
+   "phone": "010-5957-7060",
+   "lat": 36.617351,
+   "lng": 127.428071,
+   "map": "https://maps.google.com/?cid=736947788924633194&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:00",
+     "21:30"
+    ],
+    "tue": [
+     "11:00",
+     "21:30"
+    ],
+    "wed": [
+     "11:00",
+     "21:30"
+    ],
+    "thu": [
+     "11:00",
+     "21:30"
+    ],
+    "fri": [
+     "11:00",
+     "21:30"
+    ],
+    "sat": [
+     "11:00",
+     "21:30"
+    ],
+    "sun": [
+     "11:00",
+     "21:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집"
+   ],
+   "desc": "충북 청주시 흥덕구 서현로 60 1 · 매일 11:00~21:30 · 전화 010-5957-7060",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.6,
+   "ratingCount": 86
+  },
+  {
+   "id": "더하고부대찌개가경점",
+   "name": "더하고부대찌개가경점",
+   "cat": "food",
+   "sub": "가경동 · 맛집",
+   "region": "heungdeok",
+   "addr": "충청북도 청주시 흥덕구 가경동 1450-2",
+   "phone": "043-232-1588",
+   "lat": 36.626206,
+   "lng": 127.433625,
+   "map": "https://maps.google.com/?cid=10534402601047390984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "21:30"
+    ],
+    "tue": [
+     "10:00",
+     "21:30"
+    ],
+    "wed": [
+     "10:00",
+     "21:30"
+    ],
+    "thu": [
+     "10:00",
+     "21:30"
+    ],
+    "fri": [
+     "10:00",
+     "21:30"
+    ],
+    "sat": [
+     "10:00",
+     "21:30"
+    ],
+    "sun": [
+     "10:00",
+     "21:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "가경동"
+   ],
+   "desc": "충청북도 청주시 흥덕구 가경동 1450-2 · 매일 10:00~21:30 · 전화 043-232-1588",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.7,
+   "ratingCount": 34
+  },
+  {
+   "id": "소주신랑보쌈부인-충북대점",
+   "name": "소주신랑보쌈부인 충북대점",
+   "cat": "food",
+   "sub": "맛집",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 1순환로674번길 26 3",
+   "phone": "043-260-1477",
+   "lat": 36.632791,
+   "lng": 127.459136,
+   "map": "https://maps.google.com/?cid=8418150699288922468&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:00",
+     "15:00"
+    ],
+    "tue": [
+     "11:00",
+     "15:00"
+    ],
+    "wed": [
+     "11:00",
+     "15:00"
+    ],
+    "thu": [
+     "11:00",
+     "15:00"
+    ],
+    "fri": [
+     "11:00",
+     "15:00"
+    ],
+    "sat": [],
+    "sun": [
+     "11:00",
+     "15:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집"
+   ],
+   "desc": "충북 청주시 서원구 1순환로674번길 26 3 · 매일 11:00~15:00 · 전화 043-260-1477",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.5,
+   "ratingCount": 214
+  },
+  {
+   "id": "투썸플레이스-충북대중문점",
+   "name": "투썸플레이스 충북대중문점",
+   "cat": "cafe",
+   "sub": "카페",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 내수동로 112 1-4",
+   "phone": "043-903-0450",
+   "lat": 36.633654,
+   "lng": 127.459717,
+   "map": "https://maps.google.com/?cid=14956491766594357304&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:00",
+     "01:00"
+    ],
+    "tue": [
+     "08:00",
+     "01:00"
+    ],
+    "wed": [
+     "08:00",
+     "01:00"
+    ],
+    "thu": [
+     "08:00",
+     "01:00"
+    ],
+    "fri": [
+     "08:00",
+     "01:00"
+    ],
+    "sat": [
+     "08:00",
+     "01:00"
+    ],
+    "sun": [
+     "08:00",
+     "01:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페",
+    "심야"
+   ],
+   "desc": "충북 청주시 서원구 내수동로 112 1-4 · 매일 08:00~01:00 · 전화 043-903-0450",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 63
+  },
+  {
+   "id": "백운식당",
+   "name": "백운식당",
+   "cat": "food",
+   "sub": "용암동 · 맛집",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 중흥로187번길 17 1",
+   "phone": "043-297-5793",
+   "lat": 36.619876,
+   "lng": 127.512763,
+   "map": "https://maps.google.com/?cid=9327515804693150892&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:30",
+     "14:00"
+    ],
+    "tue": [
+     "11:30",
+     "14:00"
+    ],
+    "wed": [
+     "11:30",
+     "14:00"
+    ],
+    "thu": [
+     "11:30",
+     "14:00"
+    ],
+    "fri": [
+     "11:30",
+     "14:00"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "용암동",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 상당구 중흥로187번길 17 1 · 평일 11:30~14:00, 주말 휴무 · 전화 043-297-5793",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 110
+  },
+  {
+   "id": "오니아이요",
+   "name": "오니아이요",
+   "cat": "food",
+   "sub": "맛집",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 중고개로125번길 32-14 1",
+   "phone": "043-288-5040",
+   "lat": 36.615919,
+   "lng": 127.515293,
+   "map": "https://maps.google.com/?cid=17063278296070557353&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "11:00",
+     "21:00"
+    ],
+    "wed": [
+     "11:00",
+     "21:00"
+    ],
+    "thu": [
+     "11:00",
+     "21:00"
+    ],
+    "fri": [
+     "11:00",
+     "21:00"
+    ],
+    "sat": [
+     "11:00",
+     "21:00"
+    ],
+    "sun": [
+     "11:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집"
+   ],
+   "desc": "충북 청주시 상당구 중고개로125번길 32-14 1 · 매일 11:00~21:00 · 전화 043-288-5040",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.8,
+   "ratingCount": 38
+  },
+  {
+   "id": "their-there-cafe",
+   "name": "Their There Cafe",
+   "cat": "cafe",
+   "sub": "용암동 · 카페",
+   "region": "sangdang",
+   "addr": "충청북도 청주시 상당구 용암동 764",
+   "phone": "043-295-9000",
+   "lat": 36.612468,
+   "lng": 127.49808,
+   "map": "https://maps.google.com/?cid=7422374158329891237&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페",
+    "용암동"
+   ],
+   "desc": "충청북도 청주시 상당구 용암동 764 · 매일 10:00~22:00 · 전화 043-295-9000",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 351
+  },
+  {
+   "id": "caphe-cozy",
+   "name": "Caphe Cozy",
+   "cat": "cafe",
+   "sub": "카페",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 낙가산로 9 1",
+   "phone": "043-287-0878",
+   "lat": 36.618748,
+   "lng": 127.524204,
+   "map": "https://maps.google.com/?cid=4361660832461288501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페"
+   ],
+   "desc": "충북 청주시 상당구 낙가산로 9 1 · 매일 10:00~22:00 · 전화 043-287-0878",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 154
+  },
+  {
+   "id": "대명도리탕",
+   "name": "대명도리탕",
+   "cat": "food",
+   "sub": "봉명동 · 맛집",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 백봉로 188-1 1",
+   "phone": "043-268-2560",
+   "lat": 36.649141,
+   "lng": 127.456484,
+   "map": "https://maps.google.com/?cid=5882631975323287872&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "06:00",
+     "22:00"
+    ],
+    "tue": [
+     "06:00",
+     "22:00"
+    ],
+    "wed": [
+     "06:00",
+     "22:00"
+    ],
+    "thu": [
+     "06:00",
+     "22:00"
+    ],
+    "fri": [
+     "06:00",
+     "22:00"
+    ],
+    "sat": [
+     "06:00",
+     "22:00"
+    ],
+    "sun": [
+     "06:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "봉명동"
+   ],
+   "desc": "충북 청주시 흥덕구 백봉로 188-1 1 · 매일 06:00~22:00 · 전화 043-268-2560",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.1,
+   "ratingCount": 607
+  },
+  {
+   "id": "숯토리-청주봉명점",
+   "name": "숯토리 청주봉명점",
+   "cat": "bar",
+   "sub": "맛집",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 덕암로114번길 70 1",
+   "phone": "0507-1423-5818",
+   "lat": 36.65005,
+   "lng": 127.458772,
+   "map": "https://maps.google.com/?cid=8465449753330168816&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "18:00",
+     "03:00"
+    ],
+    "tue": [],
+    "wed": [
+     "18:00",
+     "03:00"
+    ],
+    "thu": [
+     "18:00",
+     "03:00"
+    ],
+    "fri": [
+     "18:00",
+     "03:00"
+    ],
+    "sat": [
+     "18:00",
+     "03:00"
+    ],
+    "sun": [
+     "18:00",
+     "03:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "술집",
+    "심야"
+   ],
+   "desc": "충북 청주시 흥덕구 덕암로114번길 70 1 · 매일 18:00~03:00 · 전화 0507-1423-5818",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 55
+  },
+  {
+   "id": "육거리소문난만두",
+   "name": "육거리소문난만두",
+   "cat": "food",
+   "sub": "맛집",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 상당로1번길 36 1",
+   "phone": "043-252-1195",
+   "lat": 36.628336,
+   "lng": 127.488856,
+   "map": "https://maps.google.com/?cid=2974852991790583707&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "19:00"
+    ],
+    "tue": [
+     "09:00",
+     "19:00"
+    ],
+    "wed": [
+     "09:00",
+     "19:00"
+    ],
+    "thu": [
+     "09:00",
+     "19:00"
+    ],
+    "fri": [
+     "09:00",
+     "19:00"
+    ],
+    "sat": [
+     "09:00",
+     "19:00"
+    ],
+    "sun": [
+     "09:00",
+     "19:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집"
+   ],
+   "desc": "충북 청주시 상당구 상당로1번길 36 1 · 매일 09:00~19:00 · 전화 043-252-1195",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.8,
+   "ratingCount": 510
+  },
+  {
+   "id": "fullmoon",
+   "name": "Fullmoon",
+   "cat": "food",
+   "sub": "수동 · 맛집",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 수암로 46-8 지하2층",
+   "phone": "043-224-5152",
+   "lat": 36.646278,
+   "lng": 127.494751,
+   "map": "https://maps.google.com/?cid=13320010433271442093&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:30",
+     "23:30"
+    ],
+    "tue": [
+     "10:30",
+     "23:30"
+    ],
+    "wed": [
+     "10:30",
+     "23:30"
+    ],
+    "thu": [
+     "10:30",
+     "23:30"
+    ],
+    "fri": [
+     "10:30",
+     "23:30"
+    ],
+    "sat": [
+     "10:30",
+     "23:30"
+    ],
+    "sun": [
+     "10:30",
+     "23:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "수동"
+   ],
+   "desc": "충북 청주시 상당구 수암로 46-8 지하2층 · 매일 10:30~23:30 · 전화 043-224-5152",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.1,
+   "ratingCount": 876
+  },
+  {
+   "id": "오지-ohji",
+   "name": "오지 OHJI",
+   "cat": "food",
+   "sub": "수동 · 맛집",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 수암로36번길 13 3-4",
+   "phone": "0507-1329-5611",
+   "lat": 36.646029,
+   "lng": 127.494769,
+   "map": "https://maps.google.com/?cid=5835227112477870854&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:30",
+     "23:59"
+    ],
+    "tue": [
+     "10:30",
+     "23:59"
+    ],
+    "wed": [
+     "10:30",
+     "23:59"
+    ],
+    "thu": [
+     "10:30",
+     "23:59"
+    ],
+    "fri": [
+     "10:30",
+     "23:59"
+    ],
+    "sat": [
+     "10:30",
+     "23:59"
+    ],
+    "sun": [
+     "10:30",
+     "23:59"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "맛집",
+    "수동"
+   ],
+   "desc": "충북 청주시 상당구 수암로36번길 13 3-4 · 매일 10:30~23:59 · 전화 0507-1329-5611",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 528
+  },
+  {
+   "id": "봉용불고기",
+   "name": "봉용불고기",
+   "cat": "food",
+   "sub": "고기·구이",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 중앙로 108 1",
+   "phone": "043-259-8124",
+   "lat": 36.646619,
+   "lng": 127.488441,
+   "map": "https://maps.google.com/?cid=11843510306971489994&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:00",
+     "21:30"
+    ],
+    "tue": [
+     "08:00",
+     "21:30"
+    ],
+    "wed": [
+     "08:00",
+     "21:30"
+    ],
+    "thu": [
+     "08:00",
+     "21:30"
+    ],
+    "fri": [
+     "08:00",
+     "21:30"
+    ],
+    "sat": [
+     "08:00",
+     "21:30"
+    ],
+    "sun": [
+     "08:00",
+     "21:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "고기·구이"
+   ],
+   "desc": "충북 청주시 청원구 중앙로 108 1 · 매일 08:00~21:30 · 전화 043-259-8124",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.0,
+   "ratingCount": 1650
+  },
+  {
+   "id": "남주동해장국",
+   "name": "남주동해장국",
+   "cat": "food",
+   "sub": "Namju동 · 해장국",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 무심동로304번길 10 1",
+   "phone": "043-256-8575",
+   "lat": 36.629198,
+   "lng": 127.485196,
+   "map": "https://maps.google.com/?cid=11573125835586733464&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "06:00",
+     "21:00"
+    ],
+    "wed": [
+     "06:00",
+     "21:00"
+    ],
+    "thu": [
+     "06:00",
+     "21:00"
+    ],
+    "fri": [
+     "06:00",
+     "21:00"
+    ],
+    "sat": [
+     "06:00",
+     "21:00"
+    ],
+    "sun": [
+     "06:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "해장국",
+    "Namju동"
+   ],
+   "desc": "충북 청주시 상당구 무심동로304번길 10 1 · 매일 06:00~21:00 · 전화 043-256-8575",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 441
+  },
+  {
+   "id": "우미솥-청주제일국밥",
+   "name": "우미솥 청주제일국밥",
+   "cat": "food",
+   "sub": "오창읍 · 국밥·해장",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 오창읍 2산단1로 14",
+   "phone": "070-8666-3056",
+   "lat": 36.731748,
+   "lng": 127.450566,
+   "map": "https://maps.google.com/?cid=15100474810051611607&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:30",
+     "21:00"
+    ],
+    "tue": [
+     "09:30",
+     "21:00"
+    ],
+    "wed": [
+     "09:30",
+     "21:00"
+    ],
+    "thu": [
+     "09:30",
+     "21:00"
+    ],
+    "fri": [
+     "09:30",
+     "21:00"
+    ],
+    "sat": [
+     "09:30",
+     "21:00"
+    ],
+    "sun": [
+     "09:30",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "국밥·해장",
+    "오창읍"
+   ],
+   "desc": "충북 청주시 청원구 오창읍 2산단1로 14 · 매일 09:30~21:00 · 전화 070-8666-3056",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.5,
+   "ratingCount": 71
+  },
+  {
+   "id": "포차중문-충북대점",
+   "name": "포차중문 충북대점",
+   "cat": "bar",
+   "sub": "사창동 · 포차",
+   "region": "seowon",
+   "addr": "충청북도 청주시 서원구 사창동 417",
+   "phone": "0507-1389-9144",
+   "lat": 36.633204,
+   "lng": 127.458668,
+   "map": "https://maps.google.com/?cid=13836802446632811555&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "17:00",
+     "07:00"
+    ],
+    "tue": [
+     "17:00",
+     "07:00"
+    ],
+    "wed": [
+     "17:00",
+     "07:00"
+    ],
+    "thu": [
+     "17:00",
+     "07:00"
+    ],
+    "fri": [
+     "17:00",
+     "07:00"
+    ],
+    "sat": [
+     "17:00",
+     "07:00"
+    ],
+    "sun": [
+     "17:00",
+     "07:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "술집",
+    "사창동",
+    "심야"
+   ],
+   "desc": "충청북도 청주시 서원구 사창동 417 · 매일 17:00~07:00 · 전화 0507-1389-9144",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 1
+  },
+  {
+   "id": "딜라이트",
+   "name": "딜라이트",
+   "cat": "bar",
+   "sub": "용담동 · 호프·맥주",
+   "region": "sangdang",
+   "addr": "충청북도 청주시 상당구 용담동 449",
+   "phone": "043-221-8686",
+   "lat": 36.638486,
+   "lng": 127.511421,
+   "map": "https://maps.google.com/?cid=16063027768266699359&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:30",
+     "22:00"
+    ],
+    "tue": [
+     "10:30",
+     "22:00"
+    ],
+    "wed": [
+     "10:30",
+     "22:00"
+    ],
+    "thu": [
+     "10:30",
+     "22:00"
+    ],
+    "fri": [
+     "10:30",
+     "22:00"
+    ],
+    "sat": [
+     "10:30",
+     "22:00"
+    ],
+    "sun": [
+     "10:30",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "술집",
+    "용담동"
+   ],
+   "desc": "충청북도 청주시 상당구 용담동 449 · 매일 10:30~22:00 · 전화 043-221-8686",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 38
+  },
+  {
+   "id": "엔트라포레",
+   "name": "엔트라포레",
+   "cat": "cafe",
+   "sub": "남일면 · 카페",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 남일면 가좌신송로 190-53",
+   "phone": "0507-1353-7449",
+   "lat": 36.569464,
+   "lng": 127.479154,
+   "map": "https://maps.google.com/?cid=1542408318912958609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:00",
+     "22:00"
+    ],
+    "tue": [
+     "11:00",
+     "22:00"
+    ],
+    "wed": [
+     "11:00",
+     "22:00"
+    ],
+    "thu": [
+     "11:00",
+     "22:00"
+    ],
+    "fri": [
+     "11:00",
+     "22:00"
+    ],
+    "sat": [
+     "11:00",
+     "22:00"
+    ],
+    "sun": [
+     "11:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페",
+    "남일면"
+   ],
+   "desc": "충북 청주시 상당구 남일면 가좌신송로 190-53 · 매일 11:00~22:00 · 전화 0507-1353-7449",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 188
+  },
+  {
+   "id": "더블루체어라운지",
+   "name": "더블루체어라운지",
+   "cat": "cafe",
+   "sub": "카페",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 2순환로 1618 1",
+   "phone": "043-285-3651",
+   "lat": 36.601047,
+   "lng": 127.458795,
+   "map": "https://maps.google.com/?cid=13729162405202784585&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "카페"
+   ],
+   "desc": "충북 청주시 서원구 2순환로 1618 1 · 매일 10:00~22:00 · 전화 043-285-3651",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 373
+  },
+  {
+   "id": "벽돌곱창-지웰복대점",
+   "name": "벽돌곱창 지웰복대점",
+   "cat": "food",
+   "sub": "복대동 · 곱창",
+   "region": "heungdeok",
+   "addr": "충청북도 청주시 흥덕구 복대동",
+   "phone": "0507-1378-1682",
+   "lat": 36.639449,
+   "lng": 127.433683,
+   "map": "https://maps.google.com/?cid=5590140411165672501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "17:00",
+     "02:00"
+    ],
+    "tue": [
+     "17:00",
+     "02:00"
+    ],
+    "wed": [
+     "17:00",
+     "02:00"
+    ],
+    "thu": [
+     "17:00",
+     "02:00"
+    ],
+    "fri": [
+     "17:00",
+     "02:00"
+    ],
+    "sat": [
+     "17:00",
+     "02:00"
+    ],
+    "sun": [
+     "17:00",
+     "02:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "곱창",
+    "복대동",
+    "심야"
+   ],
+   "desc": "충청북도 청주시 흥덕구 복대동 3268 · 매일 17:00~02:00 · 전화 0507-1378-1682",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.6,
+   "ratingCount": 10
+  },
+  {
+   "id": "한뜰닭발통닭",
+   "name": "한뜰닭발통닭",
+   "cat": "food",
+   "sub": "닭발",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 진재로 87 1",
+   "phone": "043-239-5252",
+   "lat": 36.638889,
+   "lng": 127.43,
+   "map": "https://maps.google.com/?cid=13914091203517295843&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "17:00",
+     "01:00"
+    ],
+    "tue": [
+     "17:00",
+     "01:00"
+    ],
+    "wed": [
+     "17:00",
+     "01:00"
+    ],
+    "thu": [
+     "17:00",
+     "01:00"
+    ],
+    "fri": [
+     "17:00",
+     "01:00"
+    ],
+    "sat": [
+     "17:00",
+     "01:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "닭발",
+    "심야"
+   ],
+   "desc": "충북 청주시 흥덕구 진재로 87 1 · 매일 17:00~01:00 · 전화 043-239-5252",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.1,
+   "ratingCount": 234
+  },
+  {
+   "id": "삼학도수산",
+   "name": "삼학도수산",
+   "cat": "food",
+   "sub": "회·해산물",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 비하로 30 1-2",
+   "phone": "043-273-8307",
+   "lat": 36.629813,
+   "lng": 127.42514,
+   "map": "https://maps.google.com/?cid=16541134399491326839&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:30",
+     "15:00"
+    ],
+    "tue": [
+     "11:30",
+     "15:00"
+    ],
+    "wed": [
+     "11:30",
+     "15:00"
+    ],
+    "thu": [
+     "11:30",
+     "15:00"
+    ],
+    "fri": [
+     "11:30",
+     "15:00"
+    ],
+    "sat": [
+     "11:30",
+     "23:30"
+    ],
+    "sun": [
+     "11:30",
+     "23:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "회·해산물"
+   ],
+   "desc": "충북 청주시 흥덕구 비하로 30 1-2 · 평일 11:30~15:00, 주말 11:30~23:30 · 전화 043-273-8307",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.0,
+   "ratingCount": 441
+  },
+  {
+   "id": "원산냉면",
+   "name": "원산냉면",
+   "cat": "food",
+   "sub": "봉명동 · 냉면",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 직지대로 611 1",
+   "phone": "043-276-3355",
+   "lat": 36.643377,
+   "lng": 127.460999,
+   "map": "https://maps.google.com/?cid=16364436946189238118&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "16:00"
+    ],
+    "tue": [
+     "10:00",
+     "16:00"
+    ],
+    "wed": [],
+    "thu": [
+     "10:00",
+     "16:00"
+    ],
+    "fri": [
+     "10:00",
+     "16:00"
+    ],
+    "sat": [
+     "10:00",
+     "16:00"
+    ],
+    "sun": [
+     "10:00",
+     "16:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "냉면",
+    "봉명동"
+   ],
+   "desc": "충북 청주시 흥덕구 직지대로 611 1 · 매일 10:00~16:00 · 전화 043-276-3355",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.1,
+   "ratingCount": 971
+  },
+  {
+   "id": "상무초밥-청주점",
+   "name": "상무초밥 청주점",
+   "cat": "food",
+   "sub": "초밥",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 대농로 49",
+   "phone": "043-237-2009",
+   "lat": 36.642053,
+   "lng": 127.42811,
+   "map": "https://maps.google.com/?cid=1358640350141040847&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:30",
+     "22:00"
+    ],
+    "tue": [
+     "11:30",
+     "22:00"
+    ],
+    "wed": [
+     "11:30",
+     "22:00"
+    ],
+    "thu": [
+     "11:30",
+     "22:00"
+    ],
+    "fri": [
+     "11:30",
+     "22:00"
+    ],
+    "sat": [
+     "11:30",
+     "22:00"
+    ],
+    "sun": [
+     "11:30",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "초밥"
+   ],
+   "desc": "충북 청주시 흥덕구 대농로 49 · 매일 11:30~22:00 · 전화 043-237-2009",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 443
+  },
+  {
+   "id": "멕시칸양념치킨-우암체인점",
+   "name": "멕시칸양념치킨 우암체인점",
+   "cat": "food",
+   "sub": "치킨",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 수암로78번길 4-1 1",
+   "phone": "043-257-6736",
+   "lat": 36.649101,
+   "lng": 127.494144,
+   "map": "https://maps.google.com/?cid=14322731074466558602&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "15:00",
+     "02:00"
+    ],
+    "tue": [
+     "15:00",
+     "02:00"
+    ],
+    "wed": [
+     "15:00",
+     "02:00"
+    ],
+    "thu": [
+     "15:00",
+     "02:00"
+    ],
+    "fri": [
+     "15:00",
+     "02:00"
+    ],
+    "sat": [
+     "15:00",
+     "02:00"
+    ],
+    "sun": [
+     "15:00",
+     "00:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "치킨",
+    "심야"
+   ],
+   "desc": "충북 청주시 청원구 수암로78번길 4-1 1 · 평일 15:00~02:00, 주말 15:00~00:00·15:00~02:00 · 전화 043-257-6736",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 89
+  },
+  {
+   "id": "apm-떡볶이",
+   "name": "APM 떡볶이",
+   "cat": "food",
+   "sub": "분식",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 상당로59번길 31 1",
+   "phone": "043-256-5671",
+   "lat": 36.63354,
+   "lng": 127.488453,
+   "map": "https://maps.google.com/?cid=4665086743407738197&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "11:00",
+     "21:30"
+    ],
+    "tue": [
+     "11:00",
+     "21:30"
+    ],
+    "wed": [
+     "11:00",
+     "21:30"
+    ],
+    "thu": [
+     "11:00",
+     "21:30"
+    ],
+    "fri": [
+     "11:00",
+     "21:30"
+    ],
+    "sat": [
+     "11:00",
+     "21:30"
+    ],
+    "sun": [
+     "11:00",
+     "21:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "분식"
+   ],
+   "desc": "충북 청주시 상당구 상당로59번길 31 1 · 매일 11:00~21:30 · 전화 043-256-5671",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.8,
+   "ratingCount": 538
+  },
+  {
+   "id": "마중-마중가는길",
+   "name": "마중 (마중가는길)",
+   "cat": "food",
+   "sub": "문의면 · 한정식",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 문의면 대청호반로 845-5",
+   "phone": "043-288-1259",
+   "lat": 36.517991,
+   "lng": 127.499723,
+   "map": "https://maps.google.com/?cid=9865114105768300574&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "21:00"
+    ],
+    "tue": [
+     "10:00",
+     "21:00"
+    ],
+    "wed": [
+     "10:00",
+     "21:00"
+    ],
+    "thu": [
+     "10:00",
+     "21:00"
+    ],
+    "fri": [
+     "10:00",
+     "21:00"
+    ],
+    "sat": [
+     "10:00",
+     "21:00"
+    ],
+    "sun": [
+     "07:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "한정식",
+    "문의면"
+   ],
+   "desc": "충북 청주시 상당구 문의면 대청호반로 845-5 · 평일 10:00~21:00, 주말 07:00~21:00·10:00~21:00 · 전화 043-288-1259",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.1,
+   "ratingCount": 970
+  },
+  {
+   "id": "chungbuk-national-university-hospital",
+   "name": "충북대학교병원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 1순환로 776",
+   "phone": "+82 1533-0075",
+   "lat": 36.624244,
+   "lng": 127.461499,
+   "map": "https://maps.google.com/?cid=7573049632658521345&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "주말휴무"
+   ],
+   "desc": "충청북도 청주시 서원구 1순환로 776(개신동) · 평일 09:00~18:00, 주말 휴무 · 전화 +82 1533-0075",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.5,
+   "ratingCount": 131
+  },
+  {
+   "id": "cheongju-medical-center",
+   "name": "청주의료원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 흥덕로 48",
+   "phone": "043-279-0114",
+   "lat": 36.640178,
+   "lng": 127.473149,
+   "map": "https://maps.google.com/?cid=1533274647087782787&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "17:30"
+    ],
+    "tue": [
+     "08:30",
+     "17:30"
+    ],
+    "wed": [
+     "08:30",
+     "17:30"
+    ],
+    "thu": [
+     "08:30",
+     "17:30"
+    ],
+    "fri": [
+     "08:30",
+     "17:30"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 서원구 흥덕로 48 · 평일 08:30~17:30, 주말 휴무 · 전화 043-279-0114",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.9,
+   "ratingCount": 66
+  },
+  {
+   "id": "청주성모병원",
+   "name": "청주성모병원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "cheongwon",
+   "addr": "충청북도 청주시 청원구 주성로 173-19",
+   "phone": "043-219-8000",
+   "lat": 36.673692,
+   "lng": 127.485652,
+   "map": "https://maps.google.com/?cid=3299796668376808741&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "12:30"
+    ],
+    "tue": [
+     "09:00",
+     "12:30"
+    ],
+    "wed": [
+     "09:00",
+     "12:30"
+    ],
+    "thu": [
+     "09:00",
+     "12:30"
+    ],
+    "fri": [
+     "09:00",
+     "12:30"
+    ],
+    "sat": [
+     "09:00",
+     "12:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "응급실은 연중 24시간 운영",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충청북도 청주시 청원구 주성로 173-19 2026 · 평일 09:00~12:30, 주말 09:00~12:00 · 전화 043-219-8000",
+   "emergency": true,
+   "free": false,
+   "pick": false,
+   "rating": 3.3,
+   "ratingCount": 83
+  },
+  {
+   "id": "효성병원",
+   "name": "효성병원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 쇠내로 16",
+   "phone": "043-221-5000",
+   "lat": 36.624447,
+   "lng": 127.495528,
+   "map": "https://maps.google.com/?cid=11225881094602570789&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "18:00"
+    ],
+    "tue": [
+     "08:30",
+     "18:00"
+    ],
+    "wed": [
+     "08:30",
+     "18:00"
+    ],
+    "thu": [
+     "08:30",
+     "18:00"
+    ],
+    "fri": [
+     "08:30",
+     "18:00"
+    ],
+    "sat": [
+     "08:30",
+     "13:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 상당구 쇠내로 16 · 평일 08:30~18:00, 주말 08:30~13:00 · 전화 043-221-5000",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.0,
+   "ratingCount": 65
+  },
+  {
+   "id": "hana-general-hopsital",
+   "name": "하나병원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 2순환로",
+   "phone": "043-230-6114",
+   "lat": 36.623491,
+   "lng": 127.43098,
+   "map": "https://maps.google.com/?cid=10832893137238290074&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": true,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "24시간"
+   ],
+   "desc": "1262 2sunhwan-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do · 24시간 · 전화 043-230-6114",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.1,
+   "ratingCount": 59
+  },
+  {
+   "id": "cheongju-hanguk-hospital",
+   "name": "청주한국병원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 단재로 106",
+   "phone": "043-222-7000",
+   "lat": 36.619658,
+   "lng": 127.496322,
+   "map": "https://maps.google.com/?cid=13005344019012147540&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "17:30"
+    ],
+    "tue": [
+     "08:30",
+     "17:30"
+    ],
+    "wed": [
+     "08:30",
+     "17:30"
+    ],
+    "thu": [
+     "08:30",
+     "17:30"
+    ],
+    "fri": [
+     "08:30",
+     "17:30"
+    ],
+    "sat": [
+     "08:30",
+     "12:30"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 상당구 단재로 106 · 평일 08:30~17:30, 주말 08:30~12:30 · 전화 043-222-7000",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.6,
+   "ratingCount": 105
+  },
+  {
+   "id": "김숙자-소아-청소년병원",
+   "name": "김숙자 소아ㆍ청소년병원",
+   "cat": "medical",
+   "sub": "병의원 · Uncheon동",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 직지대로 745 1-6",
+   "phone": "043-263-8280",
+   "lat": 36.643977,
+   "lng": 127.475465,
+   "map": "https://maps.google.com/?cid=10852586015404707427&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "Uncheon동"
+   ],
+   "desc": "충북 청주시 흥덕구 직지대로 745 1-6 · 매일 09:00~18:00 · 전화 043-263-8280",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.6,
+   "ratingCount": 16
+  },
+  {
+   "id": "키즈웰소아청소년과의원",
+   "name": "키즈웰소아청소년과의원",
+   "cat": "medical",
+   "sub": "병의원 · 오창읍",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 오창읍 오창대로 315",
+   "phone": "043-217-1722",
+   "lat": 36.711109,
+   "lng": 127.428136,
+   "map": "https://maps.google.com/?cid=14641839627429246732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "19:00"
+    ],
+    "tue": [
+     "08:30",
+     "19:00"
+    ],
+    "wed": [
+     "08:30",
+     "19:00"
+    ],
+    "thu": [
+     "08:30",
+     "19:00"
+    ],
+    "fri": [
+     "08:30",
+     "19:00"
+    ],
+    "sat": [
+     "08:30",
+     "13:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "오창읍"
+   ],
+   "desc": "충북 청주시 청원구 오창읍 오창대로 315 · 평일 08:30~19:00, 주말 08:30~13:00 · 전화 043-217-1722",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.5,
+   "ratingCount": 11
+  },
+  {
+   "id": "조엘소아청소년과의원",
+   "name": "조엘소아청소년과의원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 서부로",
+   "phone": "043-235-8575",
+   "lat": 36.615964,
+   "lng": 127.443451,
+   "map": "https://maps.google.com/?cid=16294923886110866346&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "21:00"
+    ],
+    "tue": [
+     "09:00",
+     "21:00"
+    ],
+    "wed": [
+     "09:00",
+     "21:00"
+    ],
+    "thu": [
+     "09:00",
+     "21:00"
+    ],
+    "fri": [
+     "09:00",
+     "21:00"
+    ],
+    "sat": [
+     "09:00",
+     "21:00"
+    ],
+    "sun": [
+     "09:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "야간진료"
+   ],
+   "desc": "충북 청주시 흥덕구 서부로 1303 · 매일 09:00~21:00 · 전화 043-235-8575",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.6,
+   "ratingCount": 8
+  },
+  {
+   "id": "이규영소아청소년과의원",
+   "name": "이규영소아청소년과의원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 월평로 203 2",
+   "phone": "043-293-6037",
+   "lat": 36.609121,
+   "lng": 127.506619,
+   "map": "https://maps.google.com/?cid=14443404530110491516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "13:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "13:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 상당구 월평로 203 2 · 평일 09:00~13:00·09:00~18:00, 주말 09:00~13:00 · 전화 043-293-6037",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 2
+  },
+  {
+   "id": "아이튼튼소아청소년과의원",
+   "name": "아이튼튼소아청소년과의원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 중고개로 137 5",
+   "phone": "043-283-7582",
+   "lat": 36.616944,
+   "lng": 127.518021,
+   "map": "https://maps.google.com/?cid=8974362586086913805&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "19:00"
+    ],
+    "tue": [
+     "08:30",
+     "19:00"
+    ],
+    "wed": [
+     "08:30",
+     "19:00"
+    ],
+    "thu": [
+     "08:30",
+     "19:00"
+    ],
+    "fri": [
+     "08:30",
+     "19:00"
+    ],
+    "sat": [
+     "09:00",
+     "14:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 상당구 중고개로 137 5 · 평일 08:30~19:00, 주말 09:00~14:00 · 전화 043-283-7582",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 1
+  },
+  {
+   "id": "이솜이비인후과",
+   "name": "이솜이비인후과",
+   "cat": "medical",
+   "sub": "병의원 · 복대동",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 대농로 47",
+   "phone": "043-234-5079",
+   "lat": 36.642334,
+   "lng": 127.427613,
+   "map": "https://maps.google.com/?cid=5487031995737816585&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "18:30"
+    ],
+    "tue": [
+     "08:30",
+     "18:30"
+    ],
+    "wed": [],
+    "thu": [
+     "08:30",
+     "18:30"
+    ],
+    "fri": [
+     "08:30",
+     "18:30"
+    ],
+    "sat": [
+     "08:30",
+     "13:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "복대동"
+   ],
+   "desc": "충북 청주시 흥덕구 대농로 47 · 평일 08:30~18:30, 주말 08:30~13:00 · 전화 043-234-5079",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.7,
+   "ratingCount": 49
+  },
+  {
+   "id": "두리이비인후과의원",
+   "name": "두리이비인후과의원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 2순환로",
+   "phone": "043-233-2275",
+   "lat": 36.60809,
+   "lng": 127.444578,
+   "map": "https://maps.google.com/?cid=8377053813967331697&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "14:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 서원구 2순환로 1468 · 평일 09:00~18:00, 주말 09:00~14:00 · 전화 043-233-2275",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.8,
+   "ratingCount": 20
+  },
+  {
+   "id": "코아-이비인후과의원",
+   "name": "코아 이비인후과의원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 사직대로 108 지하1층",
+   "phone": "043-262-4300",
+   "lat": 36.634578,
+   "lng": 127.459183,
+   "map": "https://maps.google.com/?cid=6948836592157941406&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "12:30"
+    ],
+    "tue": [
+     "09:00",
+     "12:30"
+    ],
+    "wed": [
+     "09:00",
+     "12:30"
+    ],
+    "thu": [
+     "09:00",
+     "12:30"
+    ],
+    "fri": [
+     "09:00",
+     "12:30"
+    ],
+    "sat": [
+     "09:00",
+     "14:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 서원구 사직대로 108 지하1층 · 평일 09:00~12:30, 주말 09:00~14:00 · 전화 043-262-4300",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.1,
+   "ratingCount": 17
+  },
+  {
+   "id": "본이비인후과의원",
+   "name": "본이비인후과의원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 월평로 4",
+   "phone": "043-295-7575",
+   "lat": 36.610932,
+   "lng": 127.485542,
+   "map": "https://maps.google.com/?cid=6852293498587966661&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "13:00"
+    ],
+    "tue": [
+     "09:00",
+     "13:00"
+    ],
+    "wed": [],
+    "thu": [
+     "09:00",
+     "13:00"
+    ],
+    "fri": [
+     "09:00",
+     "13:00"
+    ],
+    "sat": [
+     "09:00",
+     "13:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 서원구 월평로 4 · 매일 09:00~13:00 · 전화 043-295-7575",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.0,
+   "ratingCount": 11
+  },
+  {
+   "id": "청주웰치과의원",
+   "name": "청주웰치과의원",
+   "cat": "medical",
+   "sub": "병의원 · 비하동",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 2순환로",
+   "phone": "043-238-9201",
+   "lat": 36.63493,
+   "lng": 127.423399,
+   "map": "https://maps.google.com/?cid=3317883942006644837&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:30",
+     "18:30"
+    ],
+    "tue": [
+     "09:30",
+     "21:00"
+    ],
+    "wed": [
+     "09:30",
+     "18:30"
+    ],
+    "thu": [
+     "09:30",
+     "21:00"
+    ],
+    "fri": [
+     "09:30",
+     "18:30"
+    ],
+    "sat": [
+     "09:30",
+     "17:00"
+    ],
+    "sun": [
+     "09:30",
+     "17:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "비하동",
+    "야간진료"
+   ],
+   "desc": "충북 청주시 흥덕구 2순환로 1120 · 평일 09:30~18:30·09:30~21:00, 주말 09:30~17:00 · 전화 043-238-9201",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 37
+  },
+  {
+   "id": "서울탑플란트치과-청주점",
+   "name": "서울탑플란트치과 청주점",
+   "cat": "medical",
+   "sub": "병의원 · 강서동",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 강서로 122 3층",
+   "phone": "043-232-2875",
+   "lat": 36.624837,
+   "lng": 127.430066,
+   "map": "https://maps.google.com/?cid=955354410043726361&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "19:00"
+    ],
+    "tue": [
+     "10:00",
+     "21:00"
+    ],
+    "wed": [
+     "10:00",
+     "19:00"
+    ],
+    "thu": [
+     "10:00",
+     "21:00"
+    ],
+    "fri": [
+     "10:00",
+     "19:00"
+    ],
+    "sat": [
+     "10:00",
+     "14:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "강서동",
+    "야간진료"
+   ],
+   "desc": "Chungcheongbuk-do, Cheongju, Gangseo-dong, Gangseo-ro, 122 3층 · 평일 10:00~19:00·10:00~21:00, 주말 10:00~14:00 · 전화 043-232-2875",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 30
+  },
+  {
+   "id": "오라클피부과의원-청주북문로점",
+   "name": "오라클피부과의원 청주북문로점",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 사직대로 370 3",
+   "phone": "043-253-5559",
+   "lat": 36.636684,
+   "lng": 127.488519,
+   "map": "https://maps.google.com/?cid=10027800281045319174&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:30",
+     "21:00"
+    ],
+    "tue": [
+     "09:30",
+     "19:00"
+    ],
+    "wed": [
+     "09:30",
+     "19:00"
+    ],
+    "thu": [
+     "09:30",
+     "19:00"
+    ],
+    "fri": [
+     "09:30",
+     "21:00"
+    ],
+    "sat": [
+     "09:00",
+     "15:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "야간진료"
+   ],
+   "desc": "충북 청주시 상당구 사직대로 370 3 · 평일 09:30~19:00·09:30~21:00, 주말 09:00~15:00 · 전화 043-253-5559",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.2,
+   "ratingCount": 27
+  },
+  {
+   "id": "휴먼피부과의원",
+   "name": "휴먼피부과의원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 풍산로 18 5",
+   "phone": "043-238-7766",
+   "lat": 36.625473,
+   "lng": 127.432793,
+   "map": "https://maps.google.com/?cid=10376172964039251279&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:30",
+     "13:00"
+    ],
+    "tue": [
+     "09:30",
+     "13:00"
+    ],
+    "wed": [
+     "09:30",
+     "13:00"
+    ],
+    "thu": [
+     "09:30",
+     "13:00"
+    ],
+    "fri": [
+     "09:30",
+     "13:00"
+    ],
+    "sat": [
+     "09:30",
+     "15:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 흥덕구 풍산로 18 5 · 평일 09:30~13:00, 주말 09:30~15:00 · 전화 043-238-7766",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 21
+  },
+  {
+   "id": "리라클의원-청주",
+   "name": "리라클의원 청주",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 2순환로",
+   "phone": "043-716-0123",
+   "lat": 36.625471,
+   "lng": 127.430044,
+   "map": "https://maps.google.com/?cid=789033519168677210&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "20:00"
+    ],
+    "tue": [
+     "10:00",
+     "20:00"
+    ],
+    "wed": [
+     "10:00",
+     "20:00"
+    ],
+    "thu": [
+     "10:00",
+     "20:00"
+    ],
+    "fri": [
+     "10:00",
+     "20:00"
+    ],
+    "sat": [
+     "10:00",
+     "16:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "병의원"
+   ],
+   "desc": "충북 청주시 흥덕구 2순환로 1240 · 평일 10:00~20:00, 주말 10:00~16:00 · 전화 043-716-0123",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 8
+  },
+  {
+   "id": "청주현대병원",
+   "name": "청주현대병원",
+   "cat": "medical",
+   "sub": "병의원",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 비하로 65",
+   "phone": "043-237-2114",
+   "lat": 36.632969,
+   "lng": 127.424676,
+   "map": "https://maps.google.com/?cid=18105477492721451888&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": true,
+   "hoursNote": "",
+   "tags": [
+    "병의원",
+    "24시간"
+   ],
+   "desc": "충북 청주시 흥덕구 비하로 65 · 24시간 · 전화 043-237-2114",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 2.4,
+   "ratingCount": 30
+  },
+  {
+   "id": "큰사랑약국",
+   "name": "큰사랑약국",
+   "cat": "pharmacy",
+   "sub": "약국 · 용암동",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 월평로 182 1",
+   "phone": "043-294-8088",
+   "lat": 36.610031,
+   "lng": 127.504473,
+   "map": "https://maps.google.com/?cid=10859589644933047017&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": true,
+   "hoursNote": "",
+   "tags": [
+    "약국",
+    "용암동",
+    "24시간"
+   ],
+   "desc": "충북 청주시 상당구 월평로 182 1 · 24시간 · 전화 043-294-8088",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 25
+  },
+  {
+   "id": "신청주약국",
+   "name": "신청주약국",
+   "cat": "pharmacy",
+   "sub": "약국 · 가경동",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 2순환로 1262 1",
+   "phone": "043-231-6610",
+   "lat": 36.62388,
+   "lng": 127.431313,
+   "map": "https://maps.google.com/?cid=11765534685586494521&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": true,
+   "hoursNote": "",
+   "tags": [
+    "약국",
+    "가경동",
+    "24시간"
+   ],
+   "desc": "충북 청주시 흥덕구 2순환로 1262 1 · 24시간 · 전화 043-231-6610",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.7,
+   "ratingCount": 3
+  },
+  {
+   "id": "신세계약국",
+   "name": "신세계약국",
+   "cat": "pharmacy",
+   "sub": "약국",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 1순환로1107번길 39 1",
+   "phone": "043-292-5523",
+   "lat": 36.608188,
+   "lng": 127.489439,
+   "map": "https://maps.google.com/?cid=5663746546569965697&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "23:00"
+    ],
+    "tue": [
+     "09:00",
+     "23:00"
+    ],
+    "wed": [
+     "09:00",
+     "23:00"
+    ],
+    "thu": [
+     "09:00",
+     "23:00"
+    ],
+    "fri": [
+     "09:00",
+     "23:00"
+    ],
+    "sat": [
+     "09:00",
+     "23:00"
+    ],
+    "sun": [
+     "09:00",
+     "23:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "약국",
+    "야간진료"
+   ],
+   "desc": "충북 청주시 서원구 1순환로1107번길 39 1 · 매일 09:00~23:00 · 전화 043-292-5523",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 1
+  },
+  {
+   "id": "따뜻한약국",
+   "name": "따뜻한약국",
+   "cat": "pharmacy",
+   "sub": "약국 · 용암동",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 용암북로160번길 60",
+   "phone": "043-291-2176",
+   "lat": 36.620432,
+   "lng": 127.516117,
+   "map": "https://maps.google.com/?cid=13115327588531505548&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "22:00",
+     "00:00"
+    ],
+    "tue": [
+     "22:00",
+     "00:00"
+    ],
+    "wed": [
+     "22:00",
+     "00:00"
+    ],
+    "thu": [
+     "22:00",
+     "00:00"
+    ],
+    "fri": [
+     "22:00",
+     "00:00"
+    ],
+    "sat": [
+     "22:00",
+     "00:00"
+    ],
+    "sun": [
+     "00:00",
+     "24:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "심야약국. 일요일은 00:00~21:00, 22:00~24:00 두 차례로 엽니다(21~22시 휴게).",
+   "tags": [
+    "약국",
+    "심야",
+    "용암동"
+   ],
+   "desc": "충북 청주시 상당구 용암북로160번길 60 · 평일 22:00~00:00, 주말 00:00~00:00·22:00~00:00 · 전화 043-291-2176",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 1
+  },
+  {
+   "id": "오송이화약국",
+   "name": "오송이화약국",
+   "cat": "pharmacy",
+   "sub": "약국 · 오송읍",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 오송읍 오송생명로 168 101",
+   "phone": "043-235-2977",
+   "lat": 36.631838,
+   "lng": 127.32782,
+   "map": "https://maps.google.com/?cid=16993460090010797379&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "23:00"
+    ],
+    "tue": [
+     "09:00",
+     "23:00"
+    ],
+    "wed": [
+     "09:00",
+     "23:00"
+    ],
+    "thu": [
+     "09:00",
+     "23:00"
+    ],
+    "fri": [
+     "09:00",
+     "23:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "약국",
+    "오송읍",
+    "야간진료"
+   ],
+   "desc": "충북 청주시 흥덕구 오송읍 오송생명로 168 101 · 평일 09:00~23:00, 주말 09:00~18:00·10:00~18:00 · 전화 043-235-2977",
+   "emergency": false,
+   "free": false,
+   "pick": false
+  },
+  {
+   "id": "이마트-청주점",
+   "name": "이마트 청주점",
+   "cat": "mart",
+   "sub": "마트·시장",
+   "region": "seowon",
+   "addr": "충청북도 청주시 서원구 청남로 1853(미평동)",
+   "phone": "043-210-1234",
+   "lat": 36.601203,
+   "lng": 127.474669,
+   "map": "https://maps.google.com/?cid=17804643473342708981&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "장보기"
+   ],
+   "desc": "충청북도 청주시 서원구 청남로 1853(미평동) · 매일 10:00~22:00 · 전화 043-210-1234",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.9,
+   "ratingCount": 2971
+  },
+  {
+   "id": "홈플러스-청주점",
+   "name": "홈플러스 청주점",
+   "cat": "mart",
+   "sub": "마트·시장",
+   "region": "heungdeok",
+   "addr": "충청북도 청주시 흥덕구 서부로 1291(가경동)",
+   "phone": "043-251-8000",
+   "lat": 36.615374,
+   "lng": 127.442212,
+   "map": "https://maps.google.com/?cid=7456466289268654272&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "장보기"
+   ],
+   "desc": "충청북도 청주시 흥덕구 서부로 1291(가경동) · 매일 10:00~22:00 · 전화 043-251-8000",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 160
+  },
+  {
+   "id": "롯데마트-청주점",
+   "name": "롯데마트 청주점",
+   "cat": "mart",
+   "sub": "마트·시장",
+   "region": "heungdeok",
+   "addr": "충청북도 청주시 흥덕구 풍산로 15",
+   "phone": "043-236-2500",
+   "lat": 36.626782,
+   "lng": 127.431983,
+   "map": "https://maps.google.com/?cid=570552346095555966&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "23:00"
+    ],
+    "tue": [
+     "10:00",
+     "23:00"
+    ],
+    "wed": [
+     "10:00",
+     "23:00"
+    ],
+    "thu": [
+     "10:00",
+     "23:00"
+    ],
+    "fri": [
+     "10:00",
+     "23:00"
+    ],
+    "sat": [
+     "10:00",
+     "23:00"
+    ],
+    "sun": [
+     "10:00",
+     "23:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "장보기"
+   ],
+   "desc": "충청북도 청주시 흥덕구 풍산로 15 2026 · 매일 10:00~23:00 · 전화 043-236-2500",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.0,
+   "ratingCount": 1088
+  },
+  {
+   "id": "현대백화점-충청점",
+   "name": "현대백화점 충청점",
+   "cat": "mart",
+   "sub": "마트·시장",
+   "region": "heungdeok",
+   "addr": "충청북도 청주시 흥덕구 직지대로 308(복대동)",
+   "phone": "",
+   "lat": 36.644763,
+   "lng": 127.426263,
+   "map": "https://maps.google.com/?cid=8173029645149359850&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "10:30",
+     "20:00"
+    ],
+    "wed": [
+     "10:30",
+     "20:00"
+    ],
+    "thu": [
+     "10:30",
+     "20:00"
+    ],
+    "fri": [
+     "10:30",
+     "20:30"
+    ],
+    "sat": [
+     "10:30",
+     "20:30"
+    ],
+    "sun": [
+     "10:30",
+     "20:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "장보기"
+   ],
+   "desc": "충청북도 청주시 흥덕구 직지대로 308(복대동) · 평일 10:30~20:00·10:30~20:30, 주말 10:30~20:30",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 1
+  },
+  {
+   "id": "청주하나로클럽",
+   "name": "청주하나로클럽",
+   "cat": "mart",
+   "sub": "마트·시장",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 무농정로 32",
+   "phone": "043-290-0114",
+   "lat": 36.604804,
+   "lng": 127.506871,
+   "map": "https://maps.google.com/?cid=12494650016411918152&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "22:00"
+    ],
+    "tue": [
+     "09:00",
+     "22:00"
+    ],
+    "wed": [
+     "09:00",
+     "22:00"
+    ],
+    "thu": [
+     "09:00",
+     "22:00"
+    ],
+    "fri": [
+     "09:00",
+     "22:00"
+    ],
+    "sat": [
+     "09:00",
+     "22:00"
+    ],
+    "sun": [
+     "09:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "장보기"
+   ],
+   "desc": "충북 청주시 상당구 무농정로 32 · 매일 09:00~22:00 · 전화 043-290-0114",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 1412
+  },
+  {
+   "id": "하나로마트",
+   "name": "하나로마트",
+   "cat": "mart",
+   "sub": "용암동",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 무농정로 32 전층",
+   "phone": "043-294-1116",
+   "lat": 36.609167,
+   "lng": 127.505556,
+   "map": "https://maps.google.com/?cid=8945762076986755809&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "21:00"
+    ],
+    "tue": [
+     "09:00",
+     "21:00"
+    ],
+    "wed": [
+     "09:00",
+     "21:00"
+    ],
+    "thu": [
+     "09:00",
+     "21:00"
+    ],
+    "fri": [
+     "09:00",
+     "21:00"
+    ],
+    "sat": [
+     "09:00",
+     "21:00"
+    ],
+    "sun": [
+     "09:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "장보기",
+    "용암동"
+   ],
+   "desc": "충북 청주시 상당구 무농정로 32 전층 · 매일 09:00~21:00 · 전화 043-294-1116",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 208
+  },
+  {
+   "id": "육거리종합시장",
+   "name": "육거리종합시장",
+   "cat": "mart",
+   "sub": "석교동",
+   "region": "sangdang",
+   "addr": "충청북도 청주시 상당구 석교동 131",
+   "phone": "043-223-6696",
+   "lat": 36.62783,
+   "lng": 127.488453,
+   "map": "https://maps.google.com/?cid=10369147713133644213&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "06:00",
+     "18:00"
+    ],
+    "tue": [
+     "06:00",
+     "18:00"
+    ],
+    "wed": [
+     "06:00",
+     "18:00"
+    ],
+    "thu": [
+     "06:00",
+     "18:00"
+    ],
+    "fri": [
+     "06:00",
+     "18:00"
+    ],
+    "sat": [
+     "06:00",
+     "18:00"
+    ],
+    "sun": [
+     "06:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "장보기",
+    "석교동"
+   ],
+   "desc": "충청북도 청주시 상당구 석교동 131 · 매일 06:00~18:00 · 전화 043-223-6696",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 2737
+  },
+  {
+   "id": "가경터미널시장",
+   "name": "가경터미널시장",
+   "cat": "mart",
+   "sub": "마트·시장",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 풍년로160번길 41-4",
+   "phone": "043-232-1117",
+   "lat": 36.627772,
+   "lng": 127.435814,
+   "map": "https://maps.google.com/?cid=11670250247273177410&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "07:30",
+     "22:20"
+    ],
+    "tue": [
+     "07:30",
+     "22:20"
+    ],
+    "wed": [
+     "07:30",
+     "22:20"
+    ],
+    "thu": [
+     "07:30",
+     "22:20"
+    ],
+    "fri": [
+     "07:30",
+     "22:20"
+    ],
+    "sat": [
+     "07:30",
+     "21:00"
+    ],
+    "sun": [
+     "07:30",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "장보기"
+   ],
+   "desc": "충북 청주시 흥덕구 풍년로160번길 41-4 · 평일 07:30~22:20, 주말 07:30~21:00 · 전화 043-232-1117",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.1,
+   "ratingCount": 1019
+  },
+  {
+   "id": "청주시청",
+   "name": "청주시청",
+   "cat": "life",
+   "sub": "행정·생활",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 상당로 155",
+   "phone": "043-201-0001",
+   "lat": 36.64242,
+   "lng": 127.489011,
+   "map": "https://maps.google.com/?cid=3789889838053188934&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "행정·생활",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 상당구 상당로 155 · 평일 09:00~18:00, 주말 휴무 · 전화 043-201-0001",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 46
+  },
+  {
+   "id": "상당구청",
+   "name": "상당구청",
+   "cat": "life",
+   "sub": "남일면",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 남일면 단재로 466",
+   "phone": "043-201-0001",
+   "lat": 36.58974,
+   "lng": 127.505257,
+   "map": "https://maps.google.com/?cid=649265367934996480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "행정·생활",
+    "남일면",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 상당구 남일면 단재로 466 · 평일 09:00~18:00, 주말 휴무 · 전화 043-201-0001",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.5,
+   "ratingCount": 14
+  },
+  {
+   "id": "서원구청",
+   "name": "서원구청",
+   "cat": "life",
+   "sub": "행정·생활",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 사직대로 227",
+   "phone": "043-201-6086",
+   "lat": 36.637589,
+   "lng": 127.469814,
+   "map": "https://maps.google.com/?cid=6571221383931247450&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "행정·생활",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 서원구 사직대로 227 · 평일 09:00~18:00, 주말 휴무 · 전화 043-201-6086",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.4,
+   "ratingCount": 17
+  },
+  {
+   "id": "흥덕구청",
+   "name": "흥덕구청",
+   "cat": "life",
+   "sub": "강내면",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 강내면 청주역로 71",
+   "phone": "043-201-7969",
+   "lat": 36.628928,
+   "lng": 127.375915,
+   "map": "https://maps.google.com/?cid=10550251726970643965&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "행정·생활",
+    "강내면",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 흥덕구 강내면 청주역로 71 · 평일 09:00~18:00, 주말 휴무 · 전화 043-201-7969",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 13
+  },
+  {
+   "id": "청원구청",
+   "name": "청원구청",
+   "cat": "life",
+   "sub": "행정·생활",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 직지대로 871",
+   "phone": "043-201-8114",
+   "lat": 36.651533,
+   "lng": 127.486702,
+   "map": "https://maps.google.com/?cid=756255489356738861&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "행정·생활",
+    "주말휴무"
+   ],
+   "desc": "충북 청주시 청원구 직지대로 871 · 평일 09:00~18:00, 주말 휴무 · 전화 043-201-8114",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.0,
+   "ratingCount": 9
+  },
+  {
+   "id": "청주시립도서관",
+   "name": "청주시립도서관",
+   "cat": "life",
+   "sub": "행정·생활",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 용암로 55 1-3",
+   "phone": "043-201-4074",
+   "lat": 36.612368,
+   "lng": 127.505799,
+   "map": "https://maps.google.com/?cid=8470640460847817459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "22:00"
+    ],
+    "wed": [
+     "09:00",
+     "22:00"
+    ],
+    "thu": [
+     "09:00",
+     "22:00"
+    ],
+    "fri": [
+     "09:00",
+     "22:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "행정·생활"
+   ],
+   "desc": "충북 청주시 상당구 용암로 55 1-3 · 평일 09:00~22:00, 주말 09:00~18:00 · 전화 043-201-4074",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.5,
+   "ratingCount": 80
+  },
+  {
+   "id": "오송역",
+   "name": "오송역",
+   "cat": "life",
+   "sub": "Osong-eup",
+   "region": "heungdeok",
+   "addr": "충청북도 청주시 흥덕구 오송생명3로 87",
+   "phone": "",
+   "lat": 36.620453,
+   "lng": 127.327378,
+   "map": "https://maps.google.com/?cid=14439518844014999172&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "행정·생활",
+    "Osong-eup"
+   ],
+   "desc": "충청북도 청주시 흥덕구 오송생명3로 87",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 2.1,
+   "ratingCount": 146
+  },
+  {
+   "id": "청주고속버스터미널",
+   "name": "청주고속버스터미널",
+   "cat": "life",
+   "sub": "행정·생활",
+   "region": "heungdeok",
+   "addr": "충청북도 청주시 흥덕구 2순환로 1225",
+   "phone": "043-238-8880",
+   "lat": 36.626746,
+   "lng": 127.430988,
+   "map": "https://maps.google.com/?cid=1852778909270183401&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "행정·생활"
+   ],
+   "desc": "충청북도 청주시 흥덕구 2순환로 1225 2026 · 전화 043-238-8880",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 3.8,
+   "ratingCount": 68
+  },
+  {
+   "id": "25si-haejangguk",
+   "name": "25시 해장국",
+   "cat": "food",
+   "sub": "분평동 · 해장국",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 1순환로1107번길 40",
+   "phone": "043-285-2585",
+   "lat": 36.608098,
+   "lng": 127.489964,
+   "map": "https://map.kakao.com/?q=25%EC%8B%9C%20%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EC%B2%AD%EC%A3%BC",
+   "hours": {
+    "mon": [
+     "06:00",
+     "00:00"
+    ],
+    "tue": [
+     "06:00",
+     "00:00"
+    ],
+    "wed": [
+     "06:00",
+     "00:00"
+    ],
+    "thu": [
+     "06:00",
+     "00:00"
+    ],
+    "fri": [
+     "06:00",
+     "00:00"
+    ],
+    "sat": [
+     "06:00",
+     "00:00"
+    ],
+    "sun": [
+     "06:00",
+     "00:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "매일 06:00~24:00 (다음 날 자정까지)",
+   "tags": [
+    "해장국",
+    "분평동",
+    "심야"
+   ],
+   "desc": "아침 6시부터 자정까지 여는 해장국집. 분평동 1순환로변.",
+   "emergency": false,
+   "free": false,
+   "pick": true
+  }
+ ]
+}
