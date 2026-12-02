@@ -2,111 +2,6 @@
  "updated": "2026-12-02",
  "items": [
   {
-   "id": "청주동물원",
-   "name": "청주동물원",
-   "cat": "outing",
-   "sub": "동물원 · 아이와 나들이",
-   "region": "sangdang",
-   "addr": "충북 청주시 상당구 명암로 224",
-   "phone": "043-201-4880",
-   "lat": 36.651988,
-   "lng": 127.523121,
-   "map": "https://maps.google.com/?cid=15007512491494430275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이"
-   ],
-   "desc": "명암동 청주동물원. 아이와 반나절 보내기 좋고 주차장이 넓습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.3,
-   "ratingCount": 1290,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "청남대",
-   "name": "청남대",
-   "cat": "outing",
-   "sub": "대통령 별장 · 대청호 전망",
-   "region": "sangdang",
-   "addr": "충북 청주시 상당구 문의면 청남대길 646",
-   "phone": "043-257-5080",
-   "lat": 36.461813,
-   "lng": 127.489188,
-   "map": "https://maps.google.com/?cid=10126104591527758459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이",
-    "문의면"
-   ],
-   "desc": "문의면 대청호변 옛 대통령 별장. 본관·헬기장까지 걸어서 둘러봅니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.3,
-   "ratingCount": 4564,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
    "id": "국립청주박물관",
    "name": "국립청주박물관",
    "cat": "outing",
@@ -159,6 +54,56 @@
    "area": "청주"
   },
   {
+   "id": "문암생태공원",
+   "name": "문암생태공원",
+   "cat": "outing",
+   "sub": "생태공원 · 무심천 산책",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 무심서로",
+   "phone": "043-201-0732",
+   "lat": 36.674496,
+   "lng": 127.447844,
+   "map": "https://maps.google.com/?cid=7784937836368345966&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "23:59"
+    ],
+    "tue": [
+     "10:00",
+     "23:59"
+    ],
+    "wed": [
+     "10:00",
+     "23:59"
+    ],
+    "thu": [
+     "10:00",
+     "23:59"
+    ],
+    "fri": [
+     "10:00",
+     "23:59"
+    ],
+    "sat": [],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "무심천"
+   ],
+   "desc": "흥덕구 무심천변 생태공원. 자전거·산책 코스로 좋습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 2792,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
    "id": "상당산성",
    "name": "상당산성",
    "cat": "outing",
@@ -203,7 +148,7 @@
    "hoursNote": "",
    "tags": [
     "나들이",
-    "Sanseong동"
+    "성곽"
    ],
    "desc": "상당구 산성동 옛 성곽. 성 안 마을과 둘레길을 걸을 수 있습니다.",
    "emergency": false,
@@ -211,190 +156,6 @@
    "pick": false,
    "rating": 4.5,
    "ratingCount": 3463,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "문암생태공원",
-   "name": "문암생태공원",
-   "cat": "outing",
-   "sub": "생태공원 · 무심천 산책",
-   "region": "heungdeok",
-   "addr": "충북 청주시 흥덕구 무심서로",
-   "phone": "043-201-0732",
-   "lat": 36.674496,
-   "lng": 127.447844,
-   "map": "https://maps.google.com/?cid=7784937836368345966&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "23:59"
-    ],
-    "tue": [
-     "10:00",
-     "23:59"
-    ],
-    "wed": [
-     "10:00",
-     "23:59"
-    ],
-    "thu": [
-     "10:00",
-     "23:59"
-    ],
-    "fri": [
-     "10:00",
-     "23:59"
-    ],
-    "sat": [],
-    "sun": []
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이",
-    "Munam동",
-    "주말휴무"
-   ],
-   "desc": "흥덕구 무심천변 생태공원. 자전거·산책 코스로 좋습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.4,
-   "ratingCount": 2792,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "초정행궁",
-   "name": "초정행궁",
-   "cat": "outing",
-   "sub": "세종대왕 초정약수 · 궁궐",
-   "region": "cheongwon",
-   "addr": "충북 청주시 청원구 내수읍 초정약수로 851",
-   "phone": "043-270-7332",
-   "lat": 36.72172,
-   "lng": 127.602318,
-   "map": "https://maps.google.com/?cid=2033546044720357928&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "22:00"
-    ],
-    "tue": [],
-    "wed": [
-     "09:00",
-     "22:00"
-    ],
-    "thu": [
-     "09:00",
-     "22:00"
-    ],
-    "fri": [
-     "09:00",
-     "22:00"
-    ],
-    "sat": [
-     "09:00",
-     "22:00"
-    ],
-    "sun": [
-     "09:00",
-     "22:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이",
-    "내수읍"
-   ],
-   "desc": "내수읍 초정약수터 옆 초정행궁. 세종이 눈병을 고쳤다는 약수터가 함께 있습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.3,
-   "ratingCount": 149,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "청주랜드",
-   "name": "청주랜드",
-   "cat": "outing",
-   "sub": "놀이시설 · 어린이공원",
-   "region": "sangdang",
-   "addr": "충청북도 청주시 상당구 명암동 70",
-   "phone": "043-201-4863",
-   "lat": 36.651141,
-   "lng": 127.517075,
-   "map": "https://maps.google.com/?cid=9514920812609121389&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": null,
-   "always": true,
-   "hoursNote": "",
-   "tags": [
-    "나들이",
-    "명암동",
-    "24시간"
-   ],
-   "desc": "명암동 청주랜드. 놀이시설과 동물원·산림욕장이 한곳에 모여 있습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.2,
-   "ratingCount": 908,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "청주-고인쇄박물관",
-   "name": "청주 고인쇄박물관",
-   "cat": "outing",
-   "sub": "직지 · 인쇄문화",
-   "region": "heungdeok",
-   "addr": "충북 청주시 흥덕구 직지대로 713",
-   "phone": "043-201-4266",
-   "lat": 36.644045,
-   "lng": 127.471475,
-   "map": "https://maps.google.com/?cid=9519358810764366709&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이"
-   ],
-   "desc": "흥덕구 직지대로. 세계에서 가장 오래된 금속활자본 직지를 만나볼 수 있습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.4,
-   "ratingCount": 808,
    "province": "cheongju",
    "area": "청주"
   },
@@ -455,6 +216,243 @@
    "area": "청주"
   },
   {
+   "id": "옥화자연휴양림",
+   "name": "옥화자연휴양림",
+   "cat": "outing",
+   "sub": "휴양림 · 계곡 산책",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 미원면 운암옥화길 140",
+   "phone": "043-270-7384",
+   "lat": 36.601331,
+   "lng": 127.695323,
+   "map": "https://maps.google.com/?cid=16165859784868486024&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "미원면"
+   ],
+   "desc": "미원면 옥화자연휴양림. 계곡과 숲길이 이어져 여름·가을 산책에 좋습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 336,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "청남대",
+   "name": "청남대",
+   "cat": "outing",
+   "sub": "대통령 별장 · 대청호 전망",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 문의면 청남대길 646",
+   "phone": "043-257-5080",
+   "lat": 36.461813,
+   "lng": 127.489188,
+   "map": "https://maps.google.com/?cid=10126104591527758459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "문의면"
+   ],
+   "desc": "문의면 대청호변 옛 대통령 별장. 본관·헬기장까지 걸어서 둘러봅니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 4564,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "cheongju-printing-museum",
+   "name": "청주 고인쇄박물관",
+   "cat": "outing",
+   "sub": "직지 · 인쇄문화",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 직지대로 713",
+   "phone": "043-201-4266",
+   "lat": 36.644045,
+   "lng": 127.471475,
+   "map": "https://maps.google.com/?cid=9519358810764366709&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이"
+   ],
+   "desc": "흥덕구 직지대로. 세계에서 가장 오래된 금속활자본 직지를 만나볼 수 있습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 808,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "청주동물원",
+   "name": "청주동물원",
+   "cat": "outing",
+   "sub": "동물원 · 아이와 나들이",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 명암로 224",
+   "phone": "043-201-4880",
+   "lat": 36.651988,
+   "lng": 127.523121,
+   "map": "https://maps.google.com/?cid=15007512491494430275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이"
+   ],
+   "desc": "명암동 청주동물원. 아이와 반나절 보내기 좋고 주차장이 넓습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 1290,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "청주랜드",
+   "name": "청주랜드",
+   "cat": "outing",
+   "sub": "놀이시설 · 어린이공원",
+   "region": "sangdang",
+   "addr": "충청북도 청주시 상당구 명암동 70",
+   "phone": "043-201-4863",
+   "lat": 36.651141,
+   "lng": 127.517075,
+   "map": "https://maps.google.com/?cid=9514920812609121389&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "명암동"
+   ],
+   "desc": "명암동 청주랜드. 놀이시설과 동물원·산림욕장이 한곳에 모여 있습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 908,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
    "id": "청주시립미술관",
    "name": "청주시립미술관",
    "cat": "outing",
@@ -507,16 +505,70 @@
    "area": "청주"
   },
   {
-   "id": "옥화자연휴양림",
-   "name": "옥화자연휴양림",
+   "id": "초정행궁",
+   "name": "초정행궁",
    "cat": "outing",
-   "sub": "휴양림 · 계곡 산책",
-   "region": "sangdang",
-   "addr": "충북 청주시 상당구 미원면 운암옥화길 140",
-   "phone": "043-270-7384",
-   "lat": 36.601331,
-   "lng": 127.695323,
-   "map": "https://maps.google.com/?cid=16165859784868486024&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "sub": "세종대왕 초정약수 · 궁궐",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 내수읍 초정약수로 851",
+   "phone": "043-270-7332",
+   "lat": 36.72172,
+   "lng": 127.602318,
+   "map": "https://maps.google.com/?cid=2033546044720357928&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "22:00"
+    ],
+    "tue": [],
+    "wed": [
+     "09:00",
+     "22:00"
+    ],
+    "thu": [
+     "09:00",
+     "22:00"
+    ],
+    "fri": [
+     "09:00",
+     "22:00"
+    ],
+    "sat": [
+     "09:00",
+     "22:00"
+    ],
+    "sun": [
+     "09:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "내수읍"
+   ],
+   "desc": "내수읍 초정약수터 옆 초정행궁. 세종이 눈병을 고쳤다는 약수터가 함께 있습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 149,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "981-park",
+   "name": "9.81파크",
+   "cat": "outing",
+   "province": "jeju",
+   "region": "jeju",
+   "sub": "레이싱 테마파크",
+   "addr": "제주특별자치도 제주시 애월읍 천덕로 880-24",
+   "phone": "1833-9810",
+   "lat": 33.389939,
+   "lng": 126.366325,
+   "map": "https://maps.google.com/?cid=12806168500600089569&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "hours": {
     "mon": [
      "09:00",
@@ -542,22 +594,187 @@
      "09:00",
      "18:00"
     ],
-    "sun": []
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
    },
    "always": false,
-   "hoursNote": "",
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
    "tags": [
-    "나들이",
-    "미원면"
+    "야외",
+    "레이싱",
+    "체험",
+    "아이와",
+    "주차"
    ],
-   "desc": "미원면 옥화자연휴양림. 계곡과 숲길이 이어져 여름·가을 산책에 좋습니다.",
-   "emergency": false,
+   "desc": "무동력 카트로 내리막을 달리는 레이싱 테마파크. 어린이용 코스가 따로 있다.",
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 336,
-   "province": "cheongju",
-   "area": "청주"
+   "area": "제주"
+  },
+  {
+   "id": "donggung-won",
+   "name": "경주 동궁원",
+   "cat": "outing",
+   "province": "gyeongsang",
+   "region": "gyeongsang",
+   "sub": "동물원 · 식물원",
+   "addr": "경상북도 경주시 보문로 74-14",
+   "phone": "54-779-8725",
+   "lat": 35.849873,
+   "lng": 129.26287,
+   "map": "https://maps.google.com/?cid=8255046204905363488&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:30",
+     "19:00"
+    ],
+    "wed": [
+     "09:30",
+     "19:00"
+    ],
+    "thu": [
+     "09:30",
+     "19:00"
+    ],
+    "fri": [
+     "09:30",
+     "19:00"
+    ],
+    "sat": [
+     "09:30",
+     "19:00"
+    ],
+    "sun": [
+     "09:30",
+     "19:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "동물원",
+    "식물원",
+    "아이와",
+    "주차"
+   ],
+   "desc": "동물원과 열대식물원이 붙어 있는 공간. 실내 온실이라 겨울에도 관람한다.",
+   "free": false,
+   "pick": false,
+   "area": "경주"
+  },
+  {
+   "id": "gyeongju-world",
+   "name": "경주월드",
+   "cat": "outing",
+   "province": "gyeongsang",
+   "region": "gyeongsang",
+   "sub": "테마파크 · 놀이기구",
+   "addr": "경상북도 경주시 보문로 544",
+   "phone": "1544-8765",
+   "lat": 35.836378,
+   "lng": 129.282112,
+   "map": "https://maps.google.com/?cid=14304197092380715475&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "18:00"
+    ],
+    "tue": [
+     "10:00",
+     "18:00"
+    ],
+    "wed": [
+     "10:00",
+     "18:00"
+    ],
+    "thu": [
+     "10:00",
+     "18:00"
+    ],
+    "fri": [
+     "10:00",
+     "18:00"
+    ],
+    "sat": [
+     "10:00",
+     "20:00"
+    ],
+    "sun": [
+     "10:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "놀이기구",
+    "아이와",
+    "주차"
+   ],
+   "desc": "경주 외곽의 가족 테마파크. 어린이 구역과 워터파크가 함께 있다.",
+   "free": false,
+   "pick": true,
+   "area": "경주"
+  },
+  {
+   "id": "gyeongpo-aquarium",
+   "name": "경포아쿠아리움",
+   "cat": "outing",
+   "province": "gangwon",
+   "region": "gangwon",
+   "sub": "아쿠아리움",
+   "addr": "강원특별자치도 강릉시 난설헌로 131",
+   "phone": "33-645-7887",
+   "lat": 37.790865,
+   "lng": 128.906141,
+   "map": "https://maps.google.com/?cid=18161366732369924847&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "18:00"
+    ],
+    "tue": [
+     "10:00",
+     "18:00"
+    ],
+    "wed": [
+     "10:00",
+     "18:00"
+    ],
+    "thu": [
+     "10:00",
+     "18:00"
+    ],
+    "fri": [
+     "10:00",
+     "18:00"
+    ],
+    "sat": [
+     "10:00",
+     "18:00"
+    ],
+    "sun": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "아쿠아리움",
+    "아이와",
+    "주차"
+   ],
+   "desc": "경포호 근처의 아쿠아리움. 바다 생물을 보고 경포호 산책까지 이어가기 좋다.",
+   "free": false,
+   "pick": false,
+   "area": "강릉"
   },
   {
    "id": "gongju-museum",
@@ -613,6 +830,112 @@
    "area": "공주"
   },
   {
+   "id": "gwacheon-science",
+   "name": "국립과천과학관",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "과학관 · 체험",
+   "addr": "경기도 과천시 상하벌로 110",
+   "phone": "02-3677-1500",
+   "lat": 37.438123,
+   "lng": 127.005777,
+   "map": "https://maps.google.com/?cid=6872314192284091866&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:30",
+     "17:30"
+    ],
+    "wed": [
+     "09:30",
+     "17:30"
+    ],
+    "thu": [
+     "09:30",
+     "17:30"
+    ],
+    "fri": [
+     "09:30",
+     "17:30"
+    ],
+    "sat": [
+     "09:30",
+     "17:30"
+    ],
+    "sun": [
+     "09:30",
+     "17:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "과학",
+    "체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "우주·로봇·생명을 직접 만져 보는 과학관. 어린이 탐구관과 천체투영관이 있다.",
+   "free": false,
+   "pick": true,
+   "area": "과천"
+  },
+  {
+   "id": "busan-science",
+   "name": "국립부산과학관",
+   "cat": "outing",
+   "province": "gyeongsang",
+   "region": "gyeongsang",
+   "sub": "과학관 · 체험",
+   "addr": "부산광역시 기장군 기장읍 동부산관광6로 59",
+   "phone": "51-750-2300",
+   "lat": 35.204687,
+   "lng": 129.212689,
+   "map": "https://maps.google.com/?cid=14788009734795636582&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:30",
+     "17:30"
+    ],
+    "wed": [
+     "09:30",
+     "17:30"
+    ],
+    "thu": [
+     "09:30",
+     "17:30"
+    ],
+    "fri": [
+     "09:30",
+     "17:30"
+    ],
+    "sat": [
+     "09:30",
+     "17:30"
+    ],
+    "sun": [
+     "09:30",
+     "17:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "과학",
+    "체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "동남권 과학관. 어린이 체험관과 천체투영관이 있다.",
+   "free": false,
+   "pick": false,
+   "area": "부산"
+  },
+  {
    "id": "buyeo-museum",
    "name": "국립부여박물관",
    "cat": "outing",
@@ -664,6 +987,168 @@
    "free": true,
    "pick": false,
    "area": "부여"
+  },
+  {
+   "id": "sejong-arboretum",
+   "name": "국립세종수목원",
+   "cat": "outing",
+   "province": "chungbuk",
+   "region": "chungbuk",
+   "sub": "수목원 · 온실",
+   "addr": "세종특별자치시 수목원로 136",
+   "phone": "44-251-0001",
+   "lat": 36.497838,
+   "lng": 127.28549,
+   "map": "https://maps.google.com/?cid=9881342224937235433&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "수목원",
+    "온실",
+    "산책",
+    "주차"
+   ],
+   "desc": "한국 전통 정원과 큰 온실을 갖춘 국립 수목원. 사계절 볼거리가 있다.",
+   "free": false,
+   "pick": true,
+   "area": "세종"
+  },
+  {
+   "id": "national-science-museum",
+   "name": "국립중앙과학관",
+   "cat": "outing",
+   "province": "chungbuk",
+   "region": "chungbuk",
+   "sub": "과학관 · 체험",
+   "addr": "대전광역시 유성구 대덕대로 481",
+   "phone": "42-601-7979",
+   "lat": 36.37559,
+   "lng": 127.376612,
+   "map": "https://maps.google.com/?cid=8042050746581066674&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:30",
+     "17:30"
+    ],
+    "wed": [
+     "09:30",
+     "17:30"
+    ],
+    "thu": [
+     "09:30",
+     "17:30"
+    ],
+    "fri": [
+     "09:30",
+     "17:30"
+    ],
+    "sat": [
+     "09:30",
+     "17:30"
+    ],
+    "sun": [
+     "09:30",
+     "17:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "과학",
+    "체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "과학기술 전시와 자연사 표본을 함께 보는 국립 과학관. 어린이 과학 체험실이 있다.",
+   "free": false,
+   "pick": true,
+   "area": "대전"
+  },
+  {
+   "id": "national-museum-children",
+   "name": "국립중앙박물관 어린이박물관",
+   "cat": "outing",
+   "province": "seoul",
+   "region": "seoul",
+   "sub": "어린이박물관",
+   "addr": "서울특별시 용산구 서빙고로 137",
+   "phone": "02-2077-9647",
+   "lat": 37.523915,
+   "lng": 126.978757,
+   "map": "https://maps.google.com/?cid=16482921316340678513&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "17:50"
+    ],
+    "tue": [
+     "10:00",
+     "17:50"
+    ],
+    "wed": [
+     "10:00",
+     "17:50"
+    ],
+    "thu": [
+     "10:00",
+     "17:50"
+    ],
+    "fri": [
+     "10:00",
+     "17:50"
+    ],
+    "sat": [
+     "10:00",
+     "17:50"
+    ],
+    "sun": [
+     "10:00",
+     "17:50"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "박물관",
+    "무료",
+    "체험",
+    "아이와"
+   ],
+   "desc": "유물을 놀이로 배우는 어린이 전용 박물관. 사전 예약제로 운영된다.",
+   "free": true,
+   "pick": true,
+   "area": "용산"
   },
   {
    "id": "mabik-marine",
@@ -772,6 +1257,226 @@
    "area": "태안"
   },
   {
+   "id": "danuri-aquarium",
+   "name": "단양 다누리아쿠아리움",
+   "cat": "outing",
+   "province": "chungbuk",
+   "region": "chungbuk",
+   "sub": "아쿠아리움",
+   "addr": "충청북도 단양군 단양읍 수변로 111",
+   "phone": "43-423-4235",
+   "lat": 36.985431,
+   "lng": 128.370629,
+   "map": "https://maps.google.com/?cid=11290684893238809405&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "아쿠아리움",
+    "아이와",
+    "주차"
+   ],
+   "desc": "남한강을 테마로 한 아쿠아리움. 단양 시내에서 들르기 좋다.",
+   "free": false,
+   "pick": false,
+   "area": "단양"
+  },
+  {
+   "id": "damyang-juknokwon",
+   "name": "담양 죽녹원",
+   "cat": "outing",
+   "province": "jeolla",
+   "region": "jeolla",
+   "sub": "대나무숲 · 산책",
+   "addr": "전라남도 담양군 담양읍 죽향문화로 378",
+   "phone": "61-380-2680",
+   "lat": 35.32663,
+   "lng": 126.985387,
+   "map": "https://maps.google.com/?cid=1813068197343613101&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "대나무숲",
+    "산책",
+    "사진",
+    "주차"
+   ],
+   "desc": "대나무가 빽빽한 숲길. 여름에도 서늘하고 걷기 편한 코스다.",
+   "free": false,
+   "pick": false,
+   "area": "담양"
+  },
+  {
+   "id": "daegwallyeong-sheep",
+   "name": "대관령 양떼목장",
+   "cat": "outing",
+   "province": "gangwon",
+   "region": "gangwon",
+   "sub": "목장 · 초지",
+   "addr": "강원특별자치도 평창군 대관령면 대관령마루길 483-32",
+   "phone": "33-335-1966",
+   "lat": 37.688488,
+   "lng": 128.752757,
+   "map": "https://maps.google.com/?cid=398733351863204605&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "17:00"
+    ],
+    "tue": [
+     "09:00",
+     "17:00"
+    ],
+    "wed": [
+     "09:00",
+     "17:00"
+    ],
+    "thu": [
+     "09:00",
+     "17:00"
+    ],
+    "fri": [
+     "09:00",
+     "17:00"
+    ],
+    "sat": [
+     "09:00",
+     "17:00"
+    ],
+    "sun": [
+     "09:00",
+     "17:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "목장",
+    "산책",
+    "사진",
+    "주차"
+   ],
+   "desc": "능선을 따라 양떼가 풀을 뜯는 목장. 완만한 길로 정상까지 걸을 수 있다.",
+   "free": false,
+   "pick": true,
+   "area": "평창"
+  },
+  {
+   "id": "daejeon-oworld",
+   "name": "대전 오월드",
+   "cat": "outing",
+   "province": "chungbuk",
+   "region": "chungbuk",
+   "sub": "테마파크 · 동물원",
+   "addr": "대전광역시 중구 사정공원로 70",
+   "phone": "42-580-4820",
+   "lat": 36.288617,
+   "lng": 127.396912,
+   "map": "https://maps.google.com/?cid=15699822287193467470&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:30",
+     "18:00"
+    ],
+    "tue": [
+     "09:30",
+     "18:00"
+    ],
+    "wed": [
+     "09:30",
+     "18:00"
+    ],
+    "thu": [
+     "09:30",
+     "18:00"
+    ],
+    "fri": [
+     "09:30",
+     "18:00"
+    ],
+    "sat": [
+     "09:30",
+     "22:00"
+    ],
+    "sun": [
+     "09:30",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "놀이기구",
+    "동물원",
+    "아이와",
+    "주차"
+   ],
+   "desc": "놀이공원과 동물원이 붙어 있는 대전의 대표 테마파크. 하루에 둘 다 돌 수 있다.",
+   "free": false,
+   "pick": true,
+   "area": "대전"
+  },
+  {
    "id": "daecheon-beach",
    "name": "대천해수욕장",
    "cat": "outing",
@@ -852,662 +1557,6 @@
    "area": "천안"
   },
   {
-   "id": "manripo-beach",
-   "name": "만리포해수욕장",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "해수욕장 · 백사장",
-   "addr": "충청남도 태안군 소원면 모항리 1325-101",
-   "phone": "",
-   "lat": 36.786421,
-   "lng": 126.14235,
-   "map": "https://maps.google.com/?cid=2964960573982536643&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": null,
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "바다",
-    "무료",
-    "모래놀이",
-    "주차"
-   ],
-   "desc": "넓은 백사장과 얕은 물이 이어지는 태안의 대표 해수욕장. 아이 모래놀이에 좋다.",
-   "free": true,
-   "pick": false,
-   "area": "태안"
-  },
-  {
-   "id": "baekje-culture-land",
-   "name": "백제문화단지",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "역사테마파크 · 사찰",
-   "addr": "충청남도 부여군 규암면 백제문로 455",
-   "phone": "41-408-7290",
-   "lat": 36.306901,
-   "lng": 126.905489,
-   "map": "https://maps.google.com/?cid=4095542605494014672&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "17:00"
-    ],
-    "wed": [
-     "09:00",
-     "17:00"
-    ],
-    "thu": [
-     "09:00",
-     "17:00"
-    ],
-    "fri": [
-     "09:00",
-     "17:00"
-    ],
-    "sat": [
-     "09:00",
-     "17:00"
-    ],
-    "sun": [
-     "09:00",
-     "17:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "역사",
-    "아이와",
-    "주차"
-   ],
-   "desc": "백제 왕궁과 사찰을 복원해 놓은 역사 테마 공간. 넓어서 유모차로 돌기 좋다.",
-   "free": false,
-   "pick": false,
-   "area": "부여"
-  },
-  {
-   "id": "sapgyoho-land",
-   "name": "삽교호 놀이동산",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "놀이동산 · 바다전망",
-   "addr": "충청남도 당진시 신평면 삽교천3길 15",
-   "phone": "41-363-4589",
-   "lat": 36.890161,
-   "lng": 126.822144,
-   "map": "https://maps.google.com/?cid=8998329704276403114&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "22:00"
-    ],
-    "tue": [
-     "10:00",
-     "22:00"
-    ],
-    "wed": [
-     "10:00",
-     "22:00"
-    ],
-    "thu": [
-     "10:00",
-     "22:00"
-    ],
-    "fri": [
-     "10:00",
-     "22:00"
-    ],
-    "sat": [
-     "10:00",
-     "22:00"
-    ],
-    "sun": [
-     "10:00",
-     "22:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "놀이기구",
-    "바다",
-    "아이와",
-    "주차"
-   ],
-   "desc": "삽교호 방조제 옆 놀이동산. 관람차에서 바다와 호수를 함께 본다.",
-   "free": false,
-   "pick": false,
-   "area": "당진"
-  },
-  {
-   "id": "ocean-adventure",
-   "name": "소노벨 오션어드벤처",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "워터파크",
-   "addr": "충청남도 천안시 동남구 성남면 용원리 672",
-   "phone": "1588-4888",
-   "lat": 36.757028,
-   "lng": 127.223538,
-   "map": "https://maps.google.com/?cid=4904881502222192570&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "20:00"
-    ],
-    "tue": [
-     "09:00",
-     "20:00"
-    ],
-    "wed": [
-     "09:00",
-     "20:00"
-    ],
-    "thu": [
-     "09:00",
-     "20:00"
-    ],
-    "fri": [
-     "09:00",
-     "20:00"
-    ],
-    "sat": [
-     "09:00",
-     "20:00"
-    ],
-    "sun": [
-     "09:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "물놀이",
-    "아이와",
-    "주차"
-   ],
-   "desc": "천안 소노벨 호텔의 실내외 워터파크. 유아용 풀이 따로 있어 가족이 쓰기 좋다.",
-   "free": false,
-   "pick": false,
-   "area": "천안"
-  },
-  {
-   "id": "splas-resom",
-   "name": "스플라스 리솜",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "워터파크 · 온천",
-   "addr": "충청남도 예산군 덕산면 온천단지3로 45-7",
-   "phone": "41-330-8000",
-   "lat": 36.693895,
-   "lng": 126.656081,
-   "map": "https://maps.google.com/?cid=16646501146438742216&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "18:00"
-    ],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "물놀이",
-    "온천",
-    "아이와",
-    "주차"
-   ],
-   "desc": "실내외 물놀이 시설과 온천을 함께 쓰는 리조트 워터파크. 겨울에도 실내에서 놀 수 있다.",
-   "free": false,
-   "pick": false,
-   "area": "예산"
-  },
-  {
-   "id": "agroland-taeshin",
-   "name": "아그로랜드 태신목장",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "목장 체험 · 초지",
-   "addr": "충청남도 당진시 면천면 상몽2길 231",
-   "phone": "41-356-3154",
-   "lat": 36.801426,
-   "lng": 126.704231,
-   "map": "https://maps.google.com/?cid=5640889837607662424&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "18:00"
-    ],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
-    "fri": [
-     "10:00",
-     "18:00"
-    ],
-    "sat": [
-     "10:00",
-     "18:00"
-    ],
-    "sun": [
-     "10:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "목장",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "젖소와 송아지를 보고 우유를 맛보는 목장 체험. 넓은 초지에서 뛰어놀기 좋다.",
-   "free": false,
-   "pick": false,
-   "area": "당진"
-  },
-  {
-   "id": "asan-insect",
-   "name": "아산 생태곤충원",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "곤충 · 생태체험",
-   "addr": "충청남도 아산시 실옥로 216",
-   "phone": "41-538-1980",
-   "lat": 36.798791,
-   "lng": 126.979193,
-   "map": "https://maps.google.com/?cid=1500155936456457502&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "10:00",
-     "17:00"
-    ],
-    "wed": [
-     "10:00",
-     "17:00"
-    ],
-    "thu": [
-     "10:00",
-     "17:00"
-    ],
-    "fri": [
-     "10:00",
-     "17:00"
-    ],
-    "sat": [
-     "10:00",
-     "17:00"
-    ],
-    "sun": [
-     "10:00",
-     "17:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "곤충",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "곤충과 파충류를 직접 보는 생태 전시관. 아이 손으로 만져 보는 체험 프로그램이 있다.",
-   "free": false,
-   "pick": false,
-   "area": "아산"
-  },
-  {
-   "id": "anmyeondo-jurassic",
-   "name": "안면도 쥬라기박물관",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "공룡박물관 · 실내체험",
-   "addr": "충청남도 태안군 남면 곰섬로 37-20",
-   "phone": "41-674-5660",
-   "lat": 36.609167,
-   "lng": 126.310556,
-   "map": "https://maps.google.com/?cid=8983086884460804431&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:30",
-     "17:30"
-    ],
-    "wed": [
-     "09:30",
-     "17:30"
-    ],
-    "thu": [
-     "09:30",
-     "17:30"
-    ],
-    "fri": [
-     "09:30",
-     "17:30"
-    ],
-    "sat": [
-     "09:30",
-     "17:30"
-    ],
-    "sun": [
-     "09:30",
-     "17:30"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "아이와",
-    "공룡",
-    "체험",
-    "주차"
-   ],
-   "desc": "공룡 뼈와 모형을 가까이에서 보는 박물관. 실내 위주라 비 오는 날에도 아이와 돌기 좋다.",
-   "free": false,
-   "pick": true,
-   "area": "태안"
-  },
-  {
-   "id": "yedangho-monorail",
-   "name": "예당호 모노레일",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "모노레일 · 호수전망",
-   "addr": "충청남도 예산군 응봉면 예당관광로 158",
-   "phone": "41-333-1041",
-   "lat": 36.6374,
-   "lng": 126.799721,
-   "map": "https://maps.google.com/?cid=18430349879265964633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "20:00"
-    ],
-    "tue": [
-     "09:00",
-     "20:00"
-    ],
-    "wed": [
-     "09:00",
-     "20:00"
-    ],
-    "thu": [
-     "09:00",
-     "20:00"
-    ],
-    "fri": [
-     "09:00",
-     "21:00"
-    ],
-    "sat": [
-     "09:00",
-     "21:00"
-    ],
-    "sun": [
-     "09:00",
-     "21:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "체험",
-    "아이와",
-    "호수",
-    "주차"
-   ],
-   "desc": "예당호 둘레를 낮게 달리는 모노레일. 앉아서 호수 풍경을 구경하기 좋다.",
-   "free": false,
-   "pick": false,
-   "area": "예산"
-  },
-  {
-   "id": "yedangho-bridge",
-   "name": "예당호 출렁다리",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "출렁다리 · 호수산책",
-   "addr": "충청남도 예산군 응봉면 후사리 37",
-   "phone": "41-339-8287",
-   "lat": 36.638541,
-   "lng": 126.801901,
-   "map": "https://maps.google.com/?cid=5401477478898470467&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "20:00"
-    ],
-    "tue": [
-     "09:00",
-     "20:00"
-    ],
-    "wed": [
-     "09:00",
-     "20:00"
-    ],
-    "thu": [
-     "09:00",
-     "20:00"
-    ],
-    "fri": [
-     "09:00",
-     "20:00"
-    ],
-    "sat": [
-     "09:00",
-     "20:00"
-    ],
-    "sun": [
-     "09:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "무료",
-    "산책",
-    "사진",
-    "주차"
-   ],
-   "desc": "예당호를 가로지르는 긴 출렁다리. 호수와 하늘이 한눈에 담긴다.",
-   "free": true,
-   "pick": false,
-   "area": "예산"
-  },
-  {
-   "id": "jijunghae-village",
-   "name": "지중해마을",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "포토존 · 마을산책",
-   "addr": "충청남도 아산시 탕정면 명암리 929-3",
-   "phone": "",
-   "lat": 36.797553,
-   "lng": 127.060584,
-   "map": "https://maps.google.com/?cid=5500749768936975441&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": null,
-   "always": true,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "무료",
-    "사진",
-    "산책",
-    "카페"
-   ],
-   "desc": "파스텔 색 건물이 늘어선 마을. 사진 찍고 카페에 들르기 좋다.",
-   "free": true,
-   "pick": false,
-   "area": "아산"
-  },
-  {
-   "id": "first-garden",
-   "name": "퍼스트가든",
-   "cat": "outing",
-   "province": "chungnam",
-   "region": "chungnam",
-   "sub": "정원 · 테마가든",
-   "addr": "경기도 파주시 탑삭골길 260",
-   "phone": "31-957-6861",
-   "lat": 37.732256,
-   "lng": 126.794065,
-   "map": "https://maps.google.com/?cid=2470378640003511402&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "22:00"
-    ],
-    "tue": [
-     "10:00",
-     "22:00"
-    ],
-    "wed": [
-     "10:00",
-     "22:00"
-    ],
-    "thu": [
-     "10:00",
-     "22:00"
-    ],
-    "fri": [
-     "10:00",
-     "22:00"
-    ],
-    "sat": [
-     "10:00",
-     "22:00"
-    ],
-    "sun": [
-     "10:00",
-     "22:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "정원",
-    "사진",
-    "아이와",
-    "주차"
-   ],
-   "desc": "넓은 정원과 테마 별장이 이어지는 가든. 계절마다 다른 꽃과 조형물을 본다.",
-   "free": false,
-   "pick": false,
-   "area": "아산"
-  },
-  {
-   "id": "gwacheon-science",
-   "name": "국립과천과학관",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "과학관 · 체험",
-   "addr": "경기도 과천시 상하벌로 110",
-   "phone": "02-3677-1500",
-   "lat": 37.438123,
-   "lng": 127.005777,
-   "map": "https://maps.google.com/?cid=6872314192284091866&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:30",
-     "17:30"
-    ],
-    "wed": [
-     "09:30",
-     "17:30"
-    ],
-    "thu": [
-     "09:30",
-     "17:30"
-    ],
-    "fri": [
-     "09:30",
-     "17:30"
-    ],
-    "sat": [
-     "09:30",
-     "17:30"
-    ],
-    "sun": [
-     "09:30",
-     "17:30"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "과학",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "우주·로봇·생명을 직접 만져 보는 과학관. 어린이 탐구관과 천체투영관이 있다.",
-   "free": false,
-   "pick": true,
-   "area": "과천"
-  },
-  {
    "id": "dumulmeori",
    "name": "두물머리",
    "cat": "outing",
@@ -1535,487 +1584,33 @@
    "area": "양평"
   },
   {
-   "id": "petite-france",
-   "name": "쁘띠프랑스",
+   "id": "legoland-korea",
+   "name": "레고랜드 코리아",
    "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "테마마을 · 전망",
-   "addr": "경기도 가평군 청평면 호반로 1063",
-   "phone": "",
-   "lat": 37.714894,
-   "lng": 127.490323,
-   "map": "https://maps.google.com/?cid=3139602297838731930&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "18:30"
-    ],
-    "tue": [
-     "09:00",
-     "18:30"
-    ],
-    "wed": [
-     "09:00",
-     "18:30"
-    ],
-    "thu": [
-     "09:00",
-     "18:30"
-    ],
-    "fri": [
-     "09:00",
-     "18:30"
-    ],
-    "sat": [
-     "09:00",
-     "18:30"
-    ],
-    "sun": [
-     "09:00",
-     "18:30"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "테마마을",
-    "사진",
-    "아이와",
-    "주차"
-   ],
-   "desc": "프랑스 마을을 옮겨 놓은 테마 공간. 인형극과 전망대가 있다.",
-   "free": false,
-   "pick": false,
-   "area": "가평"
-  },
-  {
-   "id": "seoul-grand-park",
-   "name": "서울대공원",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "동물원 · 공원",
-   "addr": "경기도 과천시 대공원광장로 102",
-   "phone": "02-500-7336",
-   "lat": 37.427525,
-   "lng": 127.017025,
-   "map": "https://maps.google.com/?cid=2657024315039960443&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "18:00"
-    ],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "동물원",
-    "산책",
-    "아이와",
-    "주차"
-   ],
-   "desc": "동물원과 식물원, 산책로가 한데 모인 대규모 공원. 하루를 잡고 가는 곳이다.",
-   "free": false,
-   "pick": true,
-   "area": "과천"
-  },
-  {
-   "id": "seoulland",
-   "name": "서울랜드",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "테마파크 · 놀이기구",
-   "addr": "경기도 과천시 광명로 181",
-   "phone": "02-509-6000",
-   "lat": 37.434156,
-   "lng": 127.020127,
-   "map": "https://maps.google.com/?cid=5919333011756779802&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "19:00"
-    ],
-    "tue": [
-     "10:00",
-     "19:00"
-    ],
-    "wed": [
-     "10:00",
-     "19:00"
-    ],
-    "thu": [
-     "10:00",
-     "19:00"
-    ],
-    "fri": [
-     "10:00",
-     "20:00"
-    ],
-    "sat": [
-     "10:00",
-     "21:00"
-    ],
-    "sun": [
-     "10:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "놀이기구",
-    "아이와",
-    "주차"
-   ],
-   "desc": "청계산 자락에 앉은 가족 테마파크. 어린이용 놀이기구 비중이 높다.",
-   "free": false,
-   "pick": false,
-   "area": "과천"
-  },
-  {
-   "id": "semiwon",
-   "name": "세미원",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "수생식물원 · 연꽃",
-   "addr": "경기도 양평군 양서면 양수로 93",
-   "phone": "31-775-1835",
-   "lat": 37.540163,
-   "lng": 127.324108,
-   "map": "https://maps.google.com/?cid=15285110325064709981&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "province": "gangwon",
+   "region": "gangwon",
+   "sub": "테마파크 · 레고",
+   "addr": "강원특별자치도 춘천시 하중도길 128",
+   "phone": "33-815-2300",
+   "lat": 37.884779,
+   "lng": 127.697003,
+   "map": "https://maps.google.com/?cid=5296164178806261447&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "hours": {
     "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "연꽃",
-    "산책",
-    "사진",
-    "주차"
-   ],
-   "desc": "두물머리 옆 수생식물 정원. 여름 연꽃과 물길 산책로가 유명하다.",
-   "free": false,
-   "pick": false,
-   "area": "양평"
-  },
-  {
-   "id": "garden-morning-calm",
-   "name": "아침고요수목원",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "수목원 · 정원",
-   "addr": "경기도 가평군 상면 수목원로 432",
-   "phone": "1544-6703",
-   "lat": 37.743968,
-   "lng": 127.352486,
-   "map": "https://maps.google.com/?cid=6739583600422527885&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "08:30",
-     "19:00"
-    ],
-    "tue": [
-     "08:30",
-     "19:00"
-    ],
-    "wed": [
-     "08:30",
-     "19:00"
-    ],
-    "thu": [
-     "08:30",
-     "19:00"
-    ],
-    "fri": [
-     "08:30",
-     "19:00"
-    ],
-    "sat": [
-     "08:30",
-     "19:00"
-    ],
-    "sun": [
-     "08:30",
-     "19:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "수목원",
-    "산책",
-    "사진",
-    "주차"
-   ],
-   "desc": "축령산 자락에 다듬어진 정원. 계절마다 다른 꽃과 나무를 본다.",
-   "free": false,
-   "pick": false,
-   "area": "가평"
-  },
-  {
-   "id": "aqua-gwanggyo",
-   "name": "아쿠아플라넷 광교",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "아쿠아리움",
-   "addr": "경기도 수원시 영통구 광교중앙로 124",
-   "phone": "",
-   "lat": 37.285088,
-   "lng": 127.057099,
-   "map": "https://maps.google.com/?cid=4573031399055954080&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:30",
-     "19:30"
-    ],
-    "tue": [
-     "10:30",
-     "19:30"
-    ],
-    "wed": [
-     "10:30",
-     "19:30"
-    ],
-    "thu": [
-     "10:30",
-     "19:30"
-    ],
-    "fri": [
-     "10:30",
-     "19:30"
-    ],
-    "sat": [
-     "10:30",
-     "19:30"
-    ],
-    "sun": [
-     "10:30",
-     "19:30"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "아쿠아리움",
-    "아이와",
-    "주차"
-   ],
-   "desc": "광교 호수공원 옆 대형 아쿠아리움. 실내라 비 오는 날 일정으로 좋다.",
-   "free": false,
-   "pick": false,
-   "area": "수원"
-  },
-  {
-   "id": "aqua-ilsan",
-   "name": "아쿠아플라넷 일산",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "아쿠아리움",
-   "addr": "경기도 고양시 일산서구 한류월드로 282",
-   "phone": "1833-7001",
-   "lat": 37.663519,
-   "lng": 126.755456,
-   "map": "https://maps.google.com/?cid=11366976598579969878&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "18:00"
-    ],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
+    "tue": [],
+    "wed": [],
+    "thu": [],
     "fri": [
      "10:00",
-     "18:00"
+     "17:00"
     ],
     "sat": [
      "10:00",
-     "18:00"
+     "17:00"
     ],
     "sun": [
      "10:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "아쿠아리움",
-    "아이와",
-    "주차"
-   ],
-   "desc": "일산 원마운트 안에 있는 아쿠아리움. 쇼핑몰과 붙어 있어 함께 움직이기 쉽다.",
-   "free": false,
-   "pick": false,
-   "area": "고양"
-  },
-  {
-   "id": "ansung-farmland",
-   "name": "안성팜랜드",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "목장 · 체험",
-   "addr": "경기도 안성시 공도읍 대신두길 28",
-   "phone": "31-8053-7979",
-   "lat": 36.992081,
-   "lng": 127.193187,
-   "map": "https://maps.google.com/?cid=1567558298378019465&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "18:00"
-    ],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
-    "fri": [
-     "10:00",
-     "18:00"
-    ],
-    "sat": [
-     "10:00",
-     "18:00"
-    ],
-    "sun": [
-     "10:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "목장",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "넓은 초지에서 동물을 보고 승마와 트랙터 체험을 하는 목장형 공원.",
-   "free": false,
-   "pick": false,
-   "area": "안성"
-  },
-  {
-   "id": "everland",
-   "name": "에버랜드",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "테마파크 · 동물원",
-   "addr": "경기도 용인시 처인구 포곡읍 에버랜드로 199",
-   "phone": "31-320-5000",
-   "lat": 37.29391,
-   "lng": 127.202566,
-   "map": "https://maps.google.com/?cid=2279255401136619672&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "22:00"
-    ],
-    "tue": [
-     "10:00",
-     "22:00"
-    ],
-    "wed": [
-     "10:00",
-     "22:00"
-    ],
-    "thu": [
-     "10:00",
-     "22:00"
-    ],
-    "fri": [
-     "10:00",
-     "22:00"
-    ],
-    "sat": [
-     "10:00",
-     "22:00"
-    ],
-    "sun": [
-     "10:00",
-     "22:00"
+     "17:00"
     ]
    },
    "always": false,
@@ -2023,205 +1618,14 @@
    "tags": [
     "야외",
     "놀이기구",
-    "동물원",
+    "레고",
     "아이와",
     "주차"
    ],
-   "desc": "놀이기구와 동물원, 정원을 한 번에 도는 대형 테마파크. 유아용 놀이 구역이 따로 있다.",
+   "desc": "레고 블록을 테마로 한 섬 위 테마파크. 어린이 눈높이의 놀이기구가 많다.",
    "free": false,
    "pick": true,
-   "area": "용인"
-  },
-  {
-   "id": "imjingak-peace",
-   "name": "임진각 평화누리",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "평화공원 · 전망",
-   "addr": "경기도 파주시 문산읍 임진각로 148-40",
-   "phone": "31-956-8300",
-   "lat": 37.892248,
-   "lng": 126.74306,
-   "map": "https://maps.google.com/?cid=11669540798449635746&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": null,
-   "always": true,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "무료",
-    "바람",
-    "자전거",
-    "주차"
-   ],
-   "desc": "넓은 잔디와 바람개비가 있는 평화 공원. 자전거를 빌려 둘러보기 좋다.",
-   "free": true,
-   "pick": false,
-   "area": "파주"
-  },
-  {
-   "id": "korean-folk-village",
-   "name": "한국민속촌",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "전통마을 · 체험",
-   "addr": "경기도 용인시 기흥구 민속촌로 90",
-   "phone": "31-288-0000",
-   "lat": 37.258939,
-   "lng": 127.118113,
-   "map": "https://maps.google.com/?cid=4496885154146522859&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "19:00"
-    ],
-    "tue": [
-     "10:00",
-     "19:00"
-    ],
-    "wed": [
-     "10:00",
-     "19:00"
-    ],
-    "thu": [
-     "10:00",
-     "19:00"
-    ],
-    "fri": [
-     "10:00",
-     "20:00"
-    ],
-    "sat": [
-     "10:00",
-     "20:00"
-    ],
-    "sun": [
-     "10:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "전통",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "옛 마을과 생활상을 복원한 민속 테마 공간. 전통 놀이와 공연을 함께 본다.",
-   "free": false,
-   "pick": true,
-   "area": "용인"
-  },
-  {
-   "id": "jobworld",
-   "name": "한국잡월드",
-   "cat": "outing",
-   "province": "gyeonggi",
-   "region": "gyeonggi",
-   "sub": "직업체험관",
-   "addr": "경기도 성남시 분당구 분당수서로 501",
-   "phone": "1644-1333",
-   "lat": 37.378497,
-   "lng": 127.106277,
-   "map": "https://maps.google.com/?cid=11684964637686145601&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "18:30"
-    ],
-    "tue": [
-     "09:00",
-     "18:30"
-    ],
-    "wed": [
-     "09:00",
-     "18:30"
-    ],
-    "thu": [
-     "09:00",
-     "18:30"
-    ],
-    "fri": [
-     "09:00",
-     "18:30"
-    ],
-    "sat": [
-     "09:00",
-     "18:30"
-    ],
-    "sun": []
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "직업체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "아이가 직업을 골라 직접 해 보는 실내 체험관. 초등 저학년에게 맞는 프로그램이 많다.",
-   "free": false,
-   "pick": false,
-   "area": "성남"
-  },
-  {
-   "id": "national-museum-children",
-   "name": "국립중앙박물관 어린이박물관",
-   "cat": "outing",
-   "province": "seoul",
-   "region": "seoul",
-   "sub": "어린이박물관",
-   "addr": "서울특별시 용산구 서빙고로 137",
-   "phone": "02-2077-9647",
-   "lat": 37.523915,
-   "lng": 126.978757,
-   "map": "https://maps.google.com/?cid=16482921316340678513&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "17:50"
-    ],
-    "tue": [
-     "10:00",
-     "17:50"
-    ],
-    "wed": [
-     "10:00",
-     "17:50"
-    ],
-    "thu": [
-     "10:00",
-     "17:50"
-    ],
-    "fri": [
-     "10:00",
-     "17:50"
-    ],
-    "sat": [
-     "10:00",
-     "17:50"
-    ],
-    "sun": [
-     "10:00",
-     "17:50"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "박물관",
-    "무료",
-    "체험",
-    "아이와"
-   ],
-   "desc": "유물을 놀이로 배우는 어린이 전용 박물관. 사전 예약제로 운영된다.",
-   "free": true,
-   "pick": true,
-   "area": "용산"
+   "area": "춘천"
   },
   {
    "id": "lotte-world-aquarium",
@@ -2334,6 +1738,196 @@
    "area": "송파"
   },
   {
+   "id": "lotte-world-busan",
+   "name": "롯데월드 어드벤처 부산",
+   "cat": "outing",
+   "province": "gyeongsang",
+   "region": "gyeongsang",
+   "sub": "테마파크",
+   "addr": "부산광역시 기장군 동부산관광로 42",
+   "phone": "1661-2000",
+   "lat": 35.196244,
+   "lng": 129.214938,
+   "map": "https://maps.google.com/?cid=16997300560650494742&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "21:00"
+    ],
+    "tue": [
+     "10:00",
+     "21:00"
+    ],
+    "wed": [
+     "10:00",
+     "21:00"
+    ],
+    "thu": [
+     "10:00",
+     "21:00"
+    ],
+    "fri": [
+     "10:00",
+     "21:00"
+    ],
+    "sat": [
+     "10:00",
+     "21:00"
+    ],
+    "sun": [
+     "10:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "놀이기구",
+    "아이와",
+    "주차"
+   ],
+   "desc": "오시리아 관광단지의 테마파크. 실내외 구역이 나뉘어 있다.",
+   "free": false,
+   "pick": false,
+   "area": "부산"
+  },
+  {
+   "id": "manripo-beach",
+   "name": "만리포해수욕장",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "해수욕장 · 백사장",
+   "addr": "충청남도 태안군 소원면 모항리 1325-101",
+   "phone": "",
+   "lat": 36.786421,
+   "lng": 126.14235,
+   "map": "https://maps.google.com/?cid=2964960573982536643&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "바다",
+    "무료",
+    "모래놀이",
+    "주차"
+   ],
+   "desc": "넓은 백사장과 얕은 물이 이어지는 태안의 대표 해수욕장. 아이 모래놀이에 좋다.",
+   "free": true,
+   "pick": false,
+   "area": "태안"
+  },
+  {
+   "id": "baekje-culture-land",
+   "name": "백제문화단지",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "역사테마파크 · 사찰",
+   "addr": "충청남도 부여군 규암면 백제문로 455",
+   "phone": "41-408-7290",
+   "lat": 36.306901,
+   "lng": 126.905489,
+   "map": "https://maps.google.com/?cid=4095542605494014672&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "17:00"
+    ],
+    "wed": [
+     "09:00",
+     "17:00"
+    ],
+    "thu": [
+     "09:00",
+     "17:00"
+    ],
+    "fri": [
+     "09:00",
+     "17:00"
+    ],
+    "sat": [
+     "09:00",
+     "17:00"
+    ],
+    "sun": [
+     "09:00",
+     "17:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "역사",
+    "아이와",
+    "주차"
+   ],
+   "desc": "백제 왕궁과 사찰을 복원해 놓은 역사 테마 공간. 넓어서 유모차로 돌기 좋다.",
+   "free": false,
+   "pick": false,
+   "area": "부여"
+  },
+  {
+   "id": "bear-tree-park",
+   "name": "베어트리파크",
+   "cat": "outing",
+   "province": "chungbuk",
+   "region": "chungbuk",
+   "sub": "수목원 · 동물원",
+   "addr": "세종특별자치시 전동면 신송로 217",
+   "phone": "44-866-7766",
+   "lat": 36.672182,
+   "lng": 127.208589,
+   "map": "https://maps.google.com/?cid=9091219541896440550&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "19:00"
+    ],
+    "tue": [
+     "10:00",
+     "19:00"
+    ],
+    "wed": [
+     "10:00",
+     "19:00"
+    ],
+    "thu": [
+     "10:00",
+     "19:00"
+    ],
+    "fri": [
+     "10:00",
+     "20:00"
+    ],
+    "sat": [
+     "10:00",
+     "20:00"
+    ],
+    "sun": [
+     "10:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "수목원",
+    "동물",
+    "아이와",
+    "주차"
+   ],
+   "desc": "정원과 반달가슴곰 사육장이 함께 있는 수목원. 아이가 동물을 가까이서 본다.",
+   "free": false,
+   "pick": false,
+   "area": "세종"
+  },
+  {
    "id": "dream-forest",
    "name": "북서울꿈의숲",
    "cat": "outing",
@@ -2359,6 +1953,229 @@
    "free": true,
    "pick": false,
    "area": "강북"
+  },
+  {
+   "id": "petite-france",
+   "name": "쁘띠프랑스",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "테마마을 · 전망",
+   "addr": "경기도 가평군 청평면 호반로 1063",
+   "phone": "",
+   "lat": 37.714894,
+   "lng": 127.490323,
+   "map": "https://maps.google.com/?cid=3139602297838731930&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:30"
+    ],
+    "tue": [
+     "09:00",
+     "18:30"
+    ],
+    "wed": [
+     "09:00",
+     "18:30"
+    ],
+    "thu": [
+     "09:00",
+     "18:30"
+    ],
+    "fri": [
+     "09:00",
+     "18:30"
+    ],
+    "sat": [
+     "09:00",
+     "18:30"
+    ],
+    "sun": [
+     "09:00",
+     "18:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "테마마을",
+    "사진",
+    "아이와",
+    "주차"
+   ],
+   "desc": "프랑스 마을을 옮겨 놓은 테마 공간. 인형극과 전망대가 있다.",
+   "free": false,
+   "pick": false,
+   "area": "가평"
+  },
+  {
+   "id": "sapgyoho-land",
+   "name": "삽교호 놀이동산",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "놀이동산 · 바다전망",
+   "addr": "충청남도 당진시 신평면 삽교천3길 15",
+   "phone": "41-363-4589",
+   "lat": 36.890161,
+   "lng": 126.822144,
+   "map": "https://maps.google.com/?cid=8998329704276403114&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "놀이기구",
+    "바다",
+    "아이와",
+    "주차"
+   ],
+   "desc": "삽교호 방조제 옆 놀이동산. 관람차에서 바다와 호수를 함께 본다.",
+   "free": false,
+   "pick": false,
+   "area": "당진"
+  },
+  {
+   "id": "seoul-grand-park",
+   "name": "서울대공원",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "동물원 · 공원",
+   "addr": "경기도 과천시 대공원광장로 102",
+   "phone": "02-500-7336",
+   "lat": 37.427525,
+   "lng": 127.017025,
+   "map": "https://maps.google.com/?cid=2657024315039960443&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "동물원",
+    "산책",
+    "아이와",
+    "주차"
+   ],
+   "desc": "동물원과 식물원, 산책로가 한데 모인 대규모 공원. 하루를 잡고 가는 곳이다.",
+   "free": false,
+   "pick": true,
+   "area": "과천"
+  },
+  {
+   "id": "seoulland",
+   "name": "서울랜드",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "테마파크 · 놀이기구",
+   "addr": "경기도 과천시 광명로 181",
+   "phone": "02-509-6000",
+   "lat": 37.434156,
+   "lng": 127.020127,
+   "map": "https://maps.google.com/?cid=5919333011756779802&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "19:00"
+    ],
+    "tue": [
+     "10:00",
+     "19:00"
+    ],
+    "wed": [
+     "10:00",
+     "19:00"
+    ],
+    "thu": [
+     "10:00",
+     "19:00"
+    ],
+    "fri": [
+     "10:00",
+     "20:00"
+    ],
+    "sat": [
+     "10:00",
+     "21:00"
+    ],
+    "sun": [
+     "10:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "놀이기구",
+    "아이와",
+    "주차"
+   ],
+   "desc": "청계산 자락에 앉은 가족 테마파크. 어린이용 놀이기구 비중이 높다.",
+   "free": false,
+   "pick": false,
+   "area": "과천"
   },
   {
    "id": "seoul-forest",
@@ -2497,591 +2314,6 @@
    "area": "광진"
   },
   {
-   "id": "coex-aquarium",
-   "name": "코엑스 아쿠아리움",
-   "cat": "outing",
-   "province": "seoul",
-   "region": "seoul",
-   "sub": "아쿠아리움",
-   "addr": "서울특별시 강남구 영동대로 513",
-   "phone": "02-700-7200",
-   "lat": 37.513131,
-   "lng": 127.058283,
-   "map": "https://maps.google.com/?cid=8897176098279649643&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "20:00"
-    ],
-    "tue": [
-     "10:00",
-     "20:00"
-    ],
-    "wed": [
-     "10:00",
-     "20:00"
-    ],
-    "thu": [
-     "10:00",
-     "20:00"
-    ],
-    "fri": [
-     "10:00",
-     "20:00"
-    ],
-    "sat": [
-     "10:00",
-     "20:00"
-    ],
-    "sun": [
-     "10:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "아쿠아리움",
-    "아이와",
-    "주차"
-   ],
-   "desc": "코엑스 몰 안의 대형 아쿠아리움. 쇼핑·식사와 함께 묶기 좋다.",
-   "free": false,
-   "pick": false,
-   "area": "강남"
-  },
-  {
-   "id": "sejong-arboretum",
-   "name": "국립세종수목원",
-   "cat": "outing",
-   "province": "chungbuk",
-   "region": "chungbuk",
-   "sub": "수목원 · 온실",
-   "addr": "세종특별자치시 수목원로 136",
-   "phone": "44-251-0001",
-   "lat": 36.497838,
-   "lng": 127.28549,
-   "map": "https://maps.google.com/?cid=9881342224937235433&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "수목원",
-    "온실",
-    "산책",
-    "주차"
-   ],
-   "desc": "한국 전통 정원과 큰 온실을 갖춘 국립 수목원. 사계절 볼거리가 있다.",
-   "free": false,
-   "pick": true,
-   "area": "세종"
-  },
-  {
-   "id": "national-science-museum",
-   "name": "국립중앙과학관",
-   "cat": "outing",
-   "province": "chungbuk",
-   "region": "chungbuk",
-   "sub": "과학관 · 체험",
-   "addr": "대전광역시 유성구 대덕대로 481",
-   "phone": "42-601-7979",
-   "lat": 36.37559,
-   "lng": 127.376612,
-   "map": "https://maps.google.com/?cid=8042050746581066674&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:30",
-     "17:30"
-    ],
-    "wed": [
-     "09:30",
-     "17:30"
-    ],
-    "thu": [
-     "09:30",
-     "17:30"
-    ],
-    "fri": [
-     "09:30",
-     "17:30"
-    ],
-    "sat": [
-     "09:30",
-     "17:30"
-    ],
-    "sun": [
-     "09:30",
-     "17:30"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "과학",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "과학기술 전시와 자연사 표본을 함께 보는 국립 과학관. 어린이 과학 체험실이 있다.",
-   "free": false,
-   "pick": true,
-   "area": "대전"
-  },
-  {
-   "id": "danuri-aquarium",
-   "name": "단양 다누리아쿠아리움",
-   "cat": "outing",
-   "province": "chungbuk",
-   "region": "chungbuk",
-   "sub": "아쿠아리움",
-   "addr": "충청북도 단양군 단양읍 수변로 111",
-   "phone": "43-423-4235",
-   "lat": 36.985431,
-   "lng": 128.370629,
-   "map": "https://maps.google.com/?cid=11290684893238809405&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "아쿠아리움",
-    "아이와",
-    "주차"
-   ],
-   "desc": "남한강을 테마로 한 아쿠아리움. 단양 시내에서 들르기 좋다.",
-   "free": false,
-   "pick": false,
-   "area": "단양"
-  },
-  {
-   "id": "daejeon-oworld",
-   "name": "대전 오월드",
-   "cat": "outing",
-   "province": "chungbuk",
-   "region": "chungbuk",
-   "sub": "테마파크 · 동물원",
-   "addr": "대전광역시 중구 사정공원로 70",
-   "phone": "42-580-4820",
-   "lat": 36.288617,
-   "lng": 127.396912,
-   "map": "https://maps.google.com/?cid=15699822287193467470&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:30",
-     "18:00"
-    ],
-    "tue": [
-     "09:30",
-     "18:00"
-    ],
-    "wed": [
-     "09:30",
-     "18:00"
-    ],
-    "thu": [
-     "09:30",
-     "18:00"
-    ],
-    "fri": [
-     "09:30",
-     "18:00"
-    ],
-    "sat": [
-     "09:30",
-     "22:00"
-    ],
-    "sun": [
-     "09:30",
-     "22:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "놀이기구",
-    "동물원",
-    "아이와",
-    "주차"
-   ],
-   "desc": "놀이공원과 동물원이 붙어 있는 대전의 대표 테마파크. 하루에 둘 다 돌 수 있다.",
-   "free": false,
-   "pick": true,
-   "area": "대전"
-  },
-  {
-   "id": "bear-tree-park",
-   "name": "베어트리파크",
-   "cat": "outing",
-   "province": "chungbuk",
-   "region": "chungbuk",
-   "sub": "수목원 · 동물원",
-   "addr": "세종특별자치시 전동면 신송로 217",
-   "phone": "44-866-7766",
-   "lat": 36.672182,
-   "lng": 127.208589,
-   "map": "https://maps.google.com/?cid=9091219541896440550&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "19:00"
-    ],
-    "tue": [
-     "10:00",
-     "19:00"
-    ],
-    "wed": [
-     "10:00",
-     "19:00"
-    ],
-    "thu": [
-     "10:00",
-     "19:00"
-    ],
-    "fri": [
-     "10:00",
-     "20:00"
-    ],
-    "sat": [
-     "10:00",
-     "20:00"
-    ],
-    "sun": [
-     "10:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "수목원",
-    "동물",
-    "아이와",
-    "주차"
-   ],
-   "desc": "정원과 반달가슴곰 사육장이 함께 있는 수목원. 아이가 동물을 가까이서 본다.",
-   "free": false,
-   "pick": false,
-   "area": "세종"
-  },
-  {
-   "id": "cheongju-zoo",
-   "name": "청주동물원",
-   "cat": "outing",
-   "province": "chungbuk",
-   "region": "chungbuk",
-   "sub": "동물원 · 아이와 나들이",
-   "addr": "충청북도 청주시 상당구 명암로 224",
-   "phone": "43-201-4880",
-   "lat": 36.651988,
-   "lng": 127.523121,
-   "map": "https://maps.google.com/?cid=15007512491494430275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "동물원",
-    "아이와",
-    "주차"
-   ],
-   "desc": "명암동 청주동물원. 아이와 반나절 보내기 좋고 주차장이 넓습니다.",
-   "free": false,
-   "pick": false,
-   "area": "청주"
-  },
-  {
-   "id": "hanbat-arboretum",
-   "name": "한밭수목원",
-   "cat": "outing",
-   "province": "chungbuk",
-   "region": "chungbuk",
-   "sub": "수목원 · 산책",
-   "addr": "대전광역시 서구 둔산대로 169",
-   "phone": "42-270-8452",
-   "lat": 36.368877,
-   "lng": 127.389361,
-   "map": "https://maps.google.com/?cid=810579392870765232&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "05:00",
-     "21:00"
-    ],
-    "wed": [
-     "05:00",
-     "21:00"
-    ],
-    "thu": [
-     "05:00",
-     "21:00"
-    ],
-    "fri": [
-     "05:00",
-     "21:00"
-    ],
-    "sat": [
-     "05:00",
-     "21:00"
-    ],
-    "sun": [
-     "05:00",
-     "21:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "무료",
-    "수목원",
-    "산책",
-    "주차"
-   ],
-   "desc": "정부청사 옆에 조성된 도심 수목원. 넓은 잔디와 숲길이 이어진다.",
-   "free": true,
-   "pick": false,
-   "area": "대전"
-  },
-  {
-   "id": "gyeongpo-aquarium",
-   "name": "경포아쿠아리움",
-   "cat": "outing",
-   "province": "gangwon",
-   "region": "gangwon",
-   "sub": "아쿠아리움",
-   "addr": "강원특별자치도 강릉시 난설헌로 131",
-   "phone": "33-645-7887",
-   "lat": 37.790865,
-   "lng": 128.906141,
-   "map": "https://maps.google.com/?cid=18161366732369924847&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "18:00"
-    ],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
-    "fri": [
-     "10:00",
-     "18:00"
-    ],
-    "sat": [
-     "10:00",
-     "18:00"
-    ],
-    "sun": [
-     "10:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "아쿠아리움",
-    "아이와",
-    "주차"
-   ],
-   "desc": "경포호 근처의 아쿠아리움. 바다 생물을 보고 경포호 산책까지 이어가기 좋다.",
-   "free": false,
-   "pick": false,
-   "area": "강릉"
-  },
-  {
-   "id": "daegwallyeong-sheep",
-   "name": "대관령 양떼목장",
-   "cat": "outing",
-   "province": "gangwon",
-   "region": "gangwon",
-   "sub": "목장 · 초지",
-   "addr": "강원특별자치도 평창군 대관령면 대관령마루길 483-32",
-   "phone": "33-335-1966",
-   "lat": 37.688488,
-   "lng": 128.752757,
-   "map": "https://maps.google.com/?cid=398733351863204605&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "17:00"
-    ],
-    "tue": [
-     "09:00",
-     "17:00"
-    ],
-    "wed": [
-     "09:00",
-     "17:00"
-    ],
-    "thu": [
-     "09:00",
-     "17:00"
-    ],
-    "fri": [
-     "09:00",
-     "17:00"
-    ],
-    "sat": [
-     "09:00",
-     "17:00"
-    ],
-    "sun": [
-     "09:00",
-     "17:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "목장",
-    "산책",
-    "사진",
-    "주차"
-   ],
-   "desc": "능선을 따라 양떼가 풀을 뜯는 목장. 완만한 길로 정상까지 걸을 수 있다.",
-   "free": false,
-   "pick": true,
-   "area": "평창"
-  },
-  {
-   "id": "legoland-korea",
-   "name": "레고랜드 코리아",
-   "cat": "outing",
-   "province": "gangwon",
-   "region": "gangwon",
-   "sub": "테마파크 · 레고",
-   "addr": "강원특별자치도 춘천시 하중도길 128",
-   "phone": "33-815-2300",
-   "lat": 37.884779,
-   "lng": 127.697003,
-   "map": "https://maps.google.com/?cid=5296164178806261447&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [],
-    "wed": [],
-    "thu": [],
-    "fri": [
-     "10:00",
-     "17:00"
-    ],
-    "sat": [
-     "10:00",
-     "17:00"
-    ],
-    "sun": [
-     "10:00",
-     "17:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "놀이기구",
-    "레고",
-    "아이와",
-    "주차"
-   ],
-   "desc": "레고 블록을 테마로 한 섬 위 테마파크. 어린이 눈높이의 놀이기구가 많다.",
-   "free": false,
-   "pick": true,
-   "area": "춘천"
-  },
-  {
    "id": "seorak-cablecar",
    "name": "설악산 케이블카",
    "cat": "outing",
@@ -3138,187 +2370,19 @@
    "area": "속초"
   },
   {
-   "id": "arte-museum-gangneung",
-   "name": "아르떼뮤지엄 강릉",
+   "id": "semiwon",
+   "name": "세미원",
    "cat": "outing",
-   "province": "gangwon",
-   "region": "gangwon",
-   "sub": "미디어아트",
-   "addr": "강원특별자치도 강릉시 난설헌로 131",
-   "phone": "1899-5008",
-   "lat": 37.791781,
-   "lng": 128.90719,
-   "map": "https://maps.google.com/?cid=12167183461232249187&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "20:00"
-    ],
-    "tue": [
-     "10:00",
-     "20:00"
-    ],
-    "wed": [
-     "10:00",
-     "20:00"
-    ],
-    "thu": [
-     "10:00",
-     "20:00"
-    ],
-    "fri": [
-     "10:00",
-     "20:00"
-    ],
-    "sat": [
-     "10:00",
-     "20:00"
-    ],
-    "sun": [
-     "10:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "미디어아트",
-    "사진",
-    "아이와",
-    "주차"
-   ],
-   "desc": "빛과 영상으로 채운 몰입형 미디어아트 전시관. 아이가 뛰어놀 수 있는 공간도 있다.",
-   "free": false,
-   "pick": false,
-   "area": "강릉"
-  },
-  {
-   "id": "alive-heart",
-   "name": "알라이브하트",
-   "cat": "outing",
-   "province": "gangwon",
-   "region": "gangwon",
-   "sub": "미디어아트 · 실내",
-   "addr": "강원특별자치도 속초시 원암학사평길 88",
-   "phone": "33-633-2004",
-   "lat": 38.205479,
-   "lng": 128.51734,
-   "map": "https://maps.google.com/?cid=6511589798021599374&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "18:00"
-    ],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
-    "fri": [
-     "10:00",
-     "18:00"
-    ],
-    "sat": [
-     "10:00",
-     "18:00"
-    ],
-    "sun": [
-     "10:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "미디어아트",
-    "사진",
-    "아이와",
-    "주차"
-   ],
-   "desc": "빛과 소리로 꾸민 미디어아트 전시관. 실내라 날씨와 상관없이 관람한다.",
-   "free": false,
-   "pick": false,
-   "area": "속초"
-  },
-  {
-   "id": "chuncheon-animation",
-   "name": "춘천 애니메이션박물관",
-   "cat": "outing",
-   "province": "gangwon",
-   "region": "gangwon",
-   "sub": "박물관 · 체험",
-   "addr": "강원특별자치도 춘천시 서면 박사로 854",
-   "phone": "33-245-6470",
-   "lat": 37.893036,
-   "lng": 127.691934,
-   "map": "https://maps.google.com/?cid=2884484684756345415&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "수생식물원 · 연꽃",
+   "addr": "경기도 양평군 양서면 양수로 93",
+   "phone": "31-775-1835",
+   "lat": 37.540163,
+   "lng": 127.324108,
+   "map": "https://maps.google.com/?cid=15285110325064709981&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "hours": {
     "mon": [],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
-    "fri": [
-     "10:00",
-     "18:00"
-    ],
-    "sat": [
-     "10:00",
-     "18:00"
-    ],
-    "sun": [
-     "10:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "박물관",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "애니메이션 원리와 캐릭터를 보는 박물관. 옆에 인형극장과 체험 공간이 있다.",
-   "free": false,
-   "pick": false,
-   "area": "춘천"
-  },
-  {
-   "id": "damyang-juknokwon",
-   "name": "담양 죽녹원",
-   "cat": "outing",
-   "province": "jeolla",
-   "region": "jeolla",
-   "sub": "대나무숲 · 산책",
-   "addr": "전라남도 담양군 담양읍 죽향문화로 378",
-   "phone": "61-380-2680",
-   "lat": 35.32663,
-   "lng": 126.985387,
-   "map": "https://maps.google.com/?cid=1813068197343613101&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "18:00"
-    ],
     "tue": [
      "09:00",
      "18:00"
@@ -3348,15 +2412,70 @@
    "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
    "tags": [
     "야외",
-    "대나무숲",
+    "연꽃",
     "산책",
     "사진",
     "주차"
    ],
-   "desc": "대나무가 빽빽한 숲길. 여름에도 서늘하고 걷기 편한 코스다.",
+   "desc": "두물머리 옆 수생식물 정원. 여름 연꽃과 물길 산책로가 유명하다.",
    "free": false,
    "pick": false,
-   "area": "담양"
+   "area": "양평"
+  },
+  {
+   "id": "ocean-adventure",
+   "name": "소노벨 오션어드벤처",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "워터파크",
+   "addr": "충청남도 천안시 동남구 성남면 용원리 672",
+   "phone": "1588-4888",
+   "lat": 36.757028,
+   "lng": 127.223538,
+   "map": "https://maps.google.com/?cid=4904881502222192570&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "20:00"
+    ],
+    "tue": [
+     "09:00",
+     "20:00"
+    ],
+    "wed": [
+     "09:00",
+     "20:00"
+    ],
+    "thu": [
+     "09:00",
+     "20:00"
+    ],
+    "fri": [
+     "09:00",
+     "20:00"
+    ],
+    "sat": [
+     "09:00",
+     "20:00"
+    ],
+    "sun": [
+     "09:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "물놀이",
+    "아이와",
+    "주차"
+   ],
+   "desc": "천안 소노벨 호텔의 실내외 워터파크. 유아용 풀이 따로 있어 가족이 쓰기 좋다.",
+   "free": false,
+   "pick": false,
+   "area": "천안"
   },
   {
    "id": "suncheon-garden",
@@ -3415,6 +2534,393 @@
    "area": "순천"
   },
   {
+   "id": "splas-resom",
+   "name": "스플라스 리솜",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "워터파크 · 온천",
+   "addr": "충청남도 예산군 덕산면 온천단지3로 45-7",
+   "phone": "41-330-8000",
+   "lat": 36.693895,
+   "lng": 126.656081,
+   "map": "https://maps.google.com/?cid=16646501146438742216&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "물놀이",
+    "온천",
+    "아이와",
+    "주차"
+   ],
+   "desc": "실내외 물놀이 시설과 온천을 함께 쓰는 리조트 워터파크. 겨울에도 실내에서 놀 수 있다.",
+   "free": false,
+   "pick": false,
+   "area": "예산"
+  },
+  {
+   "id": "sealife-busan",
+   "name": "씨라이프 부산 아쿠아리움",
+   "cat": "outing",
+   "province": "gyeongsang",
+   "region": "gyeongsang",
+   "sub": "아쿠아리움",
+   "addr": "부산광역시 해운대구 해운대해변로 266",
+   "phone": "51-740-1700",
+   "lat": 35.159271,
+   "lng": 129.161004,
+   "map": "https://maps.google.com/?cid=14893377429513521072&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "19:00"
+    ],
+    "tue": [
+     "10:00",
+     "19:00"
+    ],
+    "wed": [
+     "10:00",
+     "19:00"
+    ],
+    "thu": [
+     "10:00",
+     "19:00"
+    ],
+    "fri": [
+     "10:00",
+     "19:00"
+    ],
+    "sat": [
+     "10:00",
+     "20:00"
+    ],
+    "sun": [
+     "10:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "아쿠아리움",
+    "아이와",
+    "주차"
+   ],
+   "desc": "해운대 해수욕장 앞 대형 아쿠아리움. 실내 관람 후 바다 산책을 이어가기 좋다.",
+   "free": false,
+   "pick": true,
+   "area": "부산"
+  },
+  {
+   "id": "agroland-taeshin",
+   "name": "아그로랜드 태신목장",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "목장 체험 · 초지",
+   "addr": "충청남도 당진시 면천면 상몽2길 231",
+   "phone": "41-356-3154",
+   "lat": 36.801426,
+   "lng": 126.704231,
+   "map": "https://maps.google.com/?cid=5640889837607662424&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "18:00"
+    ],
+    "tue": [
+     "10:00",
+     "18:00"
+    ],
+    "wed": [
+     "10:00",
+     "18:00"
+    ],
+    "thu": [
+     "10:00",
+     "18:00"
+    ],
+    "fri": [
+     "10:00",
+     "18:00"
+    ],
+    "sat": [
+     "10:00",
+     "18:00"
+    ],
+    "sun": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "목장",
+    "체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "젖소와 송아지를 보고 우유를 맛보는 목장 체험. 넓은 초지에서 뛰어놀기 좋다.",
+   "free": false,
+   "pick": false,
+   "area": "당진"
+  },
+  {
+   "id": "arte-museum-gangneung",
+   "name": "아르떼뮤지엄 강릉",
+   "cat": "outing",
+   "province": "gangwon",
+   "region": "gangwon",
+   "sub": "미디어아트",
+   "addr": "강원특별자치도 강릉시 난설헌로 131",
+   "phone": "1899-5008",
+   "lat": 37.791781,
+   "lng": 128.90719,
+   "map": "https://maps.google.com/?cid=12167183461232249187&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "20:00"
+    ],
+    "tue": [
+     "10:00",
+     "20:00"
+    ],
+    "wed": [
+     "10:00",
+     "20:00"
+    ],
+    "thu": [
+     "10:00",
+     "20:00"
+    ],
+    "fri": [
+     "10:00",
+     "20:00"
+    ],
+    "sat": [
+     "10:00",
+     "20:00"
+    ],
+    "sun": [
+     "10:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "미디어아트",
+    "사진",
+    "아이와",
+    "주차"
+   ],
+   "desc": "빛과 영상으로 채운 몰입형 미디어아트 전시관. 아이가 뛰어놀 수 있는 공간도 있다.",
+   "free": false,
+   "pick": false,
+   "area": "강릉"
+  },
+  {
+   "id": "asan-insect",
+   "name": "아산 생태곤충원",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "곤충 · 생태체험",
+   "addr": "충청남도 아산시 실옥로 216",
+   "phone": "41-538-1980",
+   "lat": 36.798791,
+   "lng": 126.979193,
+   "map": "https://maps.google.com/?cid=1500155936456457502&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "10:00",
+     "17:00"
+    ],
+    "wed": [
+     "10:00",
+     "17:00"
+    ],
+    "thu": [
+     "10:00",
+     "17:00"
+    ],
+    "fri": [
+     "10:00",
+     "17:00"
+    ],
+    "sat": [
+     "10:00",
+     "17:00"
+    ],
+    "sun": [
+     "10:00",
+     "17:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "곤충",
+    "체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "곤충과 파충류를 직접 보는 생태 전시관. 아이 손으로 만져 보는 체험 프로그램이 있다.",
+   "free": false,
+   "pick": false,
+   "area": "아산"
+  },
+  {
+   "id": "garden-morning-calm",
+   "name": "아침고요수목원",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "수목원 · 정원",
+   "addr": "경기도 가평군 상면 수목원로 432",
+   "phone": "1544-6703",
+   "lat": 37.743968,
+   "lng": 127.352486,
+   "map": "https://maps.google.com/?cid=6739583600422527885&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "19:00"
+    ],
+    "tue": [
+     "08:30",
+     "19:00"
+    ],
+    "wed": [
+     "08:30",
+     "19:00"
+    ],
+    "thu": [
+     "08:30",
+     "19:00"
+    ],
+    "fri": [
+     "08:30",
+     "19:00"
+    ],
+    "sat": [
+     "08:30",
+     "19:00"
+    ],
+    "sun": [
+     "08:30",
+     "19:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "수목원",
+    "산책",
+    "사진",
+    "주차"
+   ],
+   "desc": "축령산 자락에 다듬어진 정원. 계절마다 다른 꽃과 나무를 본다.",
+   "free": false,
+   "pick": false,
+   "area": "가평"
+  },
+  {
+   "id": "aqua-gwanggyo",
+   "name": "아쿠아플라넷 광교",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "아쿠아리움",
+   "addr": "경기도 수원시 영통구 광교중앙로 124",
+   "phone": "",
+   "lat": 37.285088,
+   "lng": 127.057099,
+   "map": "https://maps.google.com/?cid=4573031399055954080&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:30",
+     "19:30"
+    ],
+    "tue": [
+     "10:30",
+     "19:30"
+    ],
+    "wed": [
+     "10:30",
+     "19:30"
+    ],
+    "thu": [
+     "10:30",
+     "19:30"
+    ],
+    "fri": [
+     "10:30",
+     "19:30"
+    ],
+    "sat": [
+     "10:30",
+     "19:30"
+    ],
+    "sun": [
+     "10:30",
+     "19:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "아쿠아리움",
+    "아이와",
+    "주차"
+   ],
+   "desc": "광교 호수공원 옆 대형 아쿠아리움. 실내라 비 오는 날 일정으로 좋다.",
+   "free": false,
+   "pick": false,
+   "area": "수원"
+  },
+  {
    "id": "yeosu-aqua",
    "name": "아쿠아플라넷 여수",
    "cat": "outing",
@@ -3468,6 +2974,393 @@
    "free": false,
    "pick": false,
    "area": "여수"
+  },
+  {
+   "id": "aqua-ilsan",
+   "name": "아쿠아플라넷 일산",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "아쿠아리움",
+   "addr": "경기도 고양시 일산서구 한류월드로 282",
+   "phone": "1833-7001",
+   "lat": 37.663519,
+   "lng": 126.755456,
+   "map": "https://maps.google.com/?cid=11366976598579969878&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "18:00"
+    ],
+    "tue": [
+     "10:00",
+     "18:00"
+    ],
+    "wed": [
+     "10:00",
+     "18:00"
+    ],
+    "thu": [
+     "10:00",
+     "18:00"
+    ],
+    "fri": [
+     "10:00",
+     "18:00"
+    ],
+    "sat": [
+     "10:00",
+     "18:00"
+    ],
+    "sun": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "아쿠아리움",
+    "아이와",
+    "주차"
+   ],
+   "desc": "일산 원마운트 안에 있는 아쿠아리움. 쇼핑몰과 붙어 있어 함께 움직이기 쉽다.",
+   "free": false,
+   "pick": false,
+   "area": "고양"
+  },
+  {
+   "id": "aqua-jeju",
+   "name": "아쿠아플라넷 제주",
+   "cat": "outing",
+   "province": "jeju",
+   "region": "jeju",
+   "sub": "아쿠아리움",
+   "addr": "제주특별자치도 서귀포시 성산읍 섭지코지로 95",
+   "phone": "1833-7001",
+   "lat": 33.432783,
+   "lng": 126.927822,
+   "map": "https://maps.google.com/?cid=11837901069538542057&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:30",
+     "18:00"
+    ],
+    "tue": [
+     "09:30",
+     "18:00"
+    ],
+    "wed": [
+     "09:30",
+     "18:00"
+    ],
+    "thu": [
+     "09:30",
+     "18:00"
+    ],
+    "fri": [
+     "09:30",
+     "18:00"
+    ],
+    "sat": [
+     "09:30",
+     "18:00"
+    ],
+    "sun": [
+     "09:30",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "아쿠아리움",
+    "아이와",
+    "주차"
+   ],
+   "desc": "제주 동쪽 섭지코지 근처의 대형 아쿠아리움. 실내 관람으로 날씨를 피하기 좋다.",
+   "free": false,
+   "pick": true,
+   "area": "제주"
+  },
+  {
+   "id": "anmyeondo-jurassic",
+   "name": "안면도 쥬라기박물관",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "공룡박물관 · 실내체험",
+   "addr": "충청남도 태안군 남면 곰섬로 37-20",
+   "phone": "41-674-5660",
+   "lat": 36.609167,
+   "lng": 126.310556,
+   "map": "https://maps.google.com/?cid=8983086884460804431&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:30",
+     "17:30"
+    ],
+    "wed": [
+     "09:30",
+     "17:30"
+    ],
+    "thu": [
+     "09:30",
+     "17:30"
+    ],
+    "fri": [
+     "09:30",
+     "17:30"
+    ],
+    "sat": [
+     "09:30",
+     "17:30"
+    ],
+    "sun": [
+     "09:30",
+     "17:30"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "아이와",
+    "공룡",
+    "체험",
+    "주차"
+   ],
+   "desc": "공룡 뼈와 모형을 가까이에서 보는 박물관. 실내 위주라 비 오는 날에도 아이와 돌기 좋다.",
+   "free": false,
+   "pick": true,
+   "area": "태안"
+  },
+  {
+   "id": "ansung-farmland",
+   "name": "안성팜랜드",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "목장 · 체험",
+   "addr": "경기도 안성시 공도읍 대신두길 28",
+   "phone": "31-8053-7979",
+   "lat": 36.992081,
+   "lng": 127.193187,
+   "map": "https://maps.google.com/?cid=1567558298378019465&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "18:00"
+    ],
+    "tue": [
+     "10:00",
+     "18:00"
+    ],
+    "wed": [
+     "10:00",
+     "18:00"
+    ],
+    "thu": [
+     "10:00",
+     "18:00"
+    ],
+    "fri": [
+     "10:00",
+     "18:00"
+    ],
+    "sat": [
+     "10:00",
+     "18:00"
+    ],
+    "sun": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "목장",
+    "체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "넓은 초지에서 동물을 보고 승마와 트랙터 체험을 하는 목장형 공원.",
+   "free": false,
+   "pick": false,
+   "area": "안성"
+  },
+  {
+   "id": "alive-heart",
+   "name": "알라이브하트",
+   "cat": "outing",
+   "province": "gangwon",
+   "region": "gangwon",
+   "sub": "미디어아트 · 실내",
+   "addr": "강원특별자치도 속초시 원암학사평길 88",
+   "phone": "33-633-2004",
+   "lat": 38.205479,
+   "lng": 128.51734,
+   "map": "https://maps.google.com/?cid=6511589798021599374&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "18:00"
+    ],
+    "tue": [
+     "10:00",
+     "18:00"
+    ],
+    "wed": [
+     "10:00",
+     "18:00"
+    ],
+    "thu": [
+     "10:00",
+     "18:00"
+    ],
+    "fri": [
+     "10:00",
+     "18:00"
+    ],
+    "sat": [
+     "10:00",
+     "18:00"
+    ],
+    "sun": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "미디어아트",
+    "사진",
+    "아이와",
+    "주차"
+   ],
+   "desc": "빛과 소리로 꾸민 미디어아트 전시관. 실내라 날씨와 상관없이 관람한다.",
+   "free": false,
+   "pick": false,
+   "area": "속초"
+  },
+  {
+   "id": "everland",
+   "name": "에버랜드",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "테마파크 · 동물원",
+   "addr": "경기도 용인시 처인구 포곡읍 에버랜드로 199",
+   "phone": "31-320-5000",
+   "lat": 37.29391,
+   "lng": 127.202566,
+   "map": "https://maps.google.com/?cid=2279255401136619672&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "놀이기구",
+    "동물원",
+    "아이와",
+    "주차"
+   ],
+   "desc": "놀이기구와 동물원, 정원을 한 번에 도는 대형 테마파크. 유아용 놀이 구역이 따로 있다.",
+   "free": false,
+   "pick": true,
+   "area": "용인"
+  },
+  {
+   "id": "eco-land",
+   "name": "에코랜드 테마파크",
+   "cat": "outing",
+   "province": "jeju",
+   "region": "jeju",
+   "sub": "기차 테마파크",
+   "addr": "제주특별자치도 제주시 조천읍 번영로 1278-169",
+   "phone": "64-802-8020",
+   "lat": 33.446568,
+   "lng": 126.667051,
+   "map": "https://maps.google.com/?cid=10207581328320676455&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "08:30",
+     "19:00"
+    ],
+    "tue": [
+     "08:30",
+     "19:00"
+    ],
+    "wed": [
+     "08:30",
+     "19:00"
+    ],
+    "thu": [
+     "08:30",
+     "19:00"
+    ],
+    "fri": [
+     "08:30",
+     "19:00"
+    ],
+    "sat": [
+     "08:30",
+     "19:00"
+    ],
+    "sun": [
+     "08:30",
+     "19:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "기차",
+    "숲",
+    "아이와",
+    "주차"
+   ],
+   "desc": "숲속을 달리는 증기기관차를 타고 정류장마다 내려 걷는 공간.",
+   "free": false,
+   "pick": false,
+   "area": "제주"
   },
   {
    "id": "yeosu-cablecar",
@@ -3524,6 +3417,201 @@
    "free": false,
    "pick": true,
    "area": "여수"
+  },
+  {
+   "id": "yedangho-monorail",
+   "name": "예당호 모노레일",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "모노레일 · 호수전망",
+   "addr": "충청남도 예산군 응봉면 예당관광로 158",
+   "phone": "41-333-1041",
+   "lat": 36.6374,
+   "lng": 126.799721,
+   "map": "https://maps.google.com/?cid=18430349879265964633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "20:00"
+    ],
+    "tue": [
+     "09:00",
+     "20:00"
+    ],
+    "wed": [
+     "09:00",
+     "20:00"
+    ],
+    "thu": [
+     "09:00",
+     "20:00"
+    ],
+    "fri": [
+     "09:00",
+     "21:00"
+    ],
+    "sat": [
+     "09:00",
+     "21:00"
+    ],
+    "sun": [
+     "09:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "체험",
+    "아이와",
+    "호수",
+    "주차"
+   ],
+   "desc": "예당호 둘레를 낮게 달리는 모노레일. 앉아서 호수 풍경을 구경하기 좋다.",
+   "free": false,
+   "pick": false,
+   "area": "예산"
+  },
+  {
+   "id": "yedangho-bridge",
+   "name": "예당호 출렁다리",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "출렁다리 · 호수산책",
+   "addr": "충청남도 예산군 응봉면 후사리 37",
+   "phone": "41-339-8287",
+   "lat": 36.638541,
+   "lng": 126.801901,
+   "map": "https://maps.google.com/?cid=5401477478898470467&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "20:00"
+    ],
+    "tue": [
+     "09:00",
+     "20:00"
+    ],
+    "wed": [
+     "09:00",
+     "20:00"
+    ],
+    "thu": [
+     "09:00",
+     "20:00"
+    ],
+    "fri": [
+     "09:00",
+     "20:00"
+    ],
+    "sat": [
+     "09:00",
+     "20:00"
+    ],
+    "sun": [
+     "09:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "무료",
+    "산책",
+    "사진",
+    "주차"
+   ],
+   "desc": "예당호를 가로지르는 긴 출렁다리. 호수와 하늘이 한눈에 담긴다.",
+   "free": true,
+   "pick": false,
+   "area": "예산"
+  },
+  {
+   "id": "eworld",
+   "name": "이월드",
+   "cat": "outing",
+   "province": "gyeongsang",
+   "region": "gyeongsang",
+   "sub": "테마파크 · 전망",
+   "addr": "대구광역시 달서구 두류공원로 200",
+   "phone": "70-7549-8112",
+   "lat": 35.854564,
+   "lng": 128.561165,
+   "map": "https://maps.google.com/?cid=4246643294420483873&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "21:00"
+    ],
+    "tue": [
+     "10:00",
+     "21:00"
+    ],
+    "wed": [
+     "10:00",
+     "21:00"
+    ],
+    "thu": [
+     "10:00",
+     "21:00"
+    ],
+    "fri": [
+     "10:00",
+     "21:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "놀이기구",
+    "전망",
+    "아이와",
+    "주차"
+   ],
+   "desc": "대구 시내 언덕 위 테마파크. 83타워 전망대에서 시내가 보인다.",
+   "free": false,
+   "pick": false,
+   "area": "대구"
+  },
+  {
+   "id": "imjingak-peace",
+   "name": "임진각 평화누리",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "평화공원 · 전망",
+   "addr": "경기도 파주시 문산읍 임진각로 148-40",
+   "phone": "31-956-8300",
+   "lat": 37.892248,
+   "lng": 126.74306,
+   "map": "https://maps.google.com/?cid=11669540798449635746&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": true,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "무료",
+    "바람",
+    "자전거",
+    "주차"
+   ],
+   "desc": "넓은 잔디와 바람개비가 있는 평화 공원. 자전거를 빌려 둘러보기 좋다.",
+   "free": true,
+   "pick": false,
+   "area": "파주"
   },
   {
    "id": "jeonju-zoo",
@@ -3608,500 +3696,6 @@
    "area": "전주"
   },
   {
-   "id": "donggung-won",
-   "name": "경주 동궁원",
-   "cat": "outing",
-   "province": "gyeongsang",
-   "region": "gyeongsang",
-   "sub": "동물원 · 식물원",
-   "addr": "경상북도 경주시 보문로 74-14",
-   "phone": "54-779-8725",
-   "lat": 35.849873,
-   "lng": 129.26287,
-   "map": "https://maps.google.com/?cid=8255046204905363488&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:30",
-     "19:00"
-    ],
-    "wed": [
-     "09:30",
-     "19:00"
-    ],
-    "thu": [
-     "09:30",
-     "19:00"
-    ],
-    "fri": [
-     "09:30",
-     "19:00"
-    ],
-    "sat": [
-     "09:30",
-     "19:00"
-    ],
-    "sun": [
-     "09:30",
-     "19:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "동물원",
-    "식물원",
-    "아이와",
-    "주차"
-   ],
-   "desc": "동물원과 열대식물원이 붙어 있는 공간. 실내 온실이라 겨울에도 관람한다.",
-   "free": false,
-   "pick": false,
-   "area": "경주"
-  },
-  {
-   "id": "gyeongju-world",
-   "name": "경주월드",
-   "cat": "outing",
-   "province": "gyeongsang",
-   "region": "gyeongsang",
-   "sub": "테마파크 · 놀이기구",
-   "addr": "경상북도 경주시 보문로 544",
-   "phone": "1544-8765",
-   "lat": 35.836378,
-   "lng": 129.282112,
-   "map": "https://maps.google.com/?cid=14304197092380715475&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "18:00"
-    ],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
-    "fri": [
-     "10:00",
-     "18:00"
-    ],
-    "sat": [
-     "10:00",
-     "20:00"
-    ],
-    "sun": [
-     "10:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "놀이기구",
-    "아이와",
-    "주차"
-   ],
-   "desc": "경주 외곽의 가족 테마파크. 어린이 구역과 워터파크가 함께 있다.",
-   "free": false,
-   "pick": true,
-   "area": "경주"
-  },
-  {
-   "id": "busan-science",
-   "name": "국립부산과학관",
-   "cat": "outing",
-   "province": "gyeongsang",
-   "region": "gyeongsang",
-   "sub": "과학관 · 체험",
-   "addr": "부산광역시 기장군 기장읍 동부산관광6로 59",
-   "phone": "51-750-2300",
-   "lat": 35.204687,
-   "lng": 129.212689,
-   "map": "https://maps.google.com/?cid=14788009734795636582&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:30",
-     "17:30"
-    ],
-    "wed": [
-     "09:30",
-     "17:30"
-    ],
-    "thu": [
-     "09:30",
-     "17:30"
-    ],
-    "fri": [
-     "09:30",
-     "17:30"
-    ],
-    "sat": [
-     "09:30",
-     "17:30"
-    ],
-    "sun": [
-     "09:30",
-     "17:30"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "과학",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "동남권 과학관. 어린이 체험관과 천체투영관이 있다.",
-   "free": false,
-   "pick": false,
-   "area": "부산"
-  },
-  {
-   "id": "lotte-world-busan",
-   "name": "롯데월드 어드벤처 부산",
-   "cat": "outing",
-   "province": "gyeongsang",
-   "region": "gyeongsang",
-   "sub": "테마파크",
-   "addr": "부산광역시 기장군 동부산관광로 42",
-   "phone": "1661-2000",
-   "lat": 35.196244,
-   "lng": 129.214938,
-   "map": "https://maps.google.com/?cid=16997300560650494742&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "21:00"
-    ],
-    "tue": [
-     "10:00",
-     "21:00"
-    ],
-    "wed": [
-     "10:00",
-     "21:00"
-    ],
-    "thu": [
-     "10:00",
-     "21:00"
-    ],
-    "fri": [
-     "10:00",
-     "21:00"
-    ],
-    "sat": [
-     "10:00",
-     "21:00"
-    ],
-    "sun": [
-     "10:00",
-     "21:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "놀이기구",
-    "아이와",
-    "주차"
-   ],
-   "desc": "오시리아 관광단지의 테마파크. 실내외 구역이 나뉘어 있다.",
-   "free": false,
-   "pick": false,
-   "area": "부산"
-  },
-  {
-   "id": "sealife-busan",
-   "name": "씨라이프 부산 아쿠아리움",
-   "cat": "outing",
-   "province": "gyeongsang",
-   "region": "gyeongsang",
-   "sub": "아쿠아리움",
-   "addr": "부산광역시 해운대구 해운대해변로 266",
-   "phone": "51-740-1700",
-   "lat": 35.159271,
-   "lng": 129.161004,
-   "map": "https://maps.google.com/?cid=14893377429513521072&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "19:00"
-    ],
-    "tue": [
-     "10:00",
-     "19:00"
-    ],
-    "wed": [
-     "10:00",
-     "19:00"
-    ],
-    "thu": [
-     "10:00",
-     "19:00"
-    ],
-    "fri": [
-     "10:00",
-     "19:00"
-    ],
-    "sat": [
-     "10:00",
-     "20:00"
-    ],
-    "sun": [
-     "10:00",
-     "20:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "아쿠아리움",
-    "아이와",
-    "주차"
-   ],
-   "desc": "해운대 해수욕장 앞 대형 아쿠아리움. 실내 관람 후 바다 산책을 이어가기 좋다.",
-   "free": false,
-   "pick": true,
-   "area": "부산"
-  },
-  {
-   "id": "eworld",
-   "name": "이월드",
-   "cat": "outing",
-   "province": "gyeongsang",
-   "region": "gyeongsang",
-   "sub": "테마파크 · 전망",
-   "addr": "대구광역시 달서구 두류공원로 200",
-   "phone": "70-7549-8112",
-   "lat": 35.854564,
-   "lng": 128.561165,
-   "map": "https://maps.google.com/?cid=4246643294420483873&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "10:00",
-     "21:00"
-    ],
-    "tue": [
-     "10:00",
-     "21:00"
-    ],
-    "wed": [
-     "10:00",
-     "21:00"
-    ],
-    "thu": [
-     "10:00",
-     "21:00"
-    ],
-    "fri": [
-     "10:00",
-     "21:00"
-    ],
-    "sat": [
-     "10:00",
-     "22:00"
-    ],
-    "sun": [
-     "10:00",
-     "22:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "놀이기구",
-    "전망",
-    "아이와",
-    "주차"
-   ],
-   "desc": "대구 시내 언덕 위 테마파크. 83타워 전망대에서 시내가 보인다.",
-   "free": false,
-   "pick": false,
-   "area": "대구"
-  },
-  {
-   "id": "981-park",
-   "name": "9.81파크",
-   "cat": "outing",
-   "province": "jeju",
-   "region": "jeju",
-   "sub": "레이싱 테마파크",
-   "addr": "제주특별자치도 제주시 애월읍 천덕로 880-24",
-   "phone": "1833-9810",
-   "lat": 33.389939,
-   "lng": 126.366325,
-   "map": "https://maps.google.com/?cid=12806168500600089569&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "18:00"
-    ],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "레이싱",
-    "체험",
-    "아이와",
-    "주차"
-   ],
-   "desc": "무동력 카트로 내리막을 달리는 레이싱 테마파크. 어린이용 코스가 따로 있다.",
-   "free": false,
-   "pick": false,
-   "area": "제주"
-  },
-  {
-   "id": "aqua-jeju",
-   "name": "아쿠아플라넷 제주",
-   "cat": "outing",
-   "province": "jeju",
-   "region": "jeju",
-   "sub": "아쿠아리움",
-   "addr": "제주특별자치도 서귀포시 성산읍 섭지코지로 95",
-   "phone": "1833-7001",
-   "lat": 33.432783,
-   "lng": 126.927822,
-   "map": "https://maps.google.com/?cid=11837901069538542057&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:30",
-     "18:00"
-    ],
-    "tue": [
-     "09:30",
-     "18:00"
-    ],
-    "wed": [
-     "09:30",
-     "18:00"
-    ],
-    "thu": [
-     "09:30",
-     "18:00"
-    ],
-    "fri": [
-     "09:30",
-     "18:00"
-    ],
-    "sat": [
-     "09:30",
-     "18:00"
-    ],
-    "sun": [
-     "09:30",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "실내",
-    "아쿠아리움",
-    "아이와",
-    "주차"
-   ],
-   "desc": "제주 동쪽 섭지코지 근처의 대형 아쿠아리움. 실내 관람으로 날씨를 피하기 좋다.",
-   "free": false,
-   "pick": true,
-   "area": "제주"
-  },
-  {
-   "id": "eco-land",
-   "name": "에코랜드 테마파크",
-   "cat": "outing",
-   "province": "jeju",
-   "region": "jeju",
-   "sub": "기차 테마파크",
-   "addr": "제주특별자치도 제주시 조천읍 번영로 1278-169",
-   "phone": "64-802-8020",
-   "lat": 33.446568,
-   "lng": 126.667051,
-   "map": "https://maps.google.com/?cid=10207581328320676455&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "08:30",
-     "19:00"
-    ],
-    "tue": [
-     "08:30",
-     "19:00"
-    ],
-    "wed": [
-     "08:30",
-     "19:00"
-    ],
-    "thu": [
-     "08:30",
-     "19:00"
-    ],
-    "fri": [
-     "08:30",
-     "19:00"
-    ],
-    "sat": [
-     "08:30",
-     "19:00"
-    ],
-    "sun": [
-     "08:30",
-     "19:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
-   "tags": [
-    "야외",
-    "기차",
-    "숲",
-    "아이와",
-    "주차"
-   ],
-   "desc": "숲속을 달리는 증기기관차를 타고 정류장마다 내려 걷는 공간.",
-   "free": false,
-   "pick": false,
-   "area": "제주"
-  },
-  {
    "id": "shinhwa-world",
    "name": "제주신화월드",
    "cat": "outing",
@@ -4127,6 +3721,86 @@
    "free": false,
    "pick": false,
    "area": "서귀포"
+  },
+  {
+   "id": "jijunghae-village",
+   "name": "지중해마을",
+   "cat": "outing",
+   "province": "chungnam",
+   "region": "chungnam",
+   "sub": "포토존 · 마을산책",
+   "addr": "충청남도 아산시 탕정면 명암리 929-3",
+   "phone": "",
+   "lat": 36.797553,
+   "lng": 127.060584,
+   "map": "https://maps.google.com/?cid=5500749768936975441&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": true,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "무료",
+    "사진",
+    "산책",
+    "카페"
+   ],
+   "desc": "파스텔 색 건물이 늘어선 마을. 사진 찍고 카페에 들르기 좋다.",
+   "free": true,
+   "pick": false,
+   "area": "아산"
+  },
+  {
+   "id": "chuncheon-animation",
+   "name": "춘천 애니메이션박물관",
+   "cat": "outing",
+   "province": "gangwon",
+   "region": "gangwon",
+   "sub": "박물관 · 체험",
+   "addr": "강원특별자치도 춘천시 서면 박사로 854",
+   "phone": "33-245-6470",
+   "lat": 37.893036,
+   "lng": 127.691934,
+   "map": "https://maps.google.com/?cid=2884484684756345415&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "10:00",
+     "18:00"
+    ],
+    "wed": [
+     "10:00",
+     "18:00"
+    ],
+    "thu": [
+     "10:00",
+     "18:00"
+    ],
+    "fri": [
+     "10:00",
+     "18:00"
+    ],
+    "sat": [
+     "10:00",
+     "18:00"
+    ],
+    "sun": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "박물관",
+    "체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "애니메이션 원리와 캐릭터를 보는 박물관. 옆에 인형극장과 체험 공간이 있다.",
+   "free": false,
+   "pick": false,
+   "area": "춘천"
   },
   {
    "id": "camellia-hill",
@@ -4183,6 +3857,278 @@
    "free": false,
    "pick": true,
    "area": "서귀포"
+  },
+  {
+   "id": "coex-aquarium",
+   "name": "코엑스 아쿠아리움",
+   "cat": "outing",
+   "province": "seoul",
+   "region": "seoul",
+   "sub": "아쿠아리움",
+   "addr": "서울특별시 강남구 영동대로 513",
+   "phone": "02-700-7200",
+   "lat": 37.513131,
+   "lng": 127.058283,
+   "map": "https://maps.google.com/?cid=8897176098279649643&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "20:00"
+    ],
+    "tue": [
+     "10:00",
+     "20:00"
+    ],
+    "wed": [
+     "10:00",
+     "20:00"
+    ],
+    "thu": [
+     "10:00",
+     "20:00"
+    ],
+    "fri": [
+     "10:00",
+     "20:00"
+    ],
+    "sat": [
+     "10:00",
+     "20:00"
+    ],
+    "sun": [
+     "10:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "아쿠아리움",
+    "아이와",
+    "주차"
+   ],
+   "desc": "코엑스 몰 안의 대형 아쿠아리움. 쇼핑·식사와 함께 묶기 좋다.",
+   "free": false,
+   "pick": false,
+   "area": "강남"
+  },
+  {
+   "id": "first-garden",
+   "name": "퍼스트가든",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "chungnam",
+   "sub": "정원 · 테마가든",
+   "addr": "경기도 파주시 탑삭골길 260",
+   "phone": "31-957-6861",
+   "lat": 37.732256,
+   "lng": 126.794065,
+   "map": "https://maps.google.com/?cid=2470378640003511402&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "22:00"
+    ],
+    "tue": [
+     "10:00",
+     "22:00"
+    ],
+    "wed": [
+     "10:00",
+     "22:00"
+    ],
+    "thu": [
+     "10:00",
+     "22:00"
+    ],
+    "fri": [
+     "10:00",
+     "22:00"
+    ],
+    "sat": [
+     "10:00",
+     "22:00"
+    ],
+    "sun": [
+     "10:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "정원",
+    "사진",
+    "아이와",
+    "주차"
+   ],
+   "desc": "넓은 정원과 테마 별장이 이어지는 가든. 계절마다 다른 꽃과 조형물을 본다.",
+   "free": false,
+   "pick": false,
+   "area": "파주"
+  },
+  {
+   "id": "korean-folk-village",
+   "name": "한국민속촌",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "전통마을 · 체험",
+   "addr": "경기도 용인시 기흥구 민속촌로 90",
+   "phone": "31-288-0000",
+   "lat": 37.258939,
+   "lng": 127.118113,
+   "map": "https://maps.google.com/?cid=4496885154146522859&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "10:00",
+     "19:00"
+    ],
+    "tue": [
+     "10:00",
+     "19:00"
+    ],
+    "wed": [
+     "10:00",
+     "19:00"
+    ],
+    "thu": [
+     "10:00",
+     "19:00"
+    ],
+    "fri": [
+     "10:00",
+     "20:00"
+    ],
+    "sat": [
+     "10:00",
+     "20:00"
+    ],
+    "sun": [
+     "10:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "전통",
+    "체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "옛 마을과 생활상을 복원한 민속 테마 공간. 전통 놀이와 공연을 함께 본다.",
+   "free": false,
+   "pick": true,
+   "area": "용인"
+  },
+  {
+   "id": "jobworld",
+   "name": "한국잡월드",
+   "cat": "outing",
+   "province": "gyeonggi",
+   "region": "gyeonggi",
+   "sub": "직업체험관",
+   "addr": "경기도 성남시 분당구 분당수서로 501",
+   "phone": "1644-1333",
+   "lat": 37.378497,
+   "lng": 127.106277,
+   "map": "https://maps.google.com/?cid=11684964637686145601&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:30"
+    ],
+    "tue": [
+     "09:00",
+     "18:30"
+    ],
+    "wed": [
+     "09:00",
+     "18:30"
+    ],
+    "thu": [
+     "09:00",
+     "18:30"
+    ],
+    "fri": [
+     "09:00",
+     "18:30"
+    ],
+    "sat": [
+     "09:00",
+     "18:30"
+    ],
+    "sun": []
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "실내",
+    "직업체험",
+    "아이와",
+    "주차"
+   ],
+   "desc": "아이가 직업을 골라 직접 해 보는 실내 체험관. 초등 저학년에게 맞는 프로그램이 많다.",
+   "free": false,
+   "pick": false,
+   "area": "성남"
+  },
+  {
+   "id": "hanbat-arboretum",
+   "name": "한밭수목원",
+   "cat": "outing",
+   "province": "chungbuk",
+   "region": "chungbuk",
+   "sub": "수목원 · 산책",
+   "addr": "대전광역시 서구 둔산대로 169",
+   "phone": "42-270-8452",
+   "lat": 36.368877,
+   "lng": 127.389361,
+   "map": "https://maps.google.com/?cid=810579392870765232&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "05:00",
+     "21:00"
+    ],
+    "wed": [
+     "05:00",
+     "21:00"
+    ],
+    "thu": [
+     "05:00",
+     "21:00"
+    ],
+    "fri": [
+     "05:00",
+     "21:00"
+    ],
+    "sat": [
+     "05:00",
+     "21:00"
+    ],
+    "sun": [
+     "05:00",
+     "21:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "2026-12-02 구글 지도 기준 · 시즌·행사에 따라 달라질 수 있어 방문 전 확인",
+   "tags": [
+    "야외",
+    "무료",
+    "수목원",
+    "산책",
+    "주차"
+   ],
+   "desc": "정부청사 옆에 조성된 도심 수목원. 넓은 잔디와 숲길이 이어진다.",
+   "free": true,
+   "pick": false,
+   "area": "대전"
   }
  ]
 }

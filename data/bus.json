@@ -55,13 +55,28 @@
    "type": "급행버스",
    "from": "청주국제공항",
    "to": "오송역",
-   "via": ["청주공항역", "청주성모병원", "청주대학교", "상당공원", "사창사거리", "고속·시외버스터미널"],
+   "via": [
+    "청주공항역",
+    "청주성모병원",
+    "청주대학교",
+    "상당공원",
+    "사창사거리",
+    "고속·시외버스터미널"
+   ],
    "first": "05:50",
    "last": "23:20",
-   "reverse": { "from": "오송역", "to": "청주국제공항", "first": "05:40", "last": "00:35" },
+   "reverse": {
+    "from": "오송역",
+    "to": "청주국제공항",
+    "first": "05:40",
+    "last": "00:35"
+   },
    "interval": "20~35분 (막차 직전 간격이 크게 벌어짐)",
    "note": "공항과 KTX 오송역을 한 번에 잇는 노선. 막차 이후에는 502·500번대나 택시를 이용하세요.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=747%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=747%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "502",
@@ -70,13 +85,29 @@
    "type": "간선버스",
    "from": "동부종점",
    "to": "조치원역",
-   "via": ["용암동", "육거리", "도청", "사창사거리", "고속버스터미널", "오송역", "조치원"],
+   "via": [
+    "용암동",
+    "육거리",
+    "도청",
+    "사창사거리",
+    "고속버스터미널",
+    "오송역",
+    "조치원"
+   ],
    "first": "05:20",
    "last": "23:00",
-   "reverse": { "from": "조치원역", "to": "동부종점", "first": "05:30", "last": "23:13" },
+   "reverse": {
+    "from": "조치원역",
+    "to": "동부종점",
+    "first": "05:30",
+    "last": "23:13"
+   },
    "interval": "20~45분 (평균 약 42분)",
    "note": "용암동에서 도심을 거쳐 오송역·조치원까지 가는 좌석형 간선. 오송역에서 KTX로 갈아타기 좋습니다.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=502%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=502%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "105",
@@ -85,13 +116,31 @@
    "type": "좌석버스",
    "from": "석판종점",
    "to": "증평 형석중·고",
-   "via": ["가경동", "시외버스터미널", "충북대입구", "사창사거리", "상당공원", "청주대", "내수", "북이", "증평"],
+   "via": [
+    "가경동",
+    "시외버스터미널",
+    "충북대입구",
+    "사창사거리",
+    "상당공원",
+    "청주대",
+    "내수",
+    "북이",
+    "증평"
+   ],
    "first": "05:40",
    "last": "22:42",
-   "reverse": { "from": "증평 형석중·고", "to": "석판종점", "first": "05:40", "last": "22:35" },
+   "reverse": {
+    "from": "증평 형석중·고",
+    "to": "석판종점",
+    "first": "05:40",
+    "last": "22:35"
+   },
    "interval": "9~40분 (출퇴근 시간대 촘촘)",
    "note": "청주대·율량동을 지나 내수·북이를 거쳐 증평까지 이어집니다.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=105%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=105%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "711",
@@ -100,13 +149,30 @@
    "type": "간선버스",
    "from": "청주역",
    "to": "진천터미널",
-   "via": ["현대백화점", "사창사거리", "상당공원", "청주대", "청주성모병원", "오근장역", "오창", "진천"],
+   "via": [
+    "현대백화점",
+    "사창사거리",
+    "상당공원",
+    "청주대",
+    "청주성모병원",
+    "오근장역",
+    "오창",
+    "진천"
+   ],
    "first": "06:00",
    "last": "22:02",
-   "reverse": { "from": "진천터미널", "to": "청주역", "first": null, "last": null },
+   "reverse": {
+    "from": "진천터미널",
+    "to": "청주역",
+    "first": null,
+    "last": null
+   },
    "interval": null,
-   "note": "윤량동·오근장을 거쳐 오창·진천으로 가는 노선. 진천 방면 막차는 BIS에서 확인하세요.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=711%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "note": "율량동·오근장을 거쳐 오창·진천으로 가는 노선. 진천 방면 막차는 BIS에서 확인하세요.",
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=711%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "717",
@@ -115,13 +181,29 @@
    "type": "간선버스",
    "from": "오창 양청고종점",
    "to": "봉명종점",
-   "via": ["오창호수공원", "오창프라자", "청주역", "현대백화점", "사창사거리", "상당공원", "운천·봉명동"],
+   "via": [
+    "오창호수공원",
+    "오창프라자",
+    "청주역",
+    "현대백화점",
+    "사창사거리",
+    "상당공원",
+    "운천·봉명동"
+   ],
    "first": "06:00",
    "last": "22:30",
-   "reverse": { "from": "봉명종점", "to": "오창 양청고종점", "first": null, "last": null },
+   "reverse": {
+    "from": "봉명종점",
+    "to": "오창 양청고종점",
+    "first": null,
+    "last": null
+   },
    "interval": null,
    "note": "오창 과학단지·오창호수공원에서 도심 봉명동까지 한 번에 갑니다.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=717%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=717%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "831",
@@ -130,13 +212,30 @@
    "type": "순환버스",
    "from": "우진교통종점(월오동)",
    "to": "비하종점",
-   "via": ["롯데마트 상당점", "영운동", "육거리", "도청", "사창사거리", "복대가경시장", "고속버스터미널", "현대백화점"],
+   "via": [
+    "롯데마트 상당점",
+    "영운동",
+    "육거리",
+    "도청",
+    "사창사거리",
+    "복대가경시장",
+    "고속버스터미널",
+    "현대백화점"
+   ],
    "first": "05:30",
    "last": "23:07",
-   "reverse": { "from": "비하종점", "to": "우진교통종점", "first": null, "last": null },
+   "reverse": {
+    "from": "비하종점",
+    "to": "우진교통종점",
+    "first": null,
+    "last": null
+   },
    "interval": "평일 10~25분 (휴일 11~27분)",
    "note": "용암·영운동에서 도심을 거쳐 복대·비하까지 도는 순환선. 도심 안에서는 어디서든 잘 잡힙니다.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=831%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=831%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "832",
@@ -145,13 +244,31 @@
    "type": "순환버스",
    "from": "석판종점(남이면)",
    "to": "비하종점",
-   "via": ["이마트", "수곡동", "육거리시장", "도청", "상당공원", "수암골", "청원구청", "봉명동", "지웰시티"],
+   "via": [
+    "이마트",
+    "수곡동",
+    "육거리시장",
+    "도청",
+    "상당공원",
+    "수암골",
+    "청원구청",
+    "봉명동",
+    "지웰시티"
+   ],
    "first": "05:50",
    "last": "23:00",
-   "reverse": { "from": "비하종점", "to": "석판종점", "first": null, "last": null },
+   "reverse": {
+    "from": "비하종점",
+    "to": "석판종점",
+    "first": null,
+    "last": null
+   },
    "interval": "평일 약 33분",
    "note": "남이면·수곡동에서 도심, 수암골, 청원구청을 거쳐 복대로 이어지는 순환선.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=832%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=832%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "841",
@@ -160,13 +277,19 @@
    "type": "순환버스",
    "from": "도심 외곽",
    "to": "도심 외곽",
-   "via": ["도심 외곽 순환", "청주 시내"],
+   "via": [
+    "도심 외곽 순환",
+    "청주 시내"
+   ],
    "first": null,
    "last": null,
    "reverse": null,
    "interval": null,
    "note": "도심 외곽을 잇는 순환선입니다. 운행 시각과 배차는 BIS에서 실시간으로 확인하세요.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=841%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=841%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "842",
@@ -175,13 +298,19 @@
    "type": "순환버스",
    "from": "도심 외곽",
    "to": "도심 외곽",
-   "via": ["도심 외곽 순환", "청주 시내"],
+   "via": [
+    "도심 외곽 순환",
+    "청주 시내"
+   ],
    "first": null,
    "last": null,
    "reverse": null,
    "interval": null,
    "note": "841번과 반대 방향으로 도는 외곽 순환선입니다. 시각은 BIS에서 확인하세요.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=842%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=842%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "50-1",
@@ -190,13 +319,20 @@
    "type": "순환버스",
    "from": "오송역",
    "to": "오송생명과학단지",
-   "via": ["오송역", "오송생명과학단지", "보건의료행정타운"],
+   "via": [
+    "오송역",
+    "오송생명과학단지",
+    "보건의료행정타운"
+   ],
    "first": null,
    "last": null,
    "reverse": null,
    "interval": null,
    "note": "오송생명과학단지 순환. 출근 시간대 위주로 다니며 시각은 BIS에서 확인하세요.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=50-1%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=50-1%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "50-2",
@@ -205,13 +341,20 @@
    "type": "순환버스",
    "from": "오송역",
    "to": "오송생명과학단지",
-   "via": ["오송역", "오송생명과학단지", "식품의약품안전처"],
+   "via": [
+    "오송역",
+    "오송생명과학단지",
+    "식품의약품안전처"
+   ],
    "first": null,
    "last": null,
    "reverse": null,
    "interval": null,
    "note": "50-1번과 반대 방향 순환. 시각은 BIS에서 확인하세요.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=50-2%EB%B2%88%20%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=50-2%EB%B2%88%20%EB%B2%84%EC%8A%A4"
+   }
   },
   {
    "no": "콜버스",
@@ -220,14 +363,30 @@
    "type": "수요응답형",
    "from": "읍·면 어디서나",
    "to": "읍·면 안 원하는 곳",
-   "via": ["오송읍", "오창읍", "옥산면", "강내면", "남이면", "현도면", "내수읍", "북이면", "미원면", "낭성면", "가덕면", "문의면"],
+   "via": [
+    "오송읍",
+    "오창읍",
+    "옥산면",
+    "강내면",
+    "남이면",
+    "현도면",
+    "내수읍",
+    "북이면",
+    "미원면",
+    "낭성면",
+    "가덕면",
+    "문의면"
+   ],
    "first": "06:30",
    "last": "22:00",
    "reverse": null,
    "interval": "호출 즉시 배차 (마지막 호출 21:30)",
    "fare": "성인 500원 · 청소년 400원 · 어린이 200원 (시내버스 환승 가능)",
    "note": "정해진 노선 없이 부르면 오는 버스. 남일면은 제외이고, 레드존(오송역·오송읍소재지 등) 안에서만 이동하는 호출은 안 됩니다. 앱 '바로DRT'·'티머니GO' 또는 콜센터 1533-5785, 정류장 호출벨로 부르세요.",
-   "links": { "bis": "http://dcbis.go.kr", "kakao": "https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%EC%BD%9C%EB%B2%84%EC%8A%A4" }
+   "links": {
+    "bis": "http://dcbis.go.kr",
+    "kakao": "https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%EC%BD%9C%EB%B2%84%EC%8A%A4"
+   }
   }
  ],
  "tips": [

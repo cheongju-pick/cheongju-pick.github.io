@@ -573,6 +573,9 @@
       }
     }
     const now = nowKST();
+    if (isOuting && state.sort === 'pick') {
+      return list; // 나들이는 데이터 순서(청주 먼저) 유지
+    }
     if (state.sort === 'distance') {
       if (state.geo) list.sort((a, b) => haversine(state.geo, a) - haversine(state.geo, b));
       else list.sort((a, b) => (b.pick ? 1 : 0) - (a.pick ? 1 : 0));

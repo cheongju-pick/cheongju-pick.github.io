@@ -222,7 +222,7 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;st
 
 /* ───────────── live strip ───────────── */
 .live-strip{
-  position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  position:relative;z-index:3;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
   margin:-24px 16px 0;
 }
 .live-stat{
@@ -852,3 +852,5 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
 @media (min-width:1024px){
   .bus-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+@media (min-width:641px){ .live-strip{grid-template-columns:repeat(4,1fr)} }
