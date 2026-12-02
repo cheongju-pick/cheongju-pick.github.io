@@ -2,12 +2,117 @@
  "updated": "2026-12-02",
  "items": [
   {
+   "id": "청주동물원",
+   "name": "청주동물원",
+   "cat": "outing",
+   "sub": "동물원 · 아이와 나들이",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 명암로 224",
+   "phone": "043-201-4880",
+   "lat": 36.651988,
+   "lng": 127.523121,
+   "map": "https://maps.google.com/?cid=15007512491494430275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이"
+   ],
+   "desc": "명암동 청주동물원. 아이와 반나절 보내기 좋고 주차장이 넓습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 1290,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "청남대",
+   "name": "청남대",
+   "cat": "outing",
+   "sub": "대통령 별장 · 대청호 전망",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 문의면 청남대길 646",
+   "phone": "043-257-5080",
+   "lat": 36.461813,
+   "lng": 127.489188,
+   "map": "https://maps.google.com/?cid=10126104591527758459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "09:00",
+     "18:00"
+    ],
+    "sun": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "문의면"
+   ],
+   "desc": "문의면 대청호변 옛 대통령 별장. 본관·헬기장까지 걸어서 둘러봅니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 4564,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
    "id": "국립청주박물관",
    "name": "국립청주박물관",
    "cat": "outing",
    "sub": "국립박물관 · 상설전시 무료",
    "region": "sangdang",
-   "addr": "충청북도 청주시 상당구 명암로 143(명암동)",
+   "addr": "충북 청주시 상당구 명암로 143",
    "phone": "043-229-6300",
    "lat": 36.649412,
    "lng": 127.511711,
@@ -50,6 +155,115 @@
    "pick": false,
    "rating": 4.4,
    "ratingCount": 1722,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "상당산성",
+   "name": "상당산성",
+   "cat": "outing",
+   "sub": "성곽 산책 · 등산",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 성내로124번길 14",
+   "phone": "043-201-0202",
+   "lat": 36.662003,
+   "lng": 127.541029,
+   "map": "https://maps.google.com/?cid=6418304274812464174&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "18:00"
+    ],
+    "tue": [
+     "09:00",
+     "18:00"
+    ],
+    "wed": [
+     "09:00",
+     "18:00"
+    ],
+    "thu": [
+     "09:00",
+     "18:00"
+    ],
+    "fri": [
+     "09:00",
+     "18:00"
+    ],
+    "sat": [
+     "08:00",
+     "20:00"
+    ],
+    "sun": [
+     "08:00",
+     "20:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "성곽"
+   ],
+   "desc": "상당구 산성동 옛 성곽. 성 안 마을과 둘레길을 걸을 수 있습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.5,
+   "ratingCount": 3463,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "초정행궁",
+   "name": "초정행궁",
+   "cat": "outing",
+   "sub": "세종대왕 초정약수 · 궁궐",
+   "region": "cheongwon",
+   "addr": "충북 청주시 청원구 내수읍 초정약수로 851",
+   "phone": "043-270-7332",
+   "lat": 36.72172,
+   "lng": 127.602318,
+   "map": "https://maps.google.com/?cid=2033546044720357928&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [
+     "09:00",
+     "22:00"
+    ],
+    "tue": [],
+    "wed": [
+     "09:00",
+     "22:00"
+    ],
+    "thu": [
+     "09:00",
+     "22:00"
+    ],
+    "fri": [
+     "09:00",
+     "22:00"
+    ],
+    "sat": [
+     "09:00",
+     "22:00"
+    ],
+    "sun": [
+     "09:00",
+     "22:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "내수읍"
+   ],
+   "desc": "내수읍 초정약수터 옆 초정행궁. 세종이 눈병을 고쳤다는 약수터가 함께 있습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 149,
    "province": "cheongju",
    "area": "청주"
   },
@@ -104,21 +318,45 @@
    "area": "청주"
   },
   {
-   "id": "상당산성",
-   "name": "상당산성",
+   "id": "청주랜드",
+   "name": "청주랜드",
    "cat": "outing",
-   "sub": "성곽 산책 · 등산",
+   "sub": "놀이시설 · 어린이공원",
    "region": "sangdang",
-   "addr": "충청북도 청주시 상당구 성내로124번길 14(산성동)",
-   "phone": "043-201-0202",
-   "lat": 36.662003,
-   "lng": 127.541029,
-   "map": "https://maps.google.com/?cid=6418304274812464174&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "addr": "충북 청주시 상당구 명암동 70",
+   "phone": "043-201-4863",
+   "lat": 36.651141,
+   "lng": 127.517075,
+   "map": "https://maps.google.com/?cid=9514920812609121389&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": null,
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이",
+    "명암동"
+   ],
+   "desc": "명암동 청주랜드. 놀이시설과 동물원·산림욕장이 한곳에 모여 있습니다.",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 908,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "cheongju-printing-museum",
+   "name": "청주 고인쇄박물관",
+   "cat": "outing",
+   "sub": "직지 · 인쇄문화",
+   "region": "heungdeok",
+   "addr": "충북 청주시 흥덕구 직지대로 713",
+   "phone": "043-201-4266",
+   "lat": 36.644045,
+   "lng": 127.471475,
+   "map": "https://maps.google.com/?cid=9519358810764366709&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
    "hours": {
-    "mon": [
-     "09:00",
-     "18:00"
-    ],
+    "mon": [],
     "tue": [
      "09:00",
      "18:00"
@@ -136,26 +374,77 @@
      "18:00"
     ],
     "sat": [
-     "08:00",
-     "20:00"
+     "09:00",
+     "18:00"
     ],
     "sun": [
-     "08:00",
-     "20:00"
+     "09:00",
+     "18:00"
     ]
    },
    "always": false,
    "hoursNote": "",
    "tags": [
-    "나들이",
-    "성곽"
+    "나들이"
    ],
-   "desc": "상당구 산성동 옛 성곽. 성 안 마을과 둘레길을 걸을 수 있습니다.",
+   "desc": "흥덕구 직지대로. 세계에서 가장 오래된 금속활자본 직지를 만나볼 수 있습니다.",
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.5,
-   "ratingCount": 3463,
+   "rating": 4.4,
+   "ratingCount": 808,
+   "province": "cheongju",
+   "area": "청주"
+  },
+  {
+   "id": "청주시립미술관",
+   "name": "청주시립미술관",
+   "cat": "outing",
+   "sub": "미술관 · 무료 관람",
+   "region": "seowon",
+   "addr": "충북 청주시 서원구 충렬로18번길 50",
+   "phone": "043-201-2650",
+   "lat": 36.634679,
+   "lng": 127.478403,
+   "map": "https://maps.google.com/?cid=12010311414756360589&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "10:00",
+     "19:00"
+    ],
+    "wed": [
+     "10:00",
+     "19:00"
+    ],
+    "thu": [
+     "10:00",
+     "19:00"
+    ],
+    "fri": [
+     "10:00",
+     "19:00"
+    ],
+    "sat": [
+     "10:00",
+     "19:00"
+    ],
+    "sun": [
+     "10:00",
+     "19:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "나들이"
+   ],
+   "desc": "서원구 충렬로. 기획전과 소장품전을 무료로 봅니다(월요일 휴관).",
+   "emergency": false,
+   "free": false,
+   "pick": false,
+   "rating": 4.3,
+   "ratingCount": 281,
    "province": "cheongju",
    "area": "청주"
   },
@@ -265,295 +554,6 @@
    "pick": false,
    "rating": 4.3,
    "ratingCount": 336,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "청남대",
-   "name": "청남대",
-   "cat": "outing",
-   "sub": "대통령 별장 · 대청호 전망",
-   "region": "sangdang",
-   "addr": "충북 청주시 상당구 문의면 청남대길 646",
-   "phone": "043-257-5080",
-   "lat": 36.461813,
-   "lng": 127.489188,
-   "map": "https://maps.google.com/?cid=10126104591527758459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이",
-    "문의면"
-   ],
-   "desc": "문의면 대청호변 옛 대통령 별장. 본관·헬기장까지 걸어서 둘러봅니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.3,
-   "ratingCount": 4564,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "cheongju-printing-museum",
-   "name": "청주 고인쇄박물관",
-   "cat": "outing",
-   "sub": "직지 · 인쇄문화",
-   "region": "heungdeok",
-   "addr": "충북 청주시 흥덕구 직지대로 713",
-   "phone": "043-201-4266",
-   "lat": 36.644045,
-   "lng": 127.471475,
-   "map": "https://maps.google.com/?cid=9519358810764366709&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이"
-   ],
-   "desc": "흥덕구 직지대로. 세계에서 가장 오래된 금속활자본 직지를 만나볼 수 있습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.4,
-   "ratingCount": 808,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "청주동물원",
-   "name": "청주동물원",
-   "cat": "outing",
-   "sub": "동물원 · 아이와 나들이",
-   "region": "sangdang",
-   "addr": "충북 청주시 상당구 명암로 224",
-   "phone": "043-201-4880",
-   "lat": 36.651988,
-   "lng": 127.523121,
-   "map": "https://maps.google.com/?cid=15007512491494430275&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이"
-   ],
-   "desc": "명암동 청주동물원. 아이와 반나절 보내기 좋고 주차장이 넓습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.3,
-   "ratingCount": 1290,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "청주랜드",
-   "name": "청주랜드",
-   "cat": "outing",
-   "sub": "놀이시설 · 어린이공원",
-   "region": "sangdang",
-   "addr": "충청북도 청주시 상당구 명암동 70",
-   "phone": "043-201-4863",
-   "lat": 36.651141,
-   "lng": 127.517075,
-   "map": "https://maps.google.com/?cid=9514920812609121389&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": null,
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이",
-    "명암동"
-   ],
-   "desc": "명암동 청주랜드. 놀이시설과 동물원·산림욕장이 한곳에 모여 있습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.2,
-   "ratingCount": 908,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "청주시립미술관",
-   "name": "청주시립미술관",
-   "cat": "outing",
-   "sub": "미술관 · 무료 관람",
-   "region": "seowon",
-   "addr": "충북 청주시 서원구 충렬로18번길 50",
-   "phone": "043-201-2650",
-   "lat": 36.634679,
-   "lng": 127.478403,
-   "map": "https://maps.google.com/?cid=12010311414756360589&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "10:00",
-     "19:00"
-    ],
-    "wed": [
-     "10:00",
-     "19:00"
-    ],
-    "thu": [
-     "10:00",
-     "19:00"
-    ],
-    "fri": [
-     "10:00",
-     "19:00"
-    ],
-    "sat": [
-     "10:00",
-     "19:00"
-    ],
-    "sun": [
-     "10:00",
-     "19:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이"
-   ],
-   "desc": "서원구 충렬로. 기획전과 소장품전을 무료로 봅니다(월요일 휴관).",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.3,
-   "ratingCount": 281,
-   "province": "cheongju",
-   "area": "청주"
-  },
-  {
-   "id": "초정행궁",
-   "name": "초정행궁",
-   "cat": "outing",
-   "sub": "세종대왕 초정약수 · 궁궐",
-   "region": "cheongwon",
-   "addr": "충북 청주시 청원구 내수읍 초정약수로 851",
-   "phone": "043-270-7332",
-   "lat": 36.72172,
-   "lng": 127.602318,
-   "map": "https://maps.google.com/?cid=2033546044720357928&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-   "hours": {
-    "mon": [
-     "09:00",
-     "22:00"
-    ],
-    "tue": [],
-    "wed": [
-     "09:00",
-     "22:00"
-    ],
-    "thu": [
-     "09:00",
-     "22:00"
-    ],
-    "fri": [
-     "09:00",
-     "22:00"
-    ],
-    "sat": [
-     "09:00",
-     "22:00"
-    ],
-    "sun": [
-     "09:00",
-     "22:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "나들이",
-    "내수읍"
-   ],
-   "desc": "내수읍 초정약수터 옆 초정행궁. 세종이 눈병을 고쳤다는 약수터가 함께 있습니다.",
-   "emergency": false,
-   "free": false,
-   "pick": false,
-   "rating": 4.3,
-   "ratingCount": 149,
    "province": "cheongju",
    "area": "청주"
   },
@@ -1263,7 +1263,7 @@
    "province": "chungbuk",
    "region": "chungbuk",
    "sub": "아쿠아리움",
-   "addr": "충청북도 단양군 단양읍 수변로 111",
+   "addr": "충북 단양군 단양읍 수변로 111",
    "phone": "43-423-4235",
    "lat": 36.985431,
    "lng": 128.370629,
