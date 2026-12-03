@@ -96,6 +96,41 @@ for n in news["items"]:
         if n.get(k) and not n[k].startswith("http"):
             errors.append(f"{n['title']}: {k} 형식 오류")
 
+# ── 개발 소식 ─────────────────────────────────
+dev_items = [n for n in news["items"] if n.get("dev")]
+if len(dev_items) < 6:
+    errors.append(f"개발 소식이 {len(dev_items)}건 (최소 6건 필요)")
+for n in dev_items:
+    if n["dev"] not in ("confirmed", "planned"):
+        errors.append(f"개발 소식 {n.get('title')}: dev 값 오류 {n.get('dev')}")
+    if n.get("cat") != "개발":
+        errors.append(f"개발 소식 {n.get('title')}: cat 은 '개발'")
+    tag = "[개발 확정]" if n["dev"] == "confirmed" else "[개발 예정"
+    if not n.get("title", "").startswith(tag):
+        errors.append(f"개발 소식 {n.get('title')}: 제목에 {tag} 표기 없음")
+    if not n.get("meta"):
+        errors.append(f"개발 소식 {n.get('title')}: 위치(구·동) 정보 없음")
+    if not str(n.get("link", "")).startswith("http"):
+        errors.append(f"개발 소식 {n.get('title')}: 출처 링크 없음")
+    if len(n.get("summary", "")) < 80:
+        errors.append(f"개발 소식 {n.get('title')}: 내용이 너무 짧음")
+
+# ── 별점 (카카오맵 기준) ─────────────────────
+for p in places + outing:
+    r = p.get("rating")
+    if r is None:
+        if p.get("ratingCount") is not None:
+            errors.append(f"{p['name']}: 별점 없음인데 ratingCount 있음")
+        continue
+    if p.get("ratingSource") != "kakao":
+        errors.append(f"{p['name']}: 별점 출처가 kakao 가 아님")
+    if not (0 < r <= 5):
+        errors.append(f"{p['name']}: 별점 범위 오류 {r}")
+    if p.get("ratingCount") is None or p["ratingCount"] < 0:
+        errors.append(f"{p['name']}: 후기 수 오류 {p.get('ratingCount')}")
+    if not p.get("kakaoId"):
+        warnings.append(f"{p['name']}: 카카오 장소 ID 없음")
+
 # ── 버스 ──────────────────────────────────────
 for key in ("updated", "quickLinks", "groups", "items"):
     if not bus.get(key):
@@ -131,6 +166,53 @@ for b in bus.get("items", []):
                 errors.append(f"{b.get('no')}: reverse.{k} 형식 오류 {v}")
     if not b.get("links") or not str(b["links"].get("bis", "")).startswith("http"):
         errors.append(f"{b.get('no')}: 실시간 조회 링크 없음")
+
+# ── 길찾기 링크 (카카오맵 · 네이버지도 · 티맵) ─────
+from urllib.parse import quote
+
+
+def navi_urls(p):
+    """js/app.js 의 naviLinks() 와 같은 규칙으로 링크를 만든다."""
+    name = quote(p["name"], safe="")
+    lat, lng = p["lat"], p["lng"]
+    return {
+        "kakao": f"https://map.kakao.com/link/to/{name},{lat},{lng}",
+        "naver": f"https://map.naver.com/p/directions/-/{lng},{lat},{name},,/-/car",
+        "tmap": f"tmap://route?goalname={name}&goalx={lng}&goaly={lat}",
+    }
+
+
+for p in places + outing:
+    if not isinstance(p.get("lat"), (int, float)) or not isinstance(p.get("lng"), (int, float)):
+        errors.append(f"{p.get('name', '?')}: 길찾기용 좌표 없음")
+        continue
+    if not (33.0 <= p["lat"] <= 39.0 and 124.0 <= p["lng"] <= 132.0):
+        errors.append(f"{p['name']}: 좌표가 한국 범위 밖 ({p['lat']}, {p['lng']})")
+    urls = navi_urls(p)
+    if not urls["kakao"].startswith("https://map.kakao.com/link/to/") or " " in urls["kakao"]:
+        errors.append(f"{p['name']}: 카카오맵 링크 형식 오류")
+    if "/p/directions/-/" not in urls["naver"] or ",,/-/car" not in urls["naver"] or " " in urls["naver"]:
+        errors.append(f"{p['name']}: 네이버지도 링크 형식 오류")
+    if ";" in urls["tmap"] or not urls["tmap"].startswith("tmap://route?goalname="):
+        errors.append(f"{p['name']}: 티맵 링크 형식 오류")
+    if "&" in urls["tmap"].split("goalname=")[1].split("&")[0]:
+        errors.append(f"{p['name']}: 티맵 goalname 인코딩 오류")
+
+appjs_path = os.path.join(BASE, "js", "app.js")
+if os.path.exists(appjs_path):
+    appjs = open(appjs_path, encoding="utf-8").read()
+    for frag in ("map.kakao.com/link/to/", "map.naver.com/p/directions/-/", "tmap://route?goalname=", "naviBlock("):
+        if frag not in appjs:
+            errors.append(f"js/app.js: 길찾기 코드 없음 ({frag})")
+    if "sheet-navi" not in appjs:
+        errors.append("js/app.js: 장소 상세 시트에 길찾기 블록이 없음")
+
+css_path = os.path.join(BASE, "css", "style.css")
+if os.path.exists(css_path):
+    css = open(css_path, encoding="utf-8").read()
+    for frag in (".navi-grid", ".navi-btn", ".navi-kakao", ".navi-naver", ".navi-tmap"):
+        if frag not in css:
+            errors.append(f"css/style.css: 길찾기 스타일 없음 ({frag})")
 
 # ── 필수 파일 ─────────────────────────────────
 for f in ("index.html", "css/style.css", "js/app.js", "manifest.json", "assets/hero.jpg",

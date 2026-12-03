@@ -77,7 +77,7 @@
 
   const state = {
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
-    openOnly: false, favOnly: false, late: false, newsCat: 'all',
+    openOnly: false, favOnly: false, late: false, newsFilter: 'all',
     province: 'all', dealCat: 'all', dealSort: 'pick', busGroup: 'all',
     geo: null, geoAsked: false
   };
@@ -223,12 +223,13 @@
       state.openOnly = false;
       state.favOnly = false;
       state.late = false;
-      state.newsCat = 'all';
+      state.newsFilter = 'all';
       state.province = 'all';
       state.busGroup = 'all';
     }
     state.tab = nextTab;
     if (params.has('cat')) state.cat = params.get('cat');
+    if (params.has('filter')) state.newsFilter = params.get('filter');
     if (params.has('province')) state.province = params.get('province');
     state.openOnly = params.get('open') === '1';
     state.favOnly = params.get('fav') === '1';
@@ -245,6 +246,7 @@
     if (opts.fav) p.set('fav', '1');
     if (opts.late) p.set('late', '1');
     if (opts.province) p.set('province', opts.province);
+    if (opts.filter) p.set('filter', opts.filter);
     const qs = p.toString();
     const next = `#/${tab}${qs ? '?' + qs : ''}`;
     if (location.hash === next) applyHash();
@@ -281,6 +283,56 @@
     return out;
   }
   function telHref(phone) { return 'tel:' + String(phone).replace(/[^0-9+]/g, ''); }
+
+  /* ── 길찾기 (카카오맵 · 네이버지도 · 티맵) ── */
+  function isMobileDevice() {
+    return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
+  }
+  function naviLinks(p) {
+    const name = String(p.name || '').trim();
+    const enc = encodeURIComponent(name);
+    const lat = Number(p.lat), lng = Number(p.lng);
+    const has = p.lat != null && p.lng != null && isFinite(lat) && isFinite(lng);
+    const fallbackQ = encodeURIComponent([name, p.addr].filter(Boolean).join(' '));
+    if (!has) {
+      return {
+        has: false,
+        kakao: `https://map.kakao.com/?q=${fallbackQ}`,
+        naver: `https://map.naver.com/p/search/${fallbackQ}`,
+        tmap: ''
+      };
+    }
+    return {
+      has: true,
+      // 카카오맵: 장소명,위도,경도 (PC·모바일 웹 → 카카오맵/카카오내비 앱 연결)
+      kakao: `https://map.kakao.com/link/to/${enc},${lat},${lng}`,
+      // 네이버지도: /p/directions/{출발}/{도착}/{경유지}/{이동수단} — 도착 칸은 경도,위도,이름,,
+      naver: `https://map.naver.com/p/directions/-/${lng},${lat},${enc},,/-/car`,
+      // 티맵: 모바일 앱 딥링크 (goalx=경도, goaly=위도)
+      tmap: `tmap://route?goalname=${enc}&goalx=${lng}&goaly=${lat}`
+    };
+  }
+  function naviBlock(p) {
+    const nav = naviLinks(p);
+    const mobile = isMobileDevice();
+    const tmap = nav.tmap
+      ? `<a class="navi-btn navi-tmap${mobile ? '' : ' is-pc'}" href="${esc(nav.tmap)}" data-action="tmap" data-name="${esc(p.name)}"${mobile ? '' : ' aria-disabled="true"'}>${naviMark('T')}티맵${mobile ? '' : '<small>모바일 전용</small>'}</a>`
+      : `<span class="navi-btn navi-tmap is-pc" aria-disabled="true">${naviMark('T')}티맵<small>좌표 없음</small></span>`;
+    return `<div class="sheet-block sheet-navi">
+        <h3>🚗 길찾기</h3>
+        <div class="navi-grid">
+          <a class="navi-btn navi-kakao" href="${esc(nav.kakao)}" target="_blank" rel="noopener">${naviMark('K')}카카오맵</a>
+          <a class="navi-btn navi-naver" href="${esc(nav.naver)}" target="_blank" rel="noopener">${naviMark('N')}네이버지도</a>
+          ${tmap}
+        </div>
+        <p class="navi-note">${nav.has
+          ? (mobile
+            ? '티맵은 앱이 설치돼 있어야 열려요. 앱이 없으면 카카오맵이나 네이버지도를 눌러 주세요.'
+            : '티맵은 스마트폰 앱에서만 열립니다. PC에서는 카카오맵·네이버지도를 이용해 주세요.')
+          : '좌표가 없어 장소명으로 검색합니다. 카카오맵·네이버지도에서 주소로 확인해 주세요.'}</p>
+      </div>`;
+  }
+  function naviMark(ch) { return `<span class="navi-mark" aria-hidden="true">${ch}</span>`; }
   function highlight(text, q) {
     const safe = esc(text);
     if (!q || q.trim().length < 1) return safe;
@@ -315,7 +367,7 @@
       </div>
       <button type="button" data-action="open-place" data-id="${esc(p.id)}" style="text-align:left;display:block;width:100%">
         <h3 class="place-name">${highlight(p.name, q)}</h3>
-        <div class="status-row">${statusChip(p)}${topBadges(p)}${p.rating ? `<span class="rating">★ ${p.rating}${p.ratingCount ? `<small>(${p.ratingCount})</small>` : ''}</span>` : ''}${d != null ? `<span class="dist">${distText(d)}</span>` : ''}</div>
+        <div class="status-row">${statusChip(p)}${topBadges(p)}${p.rating ? `<span class="rating" title="카카오맵 별점">★ ${p.rating}<small> 카카오${p.ratingCount ? `(${p.ratingCount})` : ''}</small></span>` : ''}${d != null ? `<span class="dist">${distText(d)}</span>` : ''}</div>
         ${p.sub ? `<div class="place-sub">${highlight(p.sub, q)}</div>` : ''}
       </button>
       <div class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>${highlight(p.addr, q)}</span></div>
@@ -338,14 +390,14 @@
       return `<tr class="${d === today ? 'today' : ''}"><th>${DAY_KR[d]}</th><td>${txt}</td></tr>`;
     }).join('');
     const tel = p.phone ? `<a class="cta" href="${esc(telHref(p.phone))}">전화 ${esc(p.phone)}</a>` : '';
-    const map = p.map ? `<a class="cta line" href="${esc(p.map)}" target="_blank" rel="noopener">지도에서 보기</a>` : '';
+    const map = p.map ? `<a class="cta line" href="${esc(p.map)}" target="_blank" rel="noopener">구글맵에서 보기</a>` : '';
     const on = favs.has(p.id);
     return `<div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
           <span class="sheet-cat">${CAT_EMOJI[p.cat] || '📍'} ${esc(CAT[p.cat] ? CAT[p.cat].label : '장소')} · ${esc(placeRegionLabel(p))}</span>
           <h2 id="sheetTitle">${esc(p.name)}</h2>
-          <div class="sheet-sub">${esc(p.sub || '')}${p.rating ? ` · <b>★ ${p.rating}</b>${p.ratingCount ? ` <span style="color:#8698AA">(${p.ratingCount}명)</span>` : ''}` : ''}</div>
+          <div class="sheet-sub">${esc(p.sub || '')}${p.rating ? ` · <b>★ ${p.rating}</b> <span class="rating-src">카카오 후기 ${p.ratingCount ? p.ratingCount.toLocaleString('ko-KR') : '확인 중'}</span>` : ''}</div>
         </div>
         <button class="sheet-close" type="button" data-action="close-sheet" aria-label="닫기">✕</button>
       </div>
@@ -356,10 +408,12 @@
         <table class="hours-table"><tbody>${rows}</tbody></table>
         ${p.hoursNote ? `<p class="hours-note">${esc(p.hoursNote)}</p>` : ''}
         ${p.hours ? '<p class="hours-note">2026-12-02 확인 기준 · 방문 전 전화 확인을 권합니다.</p>' : ''}
+        ${p.rating ? '<p class="hours-note">별점·후기는 카카오맵 기준입니다. 확인 시점에 따라 달라질 수 있어요.</p>' : ''}
       </div>
       <div class="sheet-map">
         <div><b>${esc(p.addr)}</b>${p.phone ? esc(p.phone) : (p.cat === 'outing' ? '전화번호는 시설 홈페이지 확인' : '전화번호 확인 필요')}</div>
       </div>
+      ${naviBlock(p)}
       <div class="sheet-actions">
         ${tel}
         ${map}
@@ -389,15 +443,18 @@
 
   function newsCard(n) {
     const [, mm, dd] = n.date.split('-');
+    const dev = n.dev
+      ? `<span class="news-dev ${esc(n.dev)}">${n.dev === 'confirmed' ? '🏗 개발 확정' : '🕒 개발 예정·추진'}</span>`
+      : '';
     const links = [
       n.link ? `<a class="news-link" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.linkLabel || '자세히')} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : '',
       n.link2 ? `<a class="news-link" href="${esc(n.link2)}" target="_blank" rel="noopener">${esc(n.link2Label || '더 보기')} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : ''
     ].join('');
-    return `<article class="news-card">
+    return `<article class="news-card${n.dev ? ' dev' : ''}">
       <div class="date-chip"><small>${esc(mm)}월</small><b>${esc(dd)}</b></div>
       <div class="news-body">
         <div class="news-meta">
-          <span class="news-cat">${esc(n.cat)}</span>
+          ${dev}${n.dev ? '' : `<span class="news-cat">${esc(n.cat)}</span>`}
           ${n.hot ? '<span class="news-hot">이번 주</span>' : ''}
         </div>
         <h3>${esc(n.title)}</h3>
@@ -405,6 +462,22 @@
         <div class="news-foot"><span class="news-src">${esc(n.meta || '')}</span>${links}</div>
       </div>
     </article>`;
+  }
+
+  const NEWS_FILTERS = [
+    { key: 'all', label: '전체', emoji: '✨' },
+    { key: 'dev', label: '개발 확정·예정', emoji: '🏗' },
+    { key: 'confirmed', label: '개발 확정', emoji: '✅' },
+    { key: 'planned', label: '개발 예정·추진', emoji: '🕒' },
+    { key: 'life', label: '생활·행사', emoji: '🎉' }
+  ];
+  function matchNewsFilter(n, key) {
+    if (!key || key === 'all') return true;
+    if (key === 'dev') return !!n.dev;
+    if (key === 'confirmed') return n.dev === 'confirmed';
+    if (key === 'planned') return n.dev === 'planned';
+    if (key === 'life') return !n.dev;
+    return n.cat === key;
   }
 
   /* ── views ── */
@@ -425,6 +498,8 @@
     const lateNight = DATA.places.filter((p) => EAT_CATS.includes(p.cat) && isOpenNow(p, now) && (p.always || (closeMinutesOf(p, now) || 0) > 24 * 60)).length;
     const weekendPicks = DATA.outing.items.filter((p) => p.province === 'cheongju').slice(0, 4);
     const news = DATA.news.items.slice(0, 3);
+    const devCount = DATA.news.items.filter((n) => n.dev).length;
+    const lifeCount = DATA.news.items.filter((n) => !n.dev).length;
 
     return `
     <section class="hero" aria-labelledby="heroTitle">
@@ -515,10 +590,14 @@
 
     <section class="section" aria-labelledby="newsTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">CHEONGJU NEWS</span><h2 id="newsTitle">이번 주 청주 소식</h2><span class="sub">공연·축제·혜택을 골랐어요</span></div>
+        <div class="titles"><span class="eyebrow">CHEONGJU NEWS</span><h2 id="newsTitle">이번 주 청주 소식</h2><span class="sub">개발 확정·예정 사업 ${devCount}건과 공연·축제·혜택을 골랐어요</span></div>
         <a class="more" href="#/news">전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       </div>
       <div class="news-grid">${news.map(newsCard).join('')}</div>
+      <div class="home-news-filter">
+        <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="dev">🏗 개발 확정·예정 <b style="font-weight:850">${devCount}</b></button>
+        <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="life">🎉 생활·행사 <b style="font-weight:850">${lifeCount}</b></button>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="pickTitle">
@@ -748,21 +827,19 @@
   }
 
   function viewNews() {
-    const cats = ['전체', ...Array.from(new Set(DATA.news.items.map((n) => n.cat)))];
-    const list = DATA.news.items.filter((n) => state.newsCat === 'all' || n.cat === state.newsCat);
+    const all = DATA.news.items;
+    const list = all.filter((n) => matchNewsFilter(n, state.newsFilter));
+    const cnt = (k) => all.filter((n) => matchNewsFilter(n, k)).length;
     return `
     <section class="section" style="margin-top:14px" aria-labelledby="newsPageTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">CHEONGJU NOW</span><h2 id="newsPageTitle">청주 소식 · 혜택</h2><span class="sub">공연, 축제, 교통, 생활 혜택을 모았어요</span></div>
+        <div class="titles"><span class="eyebrow">CHEONGJU NOW</span><h2 id="newsPageTitle">청주 소식 · 혜택</h2><span class="sub">개발 확정·예정 사업 ${cnt('dev')}건과 공연·행사·생활 혜택을 모았어요</span></div>
       </div>
       <div class="chips" role="group" aria-label="소식 분류" style="margin-top:0">
-        ${cats.map((c) => {
-          const key = c === '전체' ? 'all' : c;
-          return `<button class="chip" type="button" data-action="news-cat" data-cat="${esc(key)}" aria-pressed="${state.newsCat === key}">${esc(c)}</button>`;
-        }).join('')}
+        ${NEWS_FILTERS.map((f) => `<button class="chip" type="button" data-action="news-filter" data-filter="${f.key}" aria-pressed="${state.newsFilter === f.key}"><span class="c-emoji">${f.emoji}</span>${f.label} <b style="font-weight:850">${cnt(f.key)}</b></button>`).join('')}
       </div>
       <div class="news-grid" style="margin-top:14px">${list.map(newsCard).join('')}</div>
-      <p class="disclosure" style="margin-top:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>공연·행사 일정은 주최 측 사정으로 바뀔 수 있어요. 예매 전 공식 공지를 확인해 주세요.</p>
+      <p class="disclosure" style="margin-top:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>개발 소식은 청주시·충북도·국토교통부 보도자료와 고시, 언론 보도로 확인한 내용만 실었어요. 사업 일정은 인허가·보상 절차에 따라 바뀔 수 있습니다. 공연·행사 일정도 주최 측 사정으로 바뀔 수 있으니 예매 전 공식 공지를 확인해 주세요.</p>
     </section>`;
   }
 
@@ -994,6 +1071,7 @@
       if (el.dataset.open) opts.open = true;
       if (el.dataset.fav) opts.fav = true;
       if (el.dataset.late) { opts.open = true; opts.late = true; }
+      if (el.dataset.filter) opts.filter = el.dataset.filter;
       go(el.dataset.tab, opts);
     } else if (a === 'fav') {
       e.preventDefault();
@@ -1035,8 +1113,8 @@
     } else if (a === 'toggle-fav') {
       state.favOnly = !state.favOnly;
       render();
-    } else if (a === 'news-cat') {
-      state.newsCat = el.dataset.cat;
+    } else if (a === 'news-filter') {
+      state.newsFilter = el.dataset.filter;
       render();
     } else if (a === 'clear-q') {
       state.q = '';
@@ -1052,6 +1130,12 @@
       askGeo(true);
     } else if (a === 'tel') {
       /* let the browser handle tel: */
+    } else if (a === 'tmap') {
+      /* PC 브라우저에서는 tmap:// 앱이 없어 조용히 무시되므로 안내한다 */
+      if (!isMobileDevice()) {
+        e.preventDefault();
+        toast('티맵은 스마트폰 앱에서만 열려요. 카카오맵이나 네이버지도를 눌러 주세요.');
+      }
     }
   });
 

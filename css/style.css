@@ -444,6 +444,11 @@ button.live-stat:hover{transform:translateY(-2px)}
 .news-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
 .news-cat{font-size:10.5px;font-weight:800;color:var(--forest);background:var(--forest-soft);padding:2.5px 7px;border-radius:999px}
 .news-hot{font-size:10px;font-weight:800;color:var(--terra-deep);background:#FCE7DC;padding:2.5px 7px;border-radius:999px}
+.news-dev{font-size:10.5px;font-weight:850;padding:2.5px 8px;border-radius:999px;letter-spacing:-.01em}
+.news-dev.confirmed{color:#0F6B45;background:#DFF3E7;border:1px solid #BFE3CE}
+.news-dev.planned{color:#8A5600;background:#FFF0DA;border:1px solid #F3DDB8}
+.news-card.dev{border-color:#D8E7DE;background:linear-gradient(180deg,#FBFEFC,#fff)}
+.home-news-filter{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .news-body h3{font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
 .news-body p{font-size:12.5px;color:#5D6A62;margin-top:6px;line-height:1.6}
 .news-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
@@ -550,6 +555,33 @@ button.live-stat:hover{transform:translateY(-2px)}
 .sheet-map{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted)}
 .sheet-map b{display:block;color:var(--ink);font-size:12.5px;font-weight:750}
 
+/* ── 길찾기 (카카오맵 · 네이버지도 · 티맵) ── */
+.sheet-navi h3{margin-bottom:10px}
+.navi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.navi-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-height:62px;padding:9px 6px;border-radius:14px;border:1px solid transparent;
+  font-size:12.5px;font-weight:850;letter-spacing:-.02em;line-height:1.2;text-align:center;
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.navi-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.navi-btn:active{transform:none}
+.navi-btn small{font-size:9.5px;font-weight:750;opacity:.8;letter-spacing:0;white-space:nowrap}
+.navi-mark{
+  display:grid;place-items:center;width:22px;height:22px;border-radius:8px;
+  font-size:11.5px;font-weight:900;letter-spacing:0;line-height:1;
+}
+.navi-kakao{background:#FEE500;color:#3C1E1E}
+.navi-kakao .navi-mark{background:rgba(60,30,30,.13)}
+.navi-naver{background:#03C75A;color:#fff}
+.navi-naver .navi-mark{background:rgba(255,255,255,.24)}
+.navi-tmap{background:#0B57D0;color:#fff}
+.navi-tmap .navi-mark{background:rgba(255,255,255,.22)}
+.navi-btn.is-pc,.navi-btn[aria-disabled="true"]{background:#EDF2F8;color:#7E8FA1;border-color:#E1E8F0;cursor:not-allowed}
+.navi-btn.is-pc .navi-mark,.navi-btn[aria-disabled="true"] .navi-mark{background:rgba(22,35,58,.07)}
+.navi-btn.is-pc:hover,.navi-btn[aria-disabled="true"]:hover{transform:none;box-shadow:none}
+.navi-note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+
 /* ───────────── modal ───────────── */
 .modal{
   position:relative;z-index:1;width:min(460px,100%);max-height:88vh;overflow:auto;
@@ -646,6 +678,9 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   .deal-hero-emoji{font-size:38px}
   .sheet{width:100%;border-radius:24px 24px 0 0;padding:8px 16px calc(22px + env(safe-area-inset-bottom))}
   .sheet-actions{grid-template-columns:1fr}
+  .navi-grid{gap:7px}
+  .navi-btn{min-height:58px;font-size:12px;padding:8px 4px}
+  .navi-btn small{font-size:9px}
   .site-footer{padding:20px 16px;border-radius:20px}
 }
 
@@ -755,6 +790,7 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   background:var(--gold-soft);border-radius:999px;padding:3px 7px;
 }
 .rating small{font-weight:650;opacity:.75}
+.rating-src{color:#8698AA;font-size:11.5px;font-weight:700}
 
 .quick.eat .qi{background:#EAF5EE}
 .quick.eat:nth-child(2) .qi{background:#F7EEE4}

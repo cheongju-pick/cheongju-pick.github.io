@@ -48,10 +48,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 1290,
+   "rating": 4.5,
+   "ratingCount": 18,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 197,
+   "ratingSource": "kakao",
+   "kakaoId": "13021030"
   },
   {
    "id": "청남대",
@@ -101,10 +104,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 4564,
+   "rating": 4.2,
+   "ratingCount": 826,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 201,
+   "ratingSource": "kakao",
+   "kakaoId": "8090982"
   },
   {
    "id": "국립청주박물관",
@@ -154,9 +160,12 @@
    "free": false,
    "pick": false,
    "rating": 4.4,
-   "ratingCount": 1722,
+   "ratingCount": 364,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 55,
+   "ratingSource": "kakao",
+   "kakaoId": "8830152"
   },
   {
    "id": "상당산성",
@@ -209,10 +218,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.5,
-   "ratingCount": 3463,
+   "rating": 4.6,
+   "ratingCount": 206,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 95,
+   "ratingSource": "kakao",
+   "kakaoId": "7923026"
   },
   {
    "id": "초정행궁",
@@ -262,10 +274,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 149,
+   "rating": 3.6,
+   "ratingCount": 253,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 33,
+   "ratingSource": "kakao",
+   "kakaoId": "2003377240"
   },
   {
    "id": "문암생태공원",
@@ -312,10 +327,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.4,
-   "ratingCount": 2792,
+   "rating": 4.5,
+   "ratingCount": 270,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 51,
+   "ratingSource": "kakao",
+   "kakaoId": "17183137"
   },
   {
    "id": "청주랜드",
@@ -339,10 +357,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.2,
-   "ratingCount": 908,
+   "rating": 3.7,
+   "ratingCount": 221,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 24,
+   "ratingSource": "kakao",
+   "kakaoId": "8271433"
   },
   {
    "id": "cheongju-printing-museum",
@@ -392,9 +413,12 @@
    "free": false,
    "pick": false,
    "rating": 4.4,
-   "ratingCount": 808,
+   "ratingCount": 331,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 20,
+   "ratingSource": "kakao",
+   "kakaoId": "22819490"
   },
   {
    "id": "청주시립미술관",
@@ -443,10 +467,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 281,
+   "rating": 4.2,
+   "ratingCount": 292,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 20,
+   "ratingSource": "kakao",
+   "kakaoId": "26782346"
   },
   {
    "id": "수암골",
@@ -499,10 +526,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.0,
-   "ratingCount": 957,
+   "rating": 3.7,
+   "ratingCount": 51,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 22,
+   "ratingSource": "kakao",
+   "kakaoId": "12428602"
   },
   {
    "id": "옥화자연휴양림",
@@ -552,10 +582,13 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 336,
+   "rating": 4.6,
+   "ratingCount": 151,
    "province": "cheongju",
-   "area": "청주"
+   "area": "청주",
+   "ratingVotes": 15,
+   "ratingSource": "kakao",
+   "kakaoId": "8017932"
   },
   {
    "id": "981-park",
@@ -611,7 +644,12 @@
    "desc": "무동력 카트로 내리막을 달리는 레이싱 테마파크. 어린이용 코스가 따로 있다.",
    "free": false,
    "pick": false,
-   "area": "제주"
+   "area": "제주",
+   "rating": 3.8,
+   "ratingCount": 973,
+   "ratingVotes": 372,
+   "ratingSource": "kakao",
+   "kakaoId": "1868828759"
   },
   {
    "id": "donggung-won",
@@ -664,7 +702,12 @@
    "desc": "동물원과 열대식물원이 붙어 있는 공간. 실내 온실이라 겨울에도 관람한다.",
    "free": false,
    "pick": false,
-   "area": "경주"
+   "area": "경주",
+   "rating": 4.0,
+   "ratingCount": 405,
+   "ratingVotes": 90,
+   "ratingSource": "kakao",
+   "kakaoId": "19464673"
   },
   {
    "id": "gyeongju-world",
@@ -719,7 +762,12 @@
    "desc": "경주 외곽의 가족 테마파크. 어린이 구역과 워터파크가 함께 있다.",
    "free": false,
    "pick": true,
-   "area": "경주"
+   "area": "경주",
+   "rating": 4.6,
+   "ratingCount": 1196,
+   "ratingVotes": 625,
+   "ratingSource": "kakao",
+   "kakaoId": "1338453617"
   },
   {
    "id": "gyeongpo-aquarium",
@@ -774,7 +822,12 @@
    "desc": "경포호 근처의 아쿠아리움. 바다 생물을 보고 경포호 산책까지 이어가기 좋다.",
    "free": false,
    "pick": false,
-   "area": "강릉"
+   "area": "강릉",
+   "rating": 3.5,
+   "ratingCount": 517,
+   "ratingVotes": 78,
+   "ratingSource": "kakao",
+   "kakaoId": "1205517587"
   },
   {
    "id": "gongju-museum",
@@ -827,7 +880,12 @@
    "desc": "무령왕릉 출토품 등 백제 유물을 모은 박물관. 어린이 체험실이 함께 있다.",
    "free": true,
    "pick": false,
-   "area": "공주"
+   "area": "공주",
+   "rating": 4.5,
+   "ratingCount": 710,
+   "ratingVotes": 100,
+   "ratingSource": "kakao",
+   "kakaoId": "9666851"
   },
   {
    "id": "gwacheon-science",
@@ -880,7 +938,12 @@
    "desc": "우주·로봇·생명을 직접 만져 보는 과학관. 어린이 탐구관과 천체투영관이 있다.",
    "free": false,
    "pick": true,
-   "area": "과천"
+   "area": "과천",
+   "rating": 4.5,
+   "ratingCount": 1372,
+   "ratingVotes": 137,
+   "ratingSource": "kakao",
+   "kakaoId": "11374610"
   },
   {
    "id": "busan-science",
@@ -933,7 +996,12 @@
    "desc": "동남권 과학관. 어린이 체험관과 천체투영관이 있다.",
    "free": false,
    "pick": false,
-   "area": "부산"
+   "area": "부산",
+   "rating": 4.3,
+   "ratingCount": 959,
+   "ratingVotes": 71,
+   "ratingSource": "kakao",
+   "kakaoId": "26923074"
   },
   {
    "id": "buyeo-museum",
@@ -986,7 +1054,12 @@
    "desc": "부여 지역 백제 유물을 정리한 박물관. 실내 관람이라 날씨와 상관없이 들르기 좋다.",
    "free": true,
    "pick": false,
-   "area": "부여"
+   "area": "부여",
+   "rating": 4.6,
+   "ratingCount": 490,
+   "ratingVotes": 180,
+   "ratingSource": "kakao",
+   "kakaoId": "8200544"
   },
   {
    "id": "sejong-arboretum",
@@ -1039,7 +1112,12 @@
    "desc": "한국 전통 정원과 큰 온실을 갖춘 국립 수목원. 사계절 볼거리가 있다.",
    "free": false,
    "pick": true,
-   "area": "세종"
+   "area": "세종",
+   "rating": 4.5,
+   "ratingCount": 1455,
+   "ratingVotes": 263,
+   "ratingSource": "kakao",
+   "kakaoId": "27538123"
   },
   {
    "id": "national-science-museum",
@@ -1092,7 +1170,12 @@
    "desc": "과학기술 전시와 자연사 표본을 함께 보는 국립 과학관. 어린이 과학 체험실이 있다.",
    "free": false,
    "pick": true,
-   "area": "대전"
+   "area": "대전",
+   "rating": 4.3,
+   "ratingCount": 1143,
+   "ratingVotes": 101,
+   "ratingSource": "kakao",
+   "kakaoId": "755822341"
   },
   {
    "id": "national-museum-children",
@@ -1148,7 +1231,12 @@
    "desc": "유물을 놀이로 배우는 어린이 전용 박물관. 사전 예약제로 운영된다.",
    "free": true,
    "pick": true,
-   "area": "용산"
+   "area": "용산",
+   "rating": 4.2,
+   "ratingCount": 911,
+   "ratingVotes": 23,
+   "ratingSource": "kakao",
+   "kakaoId": "8208781"
   },
   {
    "id": "mabik-marine",
@@ -1201,7 +1289,12 @@
    "desc": "바다 생물 표본과 살아 있는 수조를 함께 보는 전시관. 실내라 사계절 관람하기 좋다.",
    "free": false,
    "pick": false,
-   "area": "서천"
+   "area": "서천",
+   "rating": 4.3,
+   "ratingCount": 211,
+   "ratingVotes": 47,
+   "ratingSource": "kakao",
+   "kakaoId": "23660852"
   },
   {
    "id": "kkotji-beach",
@@ -1228,7 +1321,12 @@
    "desc": "할미·할아비 바위로 알려진 태안의 해변. 노을 무렵 풍경이 좋다.",
    "free": true,
    "pick": false,
-   "area": "태안"
+   "area": "태안",
+   "rating": 4.4,
+   "ratingCount": 330,
+   "ratingVotes": 161,
+   "ratingSource": "kakao",
+   "kakaoId": "8242580"
   },
   {
    "id": "nature-world",
@@ -1254,7 +1352,12 @@
    "desc": "안면도에 자리한 가족 테마파크. 어린이용 놀이기구와 눈썰매장으로 알려져 있다.",
    "free": false,
    "pick": false,
-   "area": "태안"
+   "area": "태안",
+   "rating": 2.9,
+   "ratingCount": 303,
+   "ratingVotes": 41,
+   "ratingSource": "kakao",
+   "kakaoId": "24456933"
   },
   {
    "id": "danuri-aquarium",
@@ -1306,7 +1409,12 @@
    "desc": "남한강을 테마로 한 아쿠아리움. 단양 시내에서 들르기 좋다.",
    "free": false,
    "pick": false,
-   "area": "단양"
+   "area": "단양",
+   "rating": 4.5,
+   "ratingCount": 650,
+   "ratingVotes": 125,
+   "ratingSource": "kakao",
+   "kakaoId": "18937827"
   },
   {
    "id": "damyang-juknokwon",
@@ -1362,7 +1470,12 @@
    "desc": "대나무가 빽빽한 숲길. 여름에도 서늘하고 걷기 편한 코스다.",
    "free": false,
    "pick": false,
-   "area": "담양"
+   "area": "담양",
+   "rating": 4.5,
+   "ratingCount": 291,
+   "ratingVotes": 393,
+   "ratingSource": "kakao",
+   "kakaoId": "8070994"
   },
   {
    "id": "daegwallyeong-sheep",
@@ -1418,7 +1531,12 @@
    "desc": "능선을 따라 양떼가 풀을 뜯는 목장. 완만한 길로 정상까지 걸을 수 있다.",
    "free": false,
    "pick": true,
-   "area": "평창"
+   "area": "평창",
+   "rating": 3.8,
+   "ratingCount": 1247,
+   "ratingVotes": 183,
+   "ratingSource": "kakao",
+   "kakaoId": "10260730"
   },
   {
    "id": "daejeon-oworld",
@@ -1474,7 +1592,12 @@
    "desc": "놀이공원과 동물원이 붙어 있는 대전의 대표 테마파크. 하루에 둘 다 돌 수 있다.",
    "free": false,
    "pick": true,
-   "area": "대전"
+   "area": "대전",
+   "rating": 3.9,
+   "ratingCount": 447,
+   "ratingVotes": 257,
+   "ratingSource": "kakao",
+   "kakaoId": "11505186"
   },
   {
    "id": "daecheon-beach",
@@ -1501,7 +1624,12 @@
    "desc": "긴 백사장과 얕은 물로 유명한 서해 대표 해수욕장. 여름에는 머드축제가 열린다.",
    "free": true,
    "pick": true,
-   "area": "보령"
+   "area": "보령",
+   "rating": 4.5,
+   "ratingCount": 573,
+   "ratingVotes": 430,
+   "ratingSource": "kakao",
+   "kakaoId": "24925403"
   },
   {
    "id": "independence-hall",
@@ -1554,7 +1682,12 @@
    "desc": "독립운동 역사를 다루는 대형 전시관. 넓은 부지에 산책로와 어린이 체험 공간이 있다.",
    "free": true,
    "pick": true,
-   "area": "천안"
+   "area": "천안",
+   "rating": 4.6,
+   "ratingCount": 1609,
+   "ratingVotes": 209,
+   "ratingSource": "kakao",
+   "kakaoId": "7834305"
   },
   {
    "id": "dumulmeori",
@@ -1581,7 +1714,12 @@
    "desc": "남한강과 북한강이 만나는 물길. 강변 산책과 사진 찍기 좋다.",
    "free": true,
    "pick": false,
-   "area": "양평"
+   "area": "양평",
+   "rating": 4.3,
+   "ratingCount": 1021,
+   "ratingVotes": 191,
+   "ratingSource": "kakao",
+   "kakaoId": "7845373"
   },
   {
    "id": "legoland-korea",
@@ -1625,7 +1763,11 @@
    "desc": "레고 블록을 테마로 한 섬 위 테마파크. 어린이 눈높이의 놀이기구가 많다.",
    "free": false,
    "pick": true,
-   "area": "춘천"
+   "area": "춘천",
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "lotte-world-aquarium",
@@ -1680,7 +1822,12 @@
    "desc": "잠실 롯데월드몰 지하에 있는 대형 아쿠아리움. 실내 관람 동선이 짧다.",
    "free": false,
    "pick": false,
-   "area": "송파"
+   "area": "송파",
+   "rating": 3.6,
+   "ratingCount": 1751,
+   "ratingVotes": 198,
+   "ratingSource": "kakao",
+   "kakaoId": "25974806"
   },
   {
    "id": "lotte-world-adventure",
@@ -1735,7 +1882,12 @@
    "desc": "실내와 실외가 이어진 도심 테마파크. 비가 와도 실내에서 놀 수 있다.",
    "free": false,
    "pick": true,
-   "area": "송파"
+   "area": "송파",
+   "rating": 4.1,
+   "ratingCount": 3160,
+   "ratingVotes": 1142,
+   "ratingSource": "kakao",
+   "kakaoId": "27560699"
   },
   {
    "id": "lotte-world-busan",
@@ -1790,7 +1942,12 @@
    "desc": "오시리아 관광단지의 테마파크. 실내외 구역이 나뉘어 있다.",
    "free": false,
    "pick": false,
-   "area": "부산"
+   "area": "부산",
+   "rating": 3.3,
+   "ratingCount": 1334,
+   "ratingVotes": 378,
+   "ratingSource": "kakao",
+   "kakaoId": "401380860"
   },
   {
    "id": "manripo-beach",
@@ -1817,7 +1974,12 @@
    "desc": "넓은 백사장과 얕은 물이 이어지는 태안의 대표 해수욕장. 아이 모래놀이에 좋다.",
    "free": true,
    "pick": false,
-   "area": "태안"
+   "area": "태안",
+   "rating": 4.4,
+   "ratingCount": 221,
+   "ratingVotes": 134,
+   "ratingSource": "kakao",
+   "kakaoId": "7864630"
   },
   {
    "id": "baekje-culture-land",
@@ -1869,7 +2031,12 @@
    "desc": "백제 왕궁과 사찰을 복원해 놓은 역사 테마 공간. 넓어서 유모차로 돌기 좋다.",
    "free": false,
    "pick": false,
-   "area": "부여"
+   "area": "부여",
+   "rating": 4.4,
+   "ratingCount": 363,
+   "ratingVotes": 147,
+   "ratingSource": "kakao",
+   "kakaoId": "11447521"
   },
   {
    "id": "bear-tree-park",
@@ -1925,7 +2092,12 @@
    "desc": "정원과 반달가슴곰 사육장이 함께 있는 수목원. 아이가 동물을 가까이서 본다.",
    "free": false,
    "pick": false,
-   "area": "세종"
+   "area": "세종",
+   "rating": 4.0,
+   "ratingCount": 1244,
+   "ratingVotes": 186,
+   "ratingSource": "kakao",
+   "kakaoId": "21288904"
   },
   {
    "id": "dream-forest",
@@ -1952,7 +2124,12 @@
    "desc": "넓은 잔디와 산책로가 있는 공원. 전망대에서 서울 시내가 보인다.",
    "free": true,
    "pick": false,
-   "area": "강북"
+   "area": "강북",
+   "rating": 4.4,
+   "ratingCount": 583,
+   "ratingVotes": 166,
+   "ratingSource": "kakao",
+   "kakaoId": "11321061"
   },
   {
    "id": "petite-france",
@@ -2008,7 +2185,12 @@
    "desc": "프랑스 마을을 옮겨 놓은 테마 공간. 인형극과 전망대가 있다.",
    "free": false,
    "pick": false,
-   "area": "가평"
+   "area": "가평",
+   "rating": 3.1,
+   "ratingCount": 596,
+   "ratingVotes": 145,
+   "ratingSource": "kakao",
+   "kakaoId": "7920064"
   },
   {
    "id": "sapgyoho-land",
@@ -2064,7 +2246,12 @@
    "desc": "삽교호 방조제 옆 놀이동산. 관람차에서 바다와 호수를 함께 본다.",
    "free": false,
    "pick": false,
-   "area": "당진"
+   "area": "당진",
+   "rating": 4.1,
+   "ratingCount": 279,
+   "ratingVotes": 96,
+   "ratingSource": "kakao",
+   "kakaoId": "15315811"
   },
   {
    "id": "seoul-grand-park",
@@ -2120,7 +2307,12 @@
    "desc": "동물원과 식물원, 산책로가 한데 모인 대규모 공원. 하루를 잡고 가는 곳이다.",
    "free": false,
    "pick": true,
-   "area": "과천"
+   "area": "과천",
+   "rating": 4.1,
+   "ratingCount": 989,
+   "ratingVotes": 264,
+   "ratingSource": "kakao",
+   "kakaoId": "7939405"
   },
   {
    "id": "seoulland",
@@ -2175,7 +2367,12 @@
    "desc": "청계산 자락에 앉은 가족 테마파크. 어린이용 놀이기구 비중이 높다.",
    "free": false,
    "pick": false,
-   "area": "과천"
+   "area": "과천",
+   "rating": 4.4,
+   "ratingCount": 494,
+   "ratingVotes": 481,
+   "ratingSource": "kakao",
+   "kakaoId": "8360993"
   },
   {
    "id": "seoul-forest",
@@ -2202,7 +2399,12 @@
    "desc": "숲과 잔디, 사슴방사장이 있는 도심 공원. 아이와 걷기 좋다.",
    "free": true,
    "pick": false,
-   "area": "성동"
+   "area": "성동",
+   "rating": 4.6,
+   "ratingCount": 132,
+   "ratingVotes": 599,
+   "ratingSource": "kakao",
+   "kakaoId": "11331488"
   },
   {
    "id": "seoul-botanic-park",
@@ -2255,7 +2457,12 @@
    "desc": "마곡에 자리한 식물원. 큰 온실과 야외 정원을 함께 둘러본다.",
    "free": false,
    "pick": true,
-   "area": "강서"
+   "area": "강서",
+   "rating": 4.4,
+   "ratingCount": 1054,
+   "ratingVotes": 690,
+   "ratingSource": "kakao",
+   "kakaoId": "1164966384"
   },
   {
    "id": "childrens-grand-park",
@@ -2311,7 +2518,12 @@
    "desc": "동물원과 놀이터, 공연장이 모인 도심 공원. 입장은 무료다.",
    "free": true,
    "pick": true,
-   "area": "광진"
+   "area": "광진",
+   "rating": 4.6,
+   "ratingCount": 1356,
+   "ratingVotes": 90,
+   "ratingSource": "kakao",
+   "kakaoId": "1512054004"
   },
   {
    "id": "seorak-cablecar",
@@ -2367,7 +2579,12 @@
    "desc": "설악산 권금성까지 오르는 케이블카. 정상에서 산과 바다를 함께 본다.",
    "free": false,
    "pick": false,
-   "area": "속초"
+   "area": "속초",
+   "rating": 4.1,
+   "ratingCount": 843,
+   "ratingVotes": 297,
+   "ratingSource": "kakao",
+   "kakaoId": "7949134"
   },
   {
    "id": "semiwon",
@@ -2420,7 +2637,12 @@
    "desc": "두물머리 옆 수생식물 정원. 여름 연꽃과 물길 산책로가 유명하다.",
    "free": false,
    "pick": false,
-   "area": "양평"
+   "area": "양평",
+   "rating": 3.9,
+   "ratingCount": 658,
+   "ratingVotes": 153,
+   "ratingSource": "kakao",
+   "kakaoId": "7949686"
   },
   {
    "id": "ocean-adventure",
@@ -2475,7 +2697,12 @@
    "desc": "천안 소노벨 호텔의 실내외 워터파크. 유아용 풀이 따로 있어 가족이 쓰기 좋다.",
    "free": false,
    "pick": false,
-   "area": "천안"
+   "area": "천안",
+   "rating": 3.5,
+   "ratingCount": 634,
+   "ratingVotes": 68,
+   "ratingSource": "kakao",
+   "kakaoId": "359473302"
   },
   {
    "id": "suncheon-garden",
@@ -2531,7 +2758,12 @@
    "desc": "넓은 정원과 습지로 이어지는 산책로. 순천만 갈대밭까지 이어진다.",
    "free": false,
    "pick": true,
-   "area": "순천"
+   "area": "순천",
+   "rating": 4.4,
+   "ratingCount": 1061,
+   "ratingVotes": 535,
+   "ratingSource": "kakao",
+   "kakaoId": "25052480"
   },
   {
    "id": "splas-resom",
@@ -2587,7 +2819,12 @@
    "desc": "실내외 물놀이 시설과 온천을 함께 쓰는 리조트 워터파크. 겨울에도 실내에서 놀 수 있다.",
    "free": false,
    "pick": false,
-   "area": "예산"
+   "area": "예산",
+   "rating": 3.9,
+   "ratingCount": 1141,
+   "ratingVotes": 309,
+   "ratingSource": "kakao",
+   "kakaoId": "247665176"
   },
   {
    "id": "sealife-busan",
@@ -2642,7 +2879,12 @@
    "desc": "해운대 해수욕장 앞 대형 아쿠아리움. 실내 관람 후 바다 산책을 이어가기 좋다.",
    "free": false,
    "pick": true,
-   "area": "부산"
+   "area": "부산",
+   "rating": 3.7,
+   "ratingCount": 1154,
+   "ratingVotes": 160,
+   "ratingSource": "kakao",
+   "kakaoId": "7906241"
   },
   {
    "id": "agroland-taeshin",
@@ -2698,7 +2940,11 @@
    "desc": "젖소와 송아지를 보고 우유를 맛보는 목장 체험. 넓은 초지에서 뛰어놀기 좋다.",
    "free": false,
    "pick": false,
-   "area": "당진"
+   "area": "당진",
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "arte-museum-gangneung",
@@ -2754,7 +3000,12 @@
    "desc": "빛과 영상으로 채운 몰입형 미디어아트 전시관. 아이가 뛰어놀 수 있는 공간도 있다.",
    "free": false,
    "pick": false,
-   "area": "강릉"
+   "area": "강릉",
+   "rating": 3.9,
+   "ratingCount": 1598,
+   "ratingVotes": 287,
+   "ratingSource": "kakao",
+   "kakaoId": "2115731103"
   },
   {
    "id": "asan-insect",
@@ -2807,7 +3058,12 @@
    "desc": "곤충과 파충류를 직접 보는 생태 전시관. 아이 손으로 만져 보는 체험 프로그램이 있다.",
    "free": false,
    "pick": false,
-   "area": "아산"
+   "area": "아산",
+   "rating": 4.5,
+   "ratingCount": 85,
+   "ratingVotes": 20,
+   "ratingSource": "kakao",
+   "kakaoId": "18133029"
   },
   {
    "id": "garden-morning-calm",
@@ -2863,7 +3119,12 @@
    "desc": "축령산 자락에 다듬어진 정원. 계절마다 다른 꽃과 나무를 본다.",
    "free": false,
    "pick": false,
-   "area": "가평"
+   "area": "가평",
+   "rating": 4.2,
+   "ratingCount": 898,
+   "ratingVotes": 366,
+   "ratingSource": "kakao",
+   "kakaoId": "25855305"
   },
   {
    "id": "aqua-gwanggyo",
@@ -2918,7 +3179,12 @@
    "desc": "광교 호수공원 옆 대형 아쿠아리움. 실내라 비 오는 날 일정으로 좋다.",
    "free": false,
    "pick": false,
-   "area": "수원"
+   "area": "수원",
+   "rating": 4.1,
+   "ratingCount": 1242,
+   "ratingVotes": 123,
+   "ratingSource": "kakao",
+   "kakaoId": "1482138481"
   },
   {
    "id": "yeosu-aqua",
@@ -2973,7 +3239,12 @@
    "desc": "여수 엑스포 해양공원 안의 아쿠아리움. 바다 생물과 해양 체험을 함께 본다.",
    "free": false,
    "pick": false,
-   "area": "여수"
+   "area": "여수",
+   "rating": 3.4,
+   "ratingCount": 1370,
+   "ratingVotes": 238,
+   "ratingSource": "kakao",
+   "kakaoId": "18983757"
   },
   {
    "id": "aqua-ilsan",
@@ -3028,7 +3299,12 @@
    "desc": "일산 원마운트 안에 있는 아쿠아리움. 쇼핑몰과 붙어 있어 함께 움직이기 쉽다.",
    "free": false,
    "pick": false,
-   "area": "고양"
+   "area": "고양",
+   "rating": 4.0,
+   "ratingCount": 1301,
+   "ratingVotes": 168,
+   "ratingSource": "kakao",
+   "kakaoId": "23738256"
   },
   {
    "id": "aqua-jeju",
@@ -3083,7 +3359,12 @@
    "desc": "제주 동쪽 섭지코지 근처의 대형 아쿠아리움. 실내 관람으로 날씨를 피하기 좋다.",
    "free": false,
    "pick": true,
-   "area": "제주"
+   "area": "제주",
+   "rating": 4.3,
+   "ratingCount": 1804,
+   "ratingVotes": 427,
+   "ratingSource": "kakao",
+   "kakaoId": "23150855"
   },
   {
    "id": "anmyeondo-jurassic",
@@ -3136,7 +3417,12 @@
    "desc": "공룡 뼈와 모형을 가까이에서 보는 박물관. 실내 위주라 비 오는 날에도 아이와 돌기 좋다.",
    "free": false,
    "pick": true,
-   "area": "태안"
+   "area": "태안",
+   "rating": 4.2,
+   "ratingCount": 428,
+   "ratingVotes": 98,
+   "ratingSource": "kakao",
+   "kakaoId": "25044446"
   },
   {
    "id": "ansung-farmland",
@@ -3192,7 +3478,11 @@
    "desc": "넓은 초지에서 동물을 보고 승마와 트랙터 체험을 하는 목장형 공원.",
    "free": false,
    "pick": false,
-   "area": "안성"
+   "area": "안성",
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "alive-heart",
@@ -3248,7 +3538,12 @@
    "desc": "빛과 소리로 꾸민 미디어아트 전시관. 실내라 날씨와 상관없이 관람한다.",
    "free": false,
    "pick": false,
-   "area": "속초"
+   "area": "속초",
+   "rating": 3.7,
+   "ratingCount": 75,
+   "ratingVotes": 15,
+   "ratingSource": "kakao",
+   "kakaoId": "27351432"
   },
   {
    "id": "everland",
@@ -3304,7 +3599,12 @@
    "desc": "놀이기구와 동물원, 정원을 한 번에 도는 대형 테마파크. 유아용 놀이 구역이 따로 있다.",
    "free": false,
    "pick": true,
-   "area": "용인"
+   "area": "용인",
+   "rating": 4.4,
+   "ratingCount": 4345,
+   "ratingVotes": 1273,
+   "ratingSource": "kakao",
+   "kakaoId": "784414359"
   },
   {
    "id": "eco-land",
@@ -3360,7 +3660,11 @@
    "desc": "숲속을 달리는 증기기관차를 타고 정류장마다 내려 걷는 공간.",
    "free": false,
    "pick": false,
-   "area": "제주"
+   "area": "제주",
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "yeosu-cablecar",
@@ -3416,7 +3720,12 @@
    "desc": "바다 위를 건너는 케이블카. 여수 항구와 돌산대교를 한눈에 본다.",
    "free": false,
    "pick": true,
-   "area": "여수"
+   "area": "여수",
+   "rating": 4.1,
+   "ratingCount": 881,
+   "ratingVotes": 372,
+   "ratingSource": "kakao",
+   "kakaoId": "387675092"
   },
   {
    "id": "yedangho-monorail",
@@ -3472,7 +3781,12 @@
    "desc": "예당호 둘레를 낮게 달리는 모노레일. 앉아서 호수 풍경을 구경하기 좋다.",
    "free": false,
    "pick": false,
-   "area": "예산"
+   "area": "예산",
+   "rating": 4.1,
+   "ratingCount": 265,
+   "ratingVotes": 58,
+   "ratingSource": "kakao",
+   "kakaoId": "1452322091"
   },
   {
    "id": "yedangho-bridge",
@@ -3528,7 +3842,12 @@
    "desc": "예당호를 가로지르는 긴 출렁다리. 호수와 하늘이 한눈에 담긴다.",
    "free": true,
    "pick": false,
-   "area": "예산"
+   "area": "예산",
+   "rating": 4.7,
+   "ratingCount": 301,
+   "ratingVotes": 23,
+   "ratingSource": "kakao",
+   "kakaoId": "1783582956"
   },
   {
    "id": "eworld",
@@ -3584,7 +3903,12 @@
    "desc": "대구 시내 언덕 위 테마파크. 83타워 전망대에서 시내가 보인다.",
    "free": false,
    "pick": false,
-   "area": "대구"
+   "area": "대구",
+   "rating": 4.2,
+   "ratingCount": 460,
+   "ratingVotes": 281,
+   "ratingSource": "kakao",
+   "kakaoId": "10821532"
   },
   {
    "id": "imjingak-peace",
@@ -3611,7 +3935,12 @@
    "desc": "넓은 잔디와 바람개비가 있는 평화 공원. 자전거를 빌려 둘러보기 좋다.",
    "free": true,
    "pick": false,
-   "area": "파주"
+   "area": "파주",
+   "rating": 4.4,
+   "ratingCount": 240,
+   "ratingVotes": 121,
+   "ratingSource": "kakao",
+   "kakaoId": "27179264"
   },
   {
    "id": "jeonju-zoo",
@@ -3666,7 +3995,12 @@
    "desc": "전주 덕진공원 옆 동물원. 넓은 잔디와 산책로가 함께 있다.",
    "free": false,
    "pick": false,
-   "area": "전주"
+   "area": "전주",
+   "rating": 4.1,
+   "ratingCount": 1079,
+   "ratingVotes": 179,
+   "ratingSource": "kakao",
+   "kakaoId": "8536416"
   },
   {
    "id": "jeonju-hanok",
@@ -3693,7 +4027,12 @@
    "desc": "기와집 골목과 먹거리, 한복 체험이 모인 마을. 걸어서 구경하는 곳이다.",
    "free": true,
    "pick": false,
-   "area": "전주"
+   "area": "전주",
+   "rating": 3.9,
+   "ratingCount": 68,
+   "ratingVotes": 690,
+   "ratingSource": "kakao",
+   "kakaoId": "10731896"
   },
   {
    "id": "shinhwa-world",
@@ -3720,7 +4059,12 @@
    "desc": "호텔과 테마파크, 쇼핑몰이 한 단지에 모인 리조트. 실내외 놀이 시설이 있다.",
    "free": false,
    "pick": false,
-   "area": "서귀포"
+   "area": "서귀포",
+   "rating": 4.2,
+   "ratingCount": 387,
+   "ratingVotes": 26,
+   "ratingSource": "kakao",
+   "kakaoId": "1416818260"
   },
   {
    "id": "jijunghae-village",
@@ -3747,7 +4091,12 @@
    "desc": "파스텔 색 건물이 늘어선 마을. 사진 찍고 카페에 들르기 좋다.",
    "free": true,
    "pick": false,
-   "area": "아산"
+   "area": "아산",
+   "rating": 2.7,
+   "ratingCount": 148,
+   "ratingVotes": 102,
+   "ratingSource": "kakao",
+   "kakaoId": "22483970"
   },
   {
    "id": "chuncheon-animation",
@@ -3800,7 +4149,12 @@
    "desc": "애니메이션 원리와 캐릭터를 보는 박물관. 옆에 인형극장과 체험 공간이 있다.",
    "free": false,
    "pick": false,
-   "area": "춘천"
+   "area": "춘천",
+   "rating": 4.2,
+   "ratingCount": 573,
+   "ratingVotes": 57,
+   "ratingSource": "kakao",
+   "kakaoId": "8429539"
   },
   {
    "id": "camellia-hill",
@@ -3856,7 +4210,12 @@
    "desc": "동백꽃과 정원이 이어지는 수목원. 겨울부터 봄까지 꽃이 가장 많다.",
    "free": false,
    "pick": true,
-   "area": "서귀포"
+   "area": "서귀포",
+   "rating": 3.9,
+   "ratingCount": 1288,
+   "ratingVotes": 441,
+   "ratingSource": "kakao",
+   "kakaoId": "9461977"
   },
   {
    "id": "coex-aquarium",
@@ -3911,7 +4270,12 @@
    "desc": "코엑스 몰 안의 대형 아쿠아리움. 쇼핑·식사와 함께 묶기 좋다.",
    "free": false,
    "pick": false,
-   "area": "강남"
+   "area": "강남",
+   "rating": 4.0,
+   "ratingCount": 1122,
+   "ratingVotes": 177,
+   "ratingSource": "kakao",
+   "kakaoId": "12860036"
   },
   {
    "id": "first-garden",
@@ -3967,7 +4331,12 @@
    "desc": "넓은 정원과 테마 별장이 이어지는 가든. 계절마다 다른 꽃과 조형물을 본다.",
    "free": false,
    "pick": false,
-   "area": "파주"
+   "area": "파주",
+   "rating": 3.7,
+   "ratingCount": 726,
+   "ratingVotes": 175,
+   "ratingSource": "kakao",
+   "kakaoId": "560886206"
   },
   {
    "id": "korean-folk-village",
@@ -4023,7 +4392,12 @@
    "desc": "옛 마을과 생활상을 복원한 민속 테마 공간. 전통 놀이와 공연을 함께 본다.",
    "free": false,
    "pick": true,
-   "area": "용인"
+   "area": "용인",
+   "rating": 3.9,
+   "ratingCount": 2247,
+   "ratingVotes": 493,
+   "ratingSource": "kakao",
+   "kakaoId": "8135083"
   },
   {
    "id": "jobworld",
@@ -4075,7 +4449,11 @@
    "desc": "아이가 직업을 골라 직접 해 보는 실내 체험관. 초등 저학년에게 맞는 프로그램이 많다.",
    "free": false,
    "pick": false,
-   "area": "성남"
+   "area": "성남",
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "hanbat-arboretum",
@@ -4128,7 +4506,12 @@
    "desc": "정부청사 옆에 조성된 도심 수목원. 넓은 잔디와 숲길이 이어진다.",
    "free": true,
    "pick": false,
-   "area": "대전"
+   "area": "대전",
+   "rating": 4.7,
+   "ratingCount": 732,
+   "ratingVotes": 288,
+   "ratingSource": "kakao",
+   "kakaoId": "8130712"
   }
  ]
 }

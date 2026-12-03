@@ -49,8 +49,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.5,
-   "ratingCount": 86
+   "rating": 3.9,
+   "ratingCount": 38,
+   "ratingVotes": 8,
+   "ratingSource": "kakao",
+   "kakaoId": "12121939"
   },
   {
    "id": "성안꼴닭",
@@ -103,8 +106,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 13
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "3번출구",
@@ -136,8 +141,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 116
+   "rating": 4.4,
+   "ratingCount": 222,
+   "ratingVotes": 5,
+   "ratingSource": "kakao",
+   "kakaoId": "133619226"
   },
   {
    "id": "cafe-gonggi",
@@ -189,8 +197,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.8,
-   "ratingCount": 48
+   "rating": 4.7,
+   "ratingCount": 135,
+   "ratingVotes": 29,
+   "ratingSource": "kakao",
+   "kakaoId": "710942765"
   },
   {
    "id": "떡마마-청주율량점",
@@ -242,8 +253,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 167
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "안동국밥",
@@ -297,8 +310,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.0,
-   "ratingCount": 216
+   "rating": 4.1,
+   "ratingCount": 9,
+   "ratingVotes": 9,
+   "ratingSource": "kakao",
+   "kakaoId": "722464582"
   },
   {
    "id": "루프5",
@@ -349,8 +365,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.6,
-   "ratingCount": 30
+   "rating": 4.8,
+   "ratingCount": 60,
+   "ratingVotes": 5,
+   "ratingSource": "kakao",
+   "kakaoId": "1688346667"
   },
   {
    "id": "두꺼비식당",
@@ -403,7 +422,10 @@
    "free": false,
    "pick": false,
    "rating": 4.3,
-   "ratingCount": 288
+   "ratingCount": 76,
+   "ratingVotes": 25,
+   "ratingSource": "kakao",
+   "kakaoId": "15926730"
   },
   {
    "id": "신림춘천집-청주지웰시티점",
@@ -455,8 +477,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 209
+   "rating": 4.9,
+   "ratingCount": 580,
+   "ratingVotes": 302,
+   "ratingSource": "kakao",
+   "kakaoId": "1453954942"
   },
   {
    "id": "편편집-청주복대점",
@@ -509,8 +534,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.8,
-   "ratingCount": 45
+   "rating": 3.8,
+   "ratingCount": 696,
+   "ratingVotes": 11,
+   "ratingSource": "kakao",
+   "kakaoId": "1566192591"
   },
   {
    "id": "창심관-지웰시티점",
@@ -563,8 +591,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.9,
-   "ratingCount": 32
+   "rating": 4.5,
+   "ratingCount": 1492,
+   "ratingVotes": 31,
+   "ratingSource": "kakao",
+   "kakaoId": "1502463332"
   },
   {
    "id": "목구멍-청주점",
@@ -617,8 +648,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.4,
-   "ratingCount": 82
+   "rating": 4.0,
+   "ratingCount": 106,
+   "ratingVotes": 24,
+   "ratingSource": "kakao",
+   "kakaoId": "378639325"
   },
   {
    "id": "먹성집-복대점",
@@ -669,8 +703,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.6,
-   "ratingCount": 14
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "episode",
@@ -723,8 +759,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.6,
-   "ratingCount": 19
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "쭈미쭈미",
@@ -777,8 +815,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.2,
-   "ratingCount": 415
+   "rating": 3.3,
+   "ratingCount": 107,
+   "ratingVotes": 31,
+   "ratingSource": "kakao",
+   "kakaoId": "1627226889"
   },
   {
    "id": "outro-coffee",
@@ -828,8 +869,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.4,
-   "ratingCount": 205
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "부엉이곳간",
@@ -877,8 +920,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 38
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "산남동트럭",
@@ -931,8 +976,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.9,
-   "ratingCount": 69
+   "rating": 4.8,
+   "ratingCount": 38,
+   "ratingVotes": 4,
+   "ratingSource": "kakao",
+   "kakaoId": "755702785"
   },
   {
    "id": "오성당",
@@ -982,8 +1030,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.1,
-   "ratingCount": 414
+   "rating": 3.3,
+   "ratingCount": 236,
+   "ratingVotes": 78,
+   "ratingSource": "kakao",
+   "kakaoId": "23741729"
   },
   {
    "id": "브루클린바이브-청주-가경점",
@@ -1035,8 +1086,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.6,
-   "ratingCount": 86
+   "rating": 3.9,
+   "ratingCount": 124,
+   "ratingVotes": 22,
+   "ratingSource": "kakao",
+   "kakaoId": "2056053347"
   },
   {
    "id": "더하고부대찌개가경점",
@@ -1089,8 +1143,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.7,
-   "ratingCount": 34
+   "rating": 4.8,
+   "ratingCount": 622,
+   "ratingVotes": 8,
+   "ratingSource": "kakao",
+   "kakaoId": "787406372"
   },
   {
    "id": "소주신랑보쌈부인-충북대점",
@@ -1139,8 +1196,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.5,
-   "ratingCount": 214
+   "rating": 4.7,
+   "ratingCount": 21,
+   "ratingVotes": 35,
+   "ratingSource": "kakao",
+   "kakaoId": "1602883935"
   },
   {
    "id": "투썸플레이스-충북대중문점",
@@ -1193,8 +1253,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 63
+   "rating": 2.1,
+   "ratingCount": 20,
+   "ratingVotes": 19,
+   "ratingSource": "kakao",
+   "kakaoId": "21302296"
   },
   {
    "id": "백운식당",
@@ -1242,8 +1305,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.4,
-   "ratingCount": 110
+   "rating": 5.0,
+   "ratingCount": 45,
+   "ratingVotes": 9,
+   "ratingSource": "kakao",
+   "kakaoId": "22249051"
   },
   {
    "id": "오니아이요",
@@ -1292,8 +1358,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.8,
-   "ratingCount": 38
+   "rating": 4.6,
+   "ratingCount": 340,
+   "ratingVotes": 34,
+   "ratingSource": "kakao",
+   "kakaoId": "1650756725"
   },
   {
    "id": "their-there-cafe",
@@ -1346,8 +1415,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 351
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "caphe-cozy",
@@ -1399,8 +1470,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.4,
-   "ratingCount": 154
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "대명도리탕",
@@ -1453,8 +1526,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.1,
-   "ratingCount": 607
+   "rating": 3.8,
+   "ratingCount": 125,
+   "ratingVotes": 35,
+   "ratingSource": "kakao",
+   "kakaoId": "16386830"
   },
   {
    "id": "숯토리-청주봉명점",
@@ -1504,8 +1580,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 55
+   "rating": 3.0,
+   "ratingCount": 97,
+   "ratingVotes": 2,
+   "ratingSource": "kakao",
+   "kakaoId": "1280758626"
   },
   {
    "id": "육거리소문난만두",
@@ -1558,7 +1637,10 @@
    "free": false,
    "pick": false,
    "rating": 4.8,
-   "ratingCount": 510
+   "ratingCount": 626,
+   "ratingVotes": 592,
+   "ratingSource": "kakao",
+   "kakaoId": "367735226"
   },
   {
    "id": "fullmoon",
@@ -1611,8 +1693,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.1,
-   "ratingCount": 876
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "오지-ohji",
@@ -1665,8 +1749,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 528
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "봉용불고기",
@@ -1718,8 +1804,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.0,
-   "ratingCount": 1650
+   "rating": 3.2,
+   "ratingCount": 1323,
+   "ratingVotes": 259,
+   "ratingSource": "kakao",
+   "kakaoId": "16507806"
   },
   {
    "id": "남주동해장국",
@@ -1769,8 +1858,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 441
+   "rating": 3.8,
+   "ratingCount": 104,
+   "ratingVotes": 45,
+   "ratingSource": "kakao",
+   "kakaoId": "8849442"
   },
   {
    "id": "우미솥-청주제일국밥",
@@ -1824,7 +1916,10 @@
    "free": false,
    "pick": false,
    "rating": 4.5,
-   "ratingCount": 71
+   "ratingCount": 641,
+   "ratingVotes": 23,
+   "ratingSource": "kakao",
+   "kakaoId": "2121044289"
   },
   {
    "id": "포차중문-충북대점",
@@ -1879,7 +1974,10 @@
    "free": false,
    "pick": false,
    "rating": 5.0,
-   "ratingCount": 1
+   "ratingCount": 25,
+   "ratingVotes": 2,
+   "ratingSource": "kakao",
+   "kakaoId": "1879458493"
   },
   {
    "id": "딜라이트",
@@ -1932,8 +2030,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.2,
-   "ratingCount": 38
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "엔트라포레",
@@ -1986,8 +2086,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 188
+   "rating": 3.5,
+   "ratingCount": 804,
+   "ratingVotes": 35,
+   "ratingSource": "kakao",
+   "kakaoId": "1895695810"
   },
   {
    "id": "더블루체어라운지",
@@ -2039,8 +2142,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.4,
-   "ratingCount": 373
+   "rating": 3.3,
+   "ratingCount": 146,
+   "ratingVotes": 39,
+   "ratingSource": "kakao",
+   "kakaoId": "540300865"
   },
   {
    "id": "벽돌곱창-지웰복대점",
@@ -2094,8 +2200,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.6,
-   "ratingCount": 10
+   "rating": 5.0,
+   "ratingCount": 145,
+   "ratingVotes": 4,
+   "ratingSource": "kakao",
+   "kakaoId": "2044945428"
   },
   {
    "id": "한뜰닭발통닭",
@@ -2145,8 +2254,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.1,
-   "ratingCount": 234
+   "rating": 2.8,
+   "ratingCount": 82,
+   "ratingVotes": 12,
+   "ratingSource": "kakao",
+   "kakaoId": "23301168"
   },
   {
    "id": "삼학도수산",
@@ -2198,8 +2310,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.0,
-   "ratingCount": 441
+   "rating": 2.0,
+   "ratingCount": 100,
+   "ratingVotes": 43,
+   "ratingSource": "kakao",
+   "kakaoId": "11142072"
   },
   {
    "id": "원산냉면",
@@ -2249,8 +2364,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.1,
-   "ratingCount": 971
+   "rating": 3.6,
+   "ratingCount": 233,
+   "ratingVotes": 54,
+   "ratingSource": "kakao",
+   "kakaoId": "17068803"
   },
   {
    "id": "상무초밥-청주점",
@@ -2302,8 +2420,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 443
+   "rating": 3.9,
+   "ratingCount": 707,
+   "ratingVotes": 77,
+   "ratingSource": "kakao",
+   "kakaoId": "501141860"
   },
   {
    "id": "멕시칸양념치킨-우암체인점",
@@ -2356,8 +2477,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.4,
-   "ratingCount": 89
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "apm-떡볶이",
@@ -2409,8 +2532,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.8,
-   "ratingCount": 538
+   "rating": 2.1,
+   "ratingCount": 191,
+   "ratingVotes": 109,
+   "ratingSource": "kakao",
+   "kakaoId": "21346744"
   },
   {
    "id": "마중-마중가는길",
@@ -2463,8 +2589,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.1,
-   "ratingCount": 970
+   "rating": 3.9,
+   "ratingCount": 138,
+   "ratingVotes": 78,
+   "ratingSource": "kakao",
+   "kakaoId": "19454704"
   },
   {
    "id": "chungbuk-national-university-hospital",
@@ -2511,8 +2640,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.5,
-   "ratingCount": 131
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "cheongju-medical-center",
@@ -2559,8 +2690,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.9,
-   "ratingCount": 66
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "청주성모병원",
@@ -2609,8 +2742,11 @@
    "emergency": true,
    "free": false,
    "pick": false,
-   "rating": 3.3,
-   "ratingCount": 83
+   "rating": 2.1,
+   "ratingCount": 60,
+   "ratingVotes": 59,
+   "ratingSource": "kakao",
+   "kakaoId": "8094299"
   },
   {
    "id": "효성병원",
@@ -2659,8 +2795,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.0,
-   "ratingCount": 65
+   "rating": 1.5,
+   "ratingCount": 84,
+   "ratingVotes": 72,
+   "ratingSource": "kakao",
+   "kakaoId": "8183092"
   },
   {
    "id": "hana-general-hopsital",
@@ -2684,8 +2823,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.1,
-   "ratingCount": 59
+   "rating": 1.5,
+   "ratingCount": 25,
+   "ratingVotes": 90,
+   "ratingSource": "kakao",
+   "kakaoId": "10853032"
   },
   {
    "id": "cheongju-hanguk-hospital",
@@ -2734,8 +2876,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.6,
-   "ratingCount": 105
+   "rating": 2.2,
+   "ratingCount": 9,
+   "ratingVotes": 59,
+   "ratingSource": "kakao",
+   "kakaoId": "21451268"
   },
   {
    "id": "김숙자-소아-청소년병원",
@@ -2788,8 +2933,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.6,
-   "ratingCount": 16
+   "rating": 2.4,
+   "ratingCount": 23,
+   "ratingVotes": 29,
+   "ratingSource": "kakao",
+   "kakaoId": "8236632"
   },
   {
    "id": "키즈웰소아청소년과의원",
@@ -2839,8 +2987,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.5,
-   "ratingCount": 11
+   "rating": 3.2,
+   "ratingCount": 4,
+   "ratingVotes": 11,
+   "ratingSource": "kakao",
+   "kakaoId": "27261152"
   },
   {
    "id": "조엘소아청소년과의원",
@@ -2893,8 +3044,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.6,
-   "ratingCount": 8
+   "rating": 2.5,
+   "ratingCount": 3,
+   "ratingVotes": 18,
+   "ratingSource": "kakao",
+   "kakaoId": "10072193"
   },
   {
    "id": "이규영소아청소년과의원",
@@ -2944,7 +3098,10 @@
    "free": false,
    "pick": false,
    "rating": 5.0,
-   "ratingCount": 2
+   "ratingCount": 17,
+   "ratingVotes": 6,
+   "ratingSource": "kakao",
+   "kakaoId": "9917452"
   },
   {
    "id": "아이튼튼소아청소년과의원",
@@ -2993,8 +3150,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 1
+   "rating": 3.4,
+   "ratingCount": 5,
+   "ratingVotes": 5,
+   "ratingSource": "kakao",
+   "kakaoId": "791599059"
   },
   {
    "id": "이솜이비인후과",
@@ -3041,8 +3201,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.7,
-   "ratingCount": 49
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "두리이비인후과의원",
@@ -3091,8 +3253,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.8,
-   "ratingCount": 20
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "코아-이비인후과의원",
@@ -3141,8 +3305,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.1,
-   "ratingCount": 17
+   "rating": 2.9,
+   "ratingCount": 4,
+   "ratingVotes": 54,
+   "ratingSource": "kakao",
+   "kakaoId": "149972224"
   },
   {
    "id": "본이비인후과의원",
@@ -3188,8 +3355,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.0,
-   "ratingCount": 11
+   "rating": 3.0,
+   "ratingCount": 12,
+   "ratingVotes": 12,
+   "ratingSource": "kakao",
+   "kakaoId": "10382749"
   },
   {
    "id": "청주웰치과의원",
@@ -3243,8 +3413,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 37
+   "rating": 4.4,
+   "ratingCount": 785,
+   "ratingVotes": 30,
+   "ratingSource": "kakao",
+   "kakaoId": "558930570"
   },
   {
    "id": "서울탑플란트치과-청주점",
@@ -3295,8 +3468,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 30
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "오라클피부과의원-청주북문로점",
@@ -3346,8 +3521,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.2,
-   "ratingCount": 27
+   "rating": 2.2,
+   "ratingCount": 37,
+   "ratingVotes": 34,
+   "ratingSource": "kakao",
+   "kakaoId": "14867105"
   },
   {
    "id": "휴먼피부과의원",
@@ -3396,8 +3574,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.2,
-   "ratingCount": 21
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "리라클의원-청주",
@@ -3446,8 +3626,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 8
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "청주현대병원",
@@ -3471,8 +3653,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 2.4,
-   "ratingCount": 30
+   "rating": 2.3,
+   "ratingCount": 8,
+   "ratingVotes": 31,
+   "ratingSource": "kakao",
+   "kakaoId": "10922059"
   },
   {
    "id": "큰사랑약국",
@@ -3497,8 +3682,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.2,
-   "ratingCount": 25
+   "rating": 2.5,
+   "ratingCount": 1,
+   "ratingVotes": 20,
+   "ratingSource": "kakao",
+   "kakaoId": "8560922"
   },
   {
    "id": "신청주약국",
@@ -3523,8 +3711,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.7,
-   "ratingCount": 3
+   "rating": 1.0,
+   "ratingCount": 1,
+   "ratingVotes": 1,
+   "ratingSource": "kakao",
+   "kakaoId": "13536679"
   },
   {
    "id": "신세계약국",
@@ -3578,7 +3769,10 @@
    "free": false,
    "pick": false,
    "rating": 5.0,
-   "ratingCount": 1
+   "ratingCount": 4,
+   "ratingVotes": 4,
+   "ratingSource": "kakao",
+   "kakaoId": "10526074"
   },
   {
    "id": "따뜻한약국",
@@ -3633,7 +3827,10 @@
    "free": false,
    "pick": false,
    "rating": 5.0,
-   "ratingCount": 1
+   "ratingCount": 7,
+   "ratingVotes": 1,
+   "ratingSource": "kakao",
+   "kakaoId": "1937973879"
   },
   {
    "id": "오송이화약국",
@@ -3686,7 +3883,11 @@
    "desc": "충북 청주시 흥덕구 오송읍 오송생명로 168 101 · 평일 09:00~23:00, 주말 09:00~18:00·10:00~18:00 · 전화 043-235-2977",
    "emergency": false,
    "free": false,
-   "pick": false
+   "pick": false,
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "이마트-청주점",
@@ -3738,8 +3939,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.9,
-   "ratingCount": 2971
+   "rating": 3.5,
+   "ratingCount": 145,
+   "ratingVotes": 76,
+   "ratingSource": "kakao",
+   "kakaoId": "8046656"
   },
   {
    "id": "홈플러스-청주점",
@@ -3792,7 +3996,10 @@
    "free": false,
    "pick": false,
    "rating": 4.2,
-   "ratingCount": 160
+   "ratingCount": 23,
+   "ratingVotes": 52,
+   "ratingSource": "kakao",
+   "kakaoId": "10971477"
   },
   {
    "id": "롯데마트-청주점",
@@ -3845,7 +4052,10 @@
    "free": false,
    "pick": false,
    "rating": 4.0,
-   "ratingCount": 1088
+   "ratingCount": 24,
+   "ratingVotes": 29,
+   "ratingSource": "kakao",
+   "kakaoId": "21354199"
   },
   {
    "id": "현대백화점-충청점",
@@ -3894,8 +4104,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 5.0,
-   "ratingCount": 1
+   "rating": 4.1,
+   "ratingCount": 858,
+   "ratingVotes": 91,
+   "ratingSource": "kakao",
+   "kakaoId": "17912136"
   },
   {
    "id": "청주하나로클럽",
@@ -3947,8 +4160,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.2,
-   "ratingCount": 1412
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "하나로마트",
@@ -4001,8 +4216,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.2,
-   "ratingCount": 208
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "육거리종합시장",
@@ -4055,8 +4272,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 2737
+   "rating": 3.5,
+   "ratingCount": 159,
+   "ratingVotes": 59,
+   "ratingSource": "kakao",
+   "kakaoId": "1023738391"
   },
   {
    "id": "가경터미널시장",
@@ -4108,8 +4328,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.1,
-   "ratingCount": 1019
+   "rating": 3.7,
+   "ratingCount": 16,
+   "ratingVotes": 20,
+   "ratingSource": "kakao",
+   "kakaoId": "18525195"
   },
   {
    "id": "청주시청",
@@ -4156,8 +4379,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.3,
-   "ratingCount": 46
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "상당구청",
@@ -4205,8 +4430,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.5,
-   "ratingCount": 14
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "서원구청",
@@ -4253,8 +4480,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.4,
-   "ratingCount": 17
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "흥덕구청",
@@ -4302,8 +4531,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.2,
-   "ratingCount": 13
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "청원구청",
@@ -4350,8 +4581,10 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.0,
-   "ratingCount": 9
+   "rating": null,
+   "ratingCount": null,
+   "ratingVotes": null,
+   "ratingSource": null
   },
   {
    "id": "청주시립도서관",
@@ -4400,8 +4633,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 4.5,
-   "ratingCount": 80
+   "rating": 4.0,
+   "ratingCount": 164,
+   "ratingVotes": 17,
+   "ratingSource": "kakao",
+   "kakaoId": "9968539"
   },
   {
    "id": "오송역",
@@ -4425,8 +4661,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 2.1,
-   "ratingCount": 146
+   "rating": 1.6,
+   "ratingCount": 17,
+   "ratingVotes": 782,
+   "ratingSource": "kakao",
+   "kakaoId": "9265313"
   },
   {
    "id": "청주고속버스터미널",
@@ -4449,8 +4688,11 @@
    "emergency": false,
    "free": false,
    "pick": false,
-   "rating": 3.8,
-   "ratingCount": 68
+   "rating": 3.2,
+   "ratingCount": 94,
+   "ratingVotes": 42,
+   "ratingSource": "kakao",
+   "kakaoId": "1229439658"
   },
   {
    "id": "25si-haejangguk",
@@ -4503,7 +4745,12 @@
    "desc": "아침 6시부터 자정까지 여는 해장국집. 분평동 1순환로변.",
    "emergency": false,
    "free": false,
-   "pick": true
+   "pick": true,
+   "rating": 2.5,
+   "ratingCount": 3,
+   "ratingVotes": 6,
+   "ratingSource": "kakao",
+   "kakaoId": "16387374"
   }
  ]
 }
