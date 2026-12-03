@@ -365,24 +365,25 @@ def build():
         hol = r["cat"] == "pharmacy" and holiday_pharmacy(r["panel"])
 
         tags = [r["sub"]]
-        if r["cat"] == "medical" and r["sub"] != "한약국":
-            tags.append("병의원")
-        if r["cat"] == "pharmacy":
-            tags.append("약국")
-        if dong:
-            tags.append(dong)
+        # 카드에는 앞 3개 태그만 보이므로 눈에 띄어야 하는 표시를 앞에 둔다
         if er:
             tags.append("응급실")
         if always:
             tags.append("24시간")
-        if hours and sat or hours and sun:
-            tags.append("주말진료")
         if night:
             tags.append("야간진료")
-        if hours and not sat and not sun:
-            tags.append("주말휴무")
         if hol:
             tags.append("공휴일약국")
+        if hours and (sat or sun):
+            tags.append("주말진료")
+        if hours and not sat and not sun:
+            tags.append("주말휴무")
+        if dong:
+            tags.append(dong)
+        if r["cat"] == "medical":
+            tags.append("병의원")
+        else:
+            tags.append("약국")
         seen_t, uniq = set(), []
         for t in tags:
             if t and t not in seen_t:
