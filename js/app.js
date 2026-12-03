@@ -462,7 +462,7 @@
 
   function newsCard(n) {
     const [yy, mm, dd] = String(n.date).split('-');
-    const chipTop = n.chip && n.chip.top ? n.chip.top : (yy === kstYear() ? `${mm}월` : `${yy}년`);
+    const chipTop = n.chip && n.chip.top ? n.chip.top : (yy === kstYear() ? `${mm}월` : `${yy}.${mm}`);
     const chipMain = n.chip && n.chip.main ? n.chip.main : dd;
     const dev = n.dev
       ? `<span class="news-dev ${esc(n.dev)}">${n.dev === 'confirmed' ? '🏗 개발 확정' : '🕒 개발 예정·추진'}</span>`
