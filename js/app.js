@@ -237,6 +237,7 @@
     state.favOnly = params.get('fav') === '1';
     state.late = params.get('late') === '1';
     if (params.has('q')) state.q = params.get('q');
+    else if (nextTab === 'life') state.q = '';
     resetLimit();
     render();
     window.scrollTo({ top: 0, behavior: 'auto' });
