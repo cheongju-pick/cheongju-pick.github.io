@@ -316,7 +316,9 @@
     const nav = naviLinks(p);
     const mobile = isMobileDevice();
     const tmap = nav.tmap
-      ? `<a class="navi-btn navi-tmap${mobile ? '' : ' is-pc'}" href="${esc(nav.tmap)}" data-action="tmap" data-name="${esc(p.name)}"${mobile ? '' : ' aria-disabled="true"'}>${naviMark('T')}티맵${mobile ? '' : '<small>모바일 전용</small>'}</a>`
+      ? (mobile
+        ? `<a class="navi-btn navi-tmap" href="${esc(nav.tmap)}" data-action="tmap" data-name="${esc(p.name)}" title="티맵 앱으로 길찾기">${naviMark('T')}티맵</a>`
+        : `<button class="navi-btn navi-tmap is-pc" type="button" data-action="tmap" data-name="${esc(p.name)}" title="티맵은 스마트폰 앱에서만 열립니다">${naviMark('T')}티맵<small>모바일 전용</small></button>`)
       : `<span class="navi-btn navi-tmap is-pc" aria-disabled="true">${naviMark('T')}티맵<small>좌표 없음</small></span>`;
     return `<div class="sheet-block sheet-navi">
         <h3>🚗 길찾기</h3>
