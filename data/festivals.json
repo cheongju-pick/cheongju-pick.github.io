@@ -241,7 +241,7 @@
    "desc": "성남 복정동 산책로와 분수광장을 빛 조형물·포토존으로 꾸미는 겨울 빛축제. 분수광장에 12m 대형 트리가 선다.",
    "link": "https://spotts.kr/f/local-2026-bokjeong-light-festival",
    "linkLabel": "안내 페이지",
-   "mapQuery": "복정동 분수광장"
+   "mapQuery": "성남 복정동"
   },
   {
    "id": "gb-gumi",
@@ -666,7 +666,7 @@
    "desc": "삼성역 무역센터 일대에서 펼쳐지는 미디어아트·빛 전시. 강남의 겨울 밤을 미디어 콘텐츠로 채운다.",
    "link": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=1a902161-320a-4f24-9c9a-80fe5f46c340",
    "linkLabel": "관광공사 안내",
-   "mapQuery": "삼성역 무역센터"
+   "mapQuery": "삼성역"
   },
   {
    "id": "busan-gwangbok",
@@ -1159,7 +1159,7 @@
    "desc": "월아산 숲속의 진주에서 12월 12~13일 열리는 겨울 축제. 크리스마스 테마 체험과 문화공연, 새해맞이 프로그램이 마련된다.",
    "link": "https://gyeongnamzine.com/11627",
    "linkLabel": "경남 12월 축제지도",
-   "mapQuery": "월아산 숲속의 진주"
+   "mapQuery": "월아산"
   },
   {
    "id": "jeju-santa",
@@ -1193,7 +1193,7 @@
    "desc": "진안 마이농촌테마공원에서 12월 12~13일 열리는 겨울 축제. 동화를 주제로 한 체험과 공연이 운영된다.",
    "link": "https://www.jbct.or.kr/portal/site/menu/MENU_000000000000374",
    "linkLabel": "전북문화포털 안내",
-   "mapQuery": "마이농촌테마공원"
+   "mapQuery": "진안 마령면"
   },
   {
    "id": "gg-suwon-tree",
@@ -1363,7 +1363,7 @@
    "desc": "남해 이동면에서 열리는 보물초 시금치축제. 8m 보물초 김밥 만들기와 시금치 맛장터, 낭만콘서트가 운영된다.",
    "link": "https://gyeongnamzine.com/11627",
    "linkLabel": "경남 12월 축제지도",
-   "mapQuery": "동남해농협 농산물집하장"
+   "mapQuery": "남해 이동면"
   },
   {
    "id": "jb-iksan-xmas",
