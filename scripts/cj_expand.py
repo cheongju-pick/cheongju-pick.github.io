@@ -477,29 +477,48 @@ def parse_hours(oh):
     return {d: per[d] for d in DAYS}, False, note
 
 
+DAYKR = {"mon": "월", "tue": "화", "wed": "수", "thu": "목", "fri": "금", "sat": "토", "sun": "일"}
+
+
 def hours_text(h, always):
     if always:
         return "24시간"
     if not h:
         return ""
-    wd = [h[d] for d in ["mon", "tue", "wed", "thu", "fri"] if h[d]]
-    we = [h[d] for d in ["sat", "sun"] if h[d]]
 
     def rng(v):
         return f"{v[0]}~{v[1]}"
-    if not wd and not we:
+    opened = [d for d in DAYS if h[d]]
+    closed = [d for d in DAYS if not h[d]]
+    if not opened:
         return "휴무"
-    if wd and we and set(map(tuple, wd)) == set(map(tuple, we)):
-        return "매일 " + rng(wd[0])
+    uniq = {rng(h[d]) for d in opened}
+    if len(uniq) == 1:
+        r = rng(h[opened[0]])
+        if not closed:
+            return "매일 " + r
+        if set(closed) <= {"sat", "sun"}:
+            return f"평일 {r}, 주말 휴무"
+        if closed == ["sun"]:
+            return f"월~토 {r}"
+        if closed == ["sat"]:
+            return f"일요일 제외 {r}"
+        names = "·".join(DAYKR[d] for d in closed)
+        if len(closed) <= 2:
+            return f"{r} · {names} 휴무"
+        return f"{r} · {names} 휴무"
+    wd = {rng(h[d]) for d in ["mon", "tue", "wed", "thu", "fri"] if h[d]}
+    we = {rng(h[d]) for d in ["sat", "sun"] if h[d]}
     parts = []
     if wd:
-        u = {rng(x) for x in wd}
-        parts.append(("평일 " + rng(wd[0])) if len(u) == 1 else "평일 " + "·".join(sorted(u)))
+        parts.append(("평일 " + sorted(wd)[0]) if len(wd) == 1 else "평일 " + "·".join(sorted(wd)))
     if we:
-        u = {rng(x) for x in we}
-        parts.append(("주말 " + rng(we[0])) if len(u) == 1 else "주말 " + "·".join(sorted(u)))
-    else:
+        parts.append(("주말 " + sorted(we)[0]) if len(we) == 1 else "주말 " + "·".join(sorted(we)))
+    elif closed:
         parts.append("주말 휴무")
+    if any(d not in ("sat", "sun") for d in closed) and len(closed) <= 2:
+        names = "·".join(DAYKR[d] for d in closed)
+        parts.append(f"{names} 휴무")
     return ", ".join(parts)
 
 

@@ -806,7 +806,7 @@
     const parts = [];
     if (state.region !== 'all') parts.push(REGION[state.region]);
     if (state.cat !== 'all' && state.cat !== 'outing') parts.push(CAT[state.cat].label.split('·')[0]);
-    return ('청주 ' + parts.join(' ')).trim() || '청주 맛집';
+    return parts.length ? ('청주 ' + parts.join(' ')).trim() : '청주 맛집';
   }
   function findMoreBlock() {
     if (state.cat === 'outing') return '';
