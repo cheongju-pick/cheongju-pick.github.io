@@ -583,7 +583,7 @@
     return `${a[0]}.${md(a)} ~ ${b[0] !== a[0] ? b[0] + '.' : ''}${md(b)}`;
   }
   function festMap(f) {
-    const q = encodeURIComponent([f.name, f.place, f.addr].filter(Boolean).join(' '));
+    const q = encodeURIComponent((f.mapQuery || f.addr || f.place || '').trim());
     return { kakao: `https://map.kakao.com/?q=${q}`, naver: `https://map.naver.com/p/search/${q}` };
   }
   function festOrder(f) {

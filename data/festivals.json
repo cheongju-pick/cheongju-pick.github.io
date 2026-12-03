@@ -20,7 +20,8 @@
       "desc": "'포근한 빛의 정원'을 주제로 30여 팀 공연, 성탄 마켓 75부스와 푸드트럭 15대, 회전목마와 포토존이 열립니다. 수익금은 전액 충북공동모금회에 기부됩니다.",
       "link": "https://cjxmas.kr/",
       "linkLabel": "축제 공식 홈페이지",
-      "source": "청주교구·가톨릭경제인회 공지"
+      "source": "청주교구·가톨릭경제인회 공지",
+      "mapQuery": "천주교 청주교구청"
     },
     {
       "id": "fest-jecheon-winter",
@@ -37,7 +38,8 @@
       "desc": "의림지 얼음썰매와 전통 겨울놀이, 예술의전당 겨울 테마 경관과 공연, 원도심 거리공연·빛 경관이 이어집니다. '약속된 눈', 겨울왕국 보물찾기 같은 체험과 제3회 제천빨간오뎅축제도 함께합니다.",
       "link": "https://www.jecheon.go.kr/ysd/selectBbsNttView.do?bbsNo=107&key=420&nttNo=406854",
       "linkLabel": "제천시 축제 안내",
-      "source": "제천시 공지(2026-11-25)"
+      "source": "제천시 공지(2026-11-25)",
+      "mapQuery": "제천 의림지"
     },
     {
       "id": "fest-yeongdong-gam",
@@ -54,7 +56,8 @@
       "desc": "영동곶감의 달콤함을 주제로 곶감 장터와 시식, 체험 프로그램이 열립니다. 2027년 세부 프로그램과 요금은 아직 공고 전입니다.",
       "link": "https://www.yeongdong.go.kr/",
       "linkLabel": "영동군 누리집",
-      "source": "충남일보 보도(2026-10-13)"
+      "source": "충남일보 보도(2026-10-13)",
+      "mapQuery": "영동군청"
     },
     {
       "id": "fest-seoul-lantern",
@@ -71,7 +74,8 @@
       "desc": "'서울의 낭만: 빛의 교향곡'을 주제로 한지 등과 미디어아트, 포켓몬·쿠키런 캐릭터 빛 조형물이 청계천을 따라 이어집니다. 18회째를 맞는 서울 대표 겨울 빛 축제입니다.",
       "link": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=983",
       "linkLabel": "서울시 축제 안내",
-      "source": "서울시·펀서울 공식 안내"
+      "source": "서울시·펀서울 공식 안내",
+      "mapQuery": "청계광장"
     },
     {
       "id": "fest-gwanghwamun-market",
@@ -88,7 +92,8 @@
       "desc": "'시간이 멈춘 산타마을'을 주제로 대형 트리와 마켓 빌리지, 크리스마스 소품과 먹거리, 해외 협업 부스와 포토존이 들어섭니다. 입장은 무료입니다.",
       "link": "https://winterfestival.co.kr/",
       "linkLabel": "서울윈터페스티벌 공식",
-      "source": "서울시 2026 서울윈터페스티벌 안내"
+      "source": "서울시 2026 서울윈터페스티벌 안내",
+      "mapQuery": "광화문광장"
     },
     {
       "id": "fest-seoul-light",
@@ -105,7 +110,8 @@
       "desc": "광화문광장 일대 건물 외벽을 스크린으로 쓰는 미디어파사드와 빛 전시가 펼쳐집니다. 일반 운영일에는 저녁 6시부터 30분 간격으로 상영합니다.",
       "link": "https://winterfestival.co.kr/",
       "linkLabel": "서울윈터페스티벌 공식",
-      "source": "서울시 2026 서울윈터페스티벌 안내"
+      "source": "서울시 2026 서울윈터페스티벌 안내",
+      "mapQuery": "광화문광장"
     },
     {
       "id": "fest-seoul-skate",
@@ -122,7 +128,8 @@
       "desc": "서울광장에 야외 스케이트장이 문을 엽니다. 아이와 함께 타기 좋은 도심 겨울 놀이터로, 스케이트 대여는 별도입니다.",
       "link": "https://winterfestival.co.kr/",
       "linkLabel": "서울윈터페스티벌 공식",
-      "source": "서울시 공식 안내"
+      "source": "서울시 공식 안내",
+      "mapQuery": "서울광장"
     },
     {
       "id": "fest-morningcalm",
@@ -139,7 +146,8 @@
       "desc": "수목원 전체가 조명 정원으로 바뀌는 겨울 빛 축제입니다. 토요일은 밤 11시까지 연장하고, 개인은 예약 없이 현장 매표소에서 입장합니다.",
       "link": "https://www.morningcalm.co.kr/",
       "linkLabel": "아침고요수목원 공식",
-      "source": "수목원 공식 이용안내"
+      "source": "수목원 공식 이용안내",
+      "mapQuery": "아침고요수목원"
     },
     {
       "id": "fest-pocheon-baegun",
@@ -156,7 +164,8 @@
       "desc": "계곡이 얼음과 눈으로 덮이는 포천의 겨울 축제입니다. 얼음 미끄럼틀과 눈썰매, 얼음낚시 같은 체험을 즐길 수 있습니다.",
       "link": "https://www.pocheon.go.kr/",
       "linkLabel": "포천시 누리집",
-      "source": "공공데이터·포천시 안내"
+      "source": "공공데이터·포천시 안내",
+      "mapQuery": "포천 백운계곡"
     },
     {
       "id": "fest-yangpyeong-trout",
@@ -173,7 +182,8 @@
       "desc": "실내 돔에서 송어 맨손잡기와 빙어 뜰채 체험을 하고, 야외에서는 빙어·송어 얼음낚시를 즐깁니다. 얼음낚시는 결빙 상태에 따라 개장일이 달라집니다.",
       "link": "https://soomyland.com/",
       "linkLabel": "수미마을 공식",
-      "source": "한국관광공사 행사 안내·수미마을"
+      "source": "한국관광공사 행사 안내·수미마을",
+      "mapQuery": "양평 수미마을"
     },
     {
       "id": "fest-oseulrouw",
@@ -190,7 +200,8 @@
       "desc": "전국 빈티지 셀러 80여 팀이 모이는 실내 크리스마스 마켓입니다. 재즈·샹송 공연과 DJ 무대가 함께하고, 초등학생 이하는 무료입니다.",
       "link": "https://itour.incheon.go.kr/",
       "linkLabel": "인천관광 공식",
-      "source": "한국관광공사 행사 안내·주최 안내"
+      "source": "한국관광공사 행사 안내·주최 안내",
+      "mapQuery": "인천 상상플랫폼"
     },
     {
       "id": "fest-hwacheon",
@@ -207,7 +218,8 @@
       "desc": "23일간 화천천에서 열리는 대표 겨울 축제입니다. 산천어 얼음낚시와 맨손잡기, 눈·얼음 썰매와 겨울놀이가 함께 운영됩니다.",
       "link": "https://www.narafestival.com/",
       "linkLabel": "산천어축제 공식",
-      "source": "화천군 공고·공식 누리집"
+      "source": "화천군 공고·공식 누리집",
+      "mapQuery": "화천군 화천읍"
     },
     {
       "id": "fest-hongcheon",
@@ -224,7 +236,8 @@
       "desc": "홍천강 얼음 위에서 인삼송어 얼음낚시와 부교 낚시를 즐기는 축제입니다. 참가비 일부는 상품권으로 돌려받습니다.",
       "link": "https://www.hongcheon.go.kr/",
       "linkLabel": "홍천군 누리집",
-      "source": "홍천문화재단 축제 누리집(2026-12-02)"
+      "source": "홍천문화재단 축제 누리집(2026-12-02)",
+      "mapQuery": "홍천강"
     },
     {
       "id": "fest-pyeongchang-trout",
@@ -241,7 +254,8 @@
       "desc": "진부 송어축제장에서 맨손 송어잡기와 얼음낚시, 눈썰매를 즐길 수 있습니다. 2027년 체험 요금은 공식 누리집 공고 전입니다.",
       "link": "https://www.festival700.or.kr/",
       "linkLabel": "평창송어축제 공식",
-      "source": "공식 누리집 첫 화면(2026-11-30)"
+      "source": "공식 누리집 첫 화면(2026-11-30)",
+      "mapQuery": "평창군 진부면"
     },
     {
       "id": "fest-daegwallyeong",
@@ -258,7 +272,8 @@
       "desc": "1993년 시작한 국내 첫 겨울 축제로, 대형 눈·얼음 조각과 눈썰매, 고원 설경이 볼거리입니다. 주최 공고에 '(예정)'으로 적힌 일정이라 바뀔 수 있습니다.",
       "link": "https://www.pc.go.kr/",
       "linkLabel": "평창군 누리집",
-      "source": "축제위원회 입점 공고(2026-09-08)"
+      "source": "축제위원회 입점 공고(2026-09-08)",
+      "mapQuery": "대관령면 횡계리"
     },
     {
       "id": "fest-cheorwon-ice",
@@ -275,7 +290,8 @@
       "desc": "겨울에만 걸을 수 있는 한탄강 물윗길을 따라 주상절리 협곡을 걷는 트레킹 축제입니다. 유네스코 한탄강 지질공원 코스로 이어집니다.",
       "link": "https://www.cwg.go.kr/",
       "linkLabel": "철원군 누리집",
-      "source": "강원일보 보도·한국관광공사 안내"
+      "source": "강원일보 보도·한국관광공사 안내",
+      "mapQuery": "철원 한탄강 물윗길"
     },
     {
       "id": "fest-hoengseong-twinkle",
@@ -292,7 +308,8 @@
       "desc": "문화체육공원 일원을 크리스마스 정원으로 꾸미는 빛 축제입니다. 3·1공원 부대행사장과 함께 무료로 운영됩니다.",
       "link": "https://www.hscf.or.kr/",
       "linkLabel": "횡성문화재단",
-      "source": "공공데이터·횡성군 안내"
+      "source": "공공데이터·횡성군 안내",
+      "mapQuery": "횡성문화체육공원"
     },
     {
       "id": "fest-gangneung-sunrise",
@@ -309,7 +326,8 @@
       "desc": "주문진 도깨비 불꽃 축제와 함께 새해 첫 해를 맞는 행사입니다. 정동진·경포·주문진 세 곳에서 진행되며 시간표는 추후 공지됩니다.",
       "link": "https://www.gn.go.kr/",
       "linkLabel": "강릉시 누리집",
-      "source": "연합뉴스 보도(2026-11-27)"
+      "source": "연합뉴스 보도(2026-11-27)",
+      "mapQuery": "강릉 경포해변"
     },
     {
       "id": "fest-yuseong-xmas",
@@ -326,7 +344,8 @@
       "desc": "30개 마켓과 체험부스, 유성 뱅쇼 라운지와 빵마켓이 들어서는 겨울 장터입니다. 개막일에는 축하공연과 함께 운영됩니다.",
       "link": "https://www.yuseong.go.kr/",
       "linkLabel": "유성구 누리집",
-      "source": "유성구 마켓 운영 안내"
+      "source": "유성구 마켓 운영 안내",
+      "mapQuery": "대전 유림공원"
     },
     {
       "id": "fest-nonsan-gam",
@@ -343,7 +362,8 @@
       "desc": "'곶감 같은 달콤한 인생!'을 주제로 20여 곶감 농가와 지역 예술단체가 참여합니다. 큰 천막 안에서 곶감을 고르고 시식·체험할 수 있습니다.",
       "link": "https://www.nonsan.go.kr/",
       "linkLabel": "논산시 누리집",
-      "source": "논산문화관광재단 축제 안내"
+      "source": "논산문화관광재단 축제 안내",
+      "mapQuery": "논산 양촌체육공원"
     },
     {
       "id": "fest-boryeong-winter-sea",
@@ -360,7 +380,8 @@
       "desc": "겨울 바다를 배경으로 빛 조형물과 체험, 공연이 열리는 대천해수욕장 일대 축제입니다. 연말 가족 나들이로 찾기 좋습니다.",
       "link": "https://www.boryeong.go.kr/",
       "linkLabel": "보령시 누리집",
-      "source": "공공데이터·보령시 안내"
+      "source": "공공데이터·보령시 안내",
+      "mapQuery": "대천해수욕장 머드광장"
     },
     {
       "id": "fest-waemok",
@@ -377,7 +398,8 @@
       "desc": "해넘이와 해돋이를 한 자리에서 볼 수 있는 왜목마을의 연말 행사입니다. 소원제와 함께 새해 첫 해를 맞습니다.",
       "link": "https://www.dangjin.go.kr/",
       "linkLabel": "당진시 누리집",
-      "source": "공공데이터·당진시 안내"
+      "source": "공공데이터·당진시 안내",
+      "mapQuery": "당진 왜목마을해수욕장"
     },
     {
       "id": "fest-hampyeong-light",
@@ -394,7 +416,8 @@
       "desc": "'함평의 밤, 빛의 향연!'을 주제로 엑스포공원에 빛의 신화동산과 대형 트리, 미디어아트가 들어섭니다. 읍 시가지 빛의 거리와 야간경관은 2027년 1월 17일까지 이어집니다.",
       "link": "https://www.hampyeong.go.kr/",
       "linkLabel": "함평군 누리집",
-      "source": "함평축제관광재단 안내"
+      "source": "함평축제관광재단 안내",
+      "mapQuery": "함평엑스포공원"
     },
     {
       "id": "fest-iksan-xmas",
@@ -411,7 +434,8 @@
       "desc": "근대역사관 일원에 크리스마스 소품과 먹거리 부스가 들어서는 무료 마켓입니다. 연말 가족과 함께 걷기 좋습니다.",
       "link": "https://www.iksan.go.kr/",
       "linkLabel": "익산시 누리집",
-      "source": "공공데이터·익산시 안내"
+      "source": "공공데이터·익산시 안내",
+      "mapQuery": "익산근대역사관"
     },
     {
       "id": "fest-buan-seol-sungeo",
@@ -428,7 +452,8 @@
       "desc": "겨울철 제철 설숭어를 주제로 시식과 판매, 지역 수산물 장터가 열립니다. 상설시장과 함께 둘러보기 좋습니다.",
       "link": "https://www.buan.go.kr/",
       "linkLabel": "부안군 누리집",
-      "source": "공공데이터·부안군 안내"
+      "source": "공공데이터·부안군 안내",
+      "mapQuery": "부안상설시장"
     },
     {
       "id": "fest-byeonsan-sunset",
@@ -445,7 +470,8 @@
       "desc": "한 해의 마지막 해넘이를 변산 바다에서 맞는 행사입니다. 공연과 소원 나누기 프로그램이 함께 열립니다.",
       "link": "https://www.buan.go.kr/",
       "linkLabel": "부안군 누리집",
-      "source": "공공데이터·부안군 안내"
+      "source": "공공데이터·부안군 안내",
+      "mapQuery": "부안 변산해수욕장"
     },
     {
       "id": "fest-ttangkkeut",
@@ -462,7 +488,8 @@
       "desc": "한반도 땅끝에서 해넘이와 새해 해돋이를 함께 맞는 행사입니다. 사자봉 전망대와 땅끝전망대에서 일출을 볼 수 있습니다.",
       "link": "https://www.haenam.go.kr/",
       "linkLabel": "해남군 누리집",
-      "source": "공공데이터·해남군 안내"
+      "source": "공공데이터·해남군 안내",
+      "mapQuery": "해남 땅끝마을"
     },
     {
       "id": "fest-jeonju-family-film",
@@ -479,7 +506,8 @@
       "desc": "가족을 주제로 한 영화를 함께 보고 이야기하는 영화제입니다. 청소년이 직접 만든 영화와 국내 감독 작품을 상영합니다.",
       "link": "https://www.jeonju.go.kr/",
       "linkLabel": "전주시 누리집",
-      "source": "공공데이터·전주시 안내"
+      "source": "공공데이터·전주시 안내",
+      "mapQuery": "전주 조이앤시네마"
     },
     {
       "id": "fest-haeundae-light",
@@ -496,7 +524,8 @@
       "desc": "'딥 다이브 해운대'를 주제로 30m 빛의 터널과 크리스마스트리 숲, 백사장 심해 조형물이 이어집니다. 크리스마스에는 인공눈도 뿌립니다.",
       "link": "https://www.haeundae.go.kr/",
       "linkLabel": "해운대구 누리집",
-      "source": "해운대구·한국관광공사 안내"
+      "source": "해운대구·한국관광공사 안내",
+      "mapQuery": "부산 해운대해수욕장"
     },
     {
       "id": "fest-gwangbokro-tree",
@@ -513,7 +542,8 @@
       "desc": "12월 4일 점등식을 시작으로 광복로가 빛으로 물듭니다. 축제 기간 부산 지역 뮤지션 공연과 포토존이 함께합니다.",
       "link": "https://www.bsjunggu.go.kr/",
       "linkLabel": "부산 중구 누리집",
-      "source": "부산 중구·공공데이터 안내"
+      "source": "부산 중구·공공데이터 안내",
+      "mapQuery": "부산 광복로"
     },
     {
       "id": "fest-busan-christmas-village",
@@ -530,7 +560,8 @@
       "desc": "영화의전당이 한 달간 크리스마스 마을로 바뀝니다. 퍼레이드와 성가대 공연, 크리스마스 한정 메뉴와 선물 상점이 열리고, 올해는 유료 입장권제로 운영합니다.",
       "link": "https://www.dureraum.org/",
       "linkLabel": "영화의전당",
-      "source": "주최 측 운영 안내"
+      "source": "주최 측 운영 안내",
+      "mapQuery": "부산 영화의전당"
     },
     {
       "id": "fest-ulsan-xmas-market",
@@ -547,7 +578,8 @@
       "desc": "울산대공원 일원에 크리스마스 소품과 먹거리 부스, 빛 조형물이 들어서는 무료 마켓입니다. 가족 나들이로 찾기 좋습니다.",
       "link": "https://www.ulsan.go.kr/",
       "linkLabel": "울산시 누리집",
-      "source": "공공데이터·울산시 안내"
+      "source": "공공데이터·울산시 안내",
+      "mapQuery": "울산대공원"
     },
     {
       "id": "fest-ulsan-seongnam",
@@ -564,7 +596,8 @@
       "desc": "성남동 거리에서 눈꽃 조형물과 크리스마스 장식, 공연을 즐기는 도심 축제입니다. 무료로 운영됩니다.",
       "link": "https://www.junggu.ulsan.kr/",
       "linkLabel": "울산 중구 누리집",
-      "source": "공공데이터·울산 중구 안내"
+      "source": "공공데이터·울산 중구 안내",
+      "mapQuery": "울산 성남동 젊음의거리"
     },
     {
       "id": "fest-chilgok-lucky",
@@ -581,7 +614,8 @@
       "desc": "왜관역 앞을 크리스마스 거리로 꾸미고 지역 상인과 함께 소품 판매·체험을 운영합니다. 열차를 타고 들르기에도 좋습니다.",
       "link": "https://www.chilgok.go.kr/",
       "linkLabel": "칠곡군 누리집",
-      "source": "공공데이터·칠곡군 안내"
+      "source": "공공데이터·칠곡군 안내",
+      "mapQuery": "왜관역"
     },
     {
       "id": "fest-daegu-suseong-light",
@@ -598,7 +632,8 @@
       "desc": "수성못 호수를 배경으로 빛 조형물과 미디어아트가 펼쳐지는 무료 빛 축제입니다. 밤 산책 코스로 좋습니다.",
       "link": "https://www.suseong.kr/",
       "linkLabel": "수성구 누리집",
-      "source": "공공데이터·수성구 안내"
+      "source": "공공데이터·수성구 안내",
+      "mapQuery": "대구 수성못"
     },
     {
       "id": "fest-homigot",
@@ -615,7 +650,8 @@
       "desc": "한반도에서 가장 먼저 해가 뜨는 호미곶에서 새해 첫 해를 맞는 행사입니다. '상생의 손' 너머로 떠오르는 일출이 장관입니다.",
       "link": "https://www.pohang.go.kr/",
       "linkLabel": "포항시 누리집",
-      "source": "경북매일·KPI뉴스 보도(2026-11-03)"
+      "source": "경북매일·KPI뉴스 보도(2026-11-03)",
+      "mapQuery": "포항 호미곶 해맞이광장"
     },
     {
       "id": "fest-ganjeolgot",
@@ -632,7 +668,8 @@
       "desc": "전야제와 부대행사, 야간 경관 전시가 함께하는 해맞이 행사입니다. 1월 1일 간절곶 일출은 오전 7시 31분입니다.",
       "link": "https://www.ulju.ulsan.kr/",
       "linkLabel": "울주군 누리집",
-      "source": "울주군의회 업무보고 보도(2026-11-29)"
+      "source": "울주군의회 업무보고 보도(2026-11-29)",
+      "mapQuery": "울산 간절곶"
     },
     {
       "id": "fest-buncheon-santa",
@@ -649,7 +686,8 @@
       "desc": "산간 분천역을 산타마을로 꾸미는 겨울 축제입니다. 산타썰매와 크리스마스 우체통, 소원트리 등 아이와 즐길 체험이 많습니다.",
       "link": "https://www.bonghwa.go.kr/",
       "linkLabel": "봉화군 누리집",
-      "source": "공공데이터(2026-10-01 기준)"
+      "source": "공공데이터(2026-10-01 기준)",
+      "mapQuery": "봉화 분천역"
     },
     {
       "id": "fest-busan-fullmoon",
@@ -666,7 +704,8 @@
       "desc": "지신밟기와 풍물판 굿, 기원제 후 달집을 태우며 한 해의 안녕을 비는 정월대보름 행사입니다. 강강술래와 대동한마당도 함께합니다.",
       "link": "https://www.geumjeong.go.kr/",
       "linkLabel": "금정구 누리집",
-      "source": "공공데이터·금정구 안내"
+      "source": "공공데이터·금정구 안내",
+      "mapQuery": "부산 금정구민운동장"
     },
     {
       "id": "fest-jeju-beach-xmas",
@@ -683,7 +722,8 @@
       "desc": "제주의 겨울 바다를 배경으로 크리스마스 조형물과 포토존이 순차적으로 열립니다. 함덕과 서귀포 자구리 두 곳에서 진행됩니다.",
       "link": "https://www.visitjeju.net/",
       "linkLabel": "비짓제주",
-      "source": "2026년 12월 축제 정리 보도(2026-12-02)"
+      "source": "2026년 12월 축제 정리 보도(2026-12-02)",
+      "mapQuery": "제주 함덕해수욕장"
     }
   ]
 }
