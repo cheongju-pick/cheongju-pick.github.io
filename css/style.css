@@ -189,6 +189,8 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;st
 .hero h1 .accent{color:#FFC08A}
 .hero p{font-size:14.5px;line-height:1.62;color:#F1E9D8;max-width:44ch;text-shadow:0 1px 10px rgba(6,26,19,.4)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.hero-cta .cta{min-width:0}
+@media (min-width:521px){ .hero-cta .cta{flex:1 1 47%} }
 .hero-date{
   display:inline-flex;align-items:center;gap:6px;margin-top:14px;
   font-size:12px;color:#E8DFCC;font-weight:600;letter-spacing:.01em;
@@ -705,6 +707,10 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   .hero-media img{object-position:50% 22%}
   .hero-inner{padding:24px 20px 24px}
   .hero p{font-size:13.5px}
+  .hero-cta{gap:8px}
+  .hero-cta .cta{flex:1 1 auto;padding:0 12px;font-size:13.5px;letter-spacing:-.02em}
+  .hero-cta .cta.hot{padding:0 14px;font-size:14px}
+  .hero-cta .cta svg{width:15px;height:15px}
   .live-strip{margin:-26px 8px 0;gap:7px}
   .live-stat{padding:10px 9px;gap:7px;border-radius:14px}
   .live-stat .ico{width:28px;height:28px;border-radius:9px;font-size:14px}

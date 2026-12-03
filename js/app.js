@@ -584,6 +584,7 @@
           </a>
           <a class="cta ghost" href="#/life?cat=food">식당·술집 찾기</a>
           <a class="cta ghost" href="#/bus">🚌 버스정보</a>
+          <a class="cta ghost" href="#/news?filter=cheongyak">🏢 청약·분양 일정</a>
         </div>
         <span class="hero-date">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
