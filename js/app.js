@@ -830,7 +830,8 @@
 
   function viewNews() {
     const all = DATA.news.items;
-    const list = all.filter((n) => matchNewsFilter(n, state.newsFilter));
+    const list = all.filter((n) => matchNewsFilter(n, state.newsFilter))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const cnt = (k) => all.filter((n) => matchNewsFilter(n, k)).length;
     return `
     <section class="section" style="margin-top:14px" aria-labelledby="newsPageTitle">
