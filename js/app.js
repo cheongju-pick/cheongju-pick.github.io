@@ -110,7 +110,7 @@
     const eat = EAT_CATS.includes(p.cat);
     const openLabel = visit ? '지금 관람 가능' : p.cat === 'medical' ? '지금 진료 중' : '지금 영업 중';
     const closeLabel = visit ? '관람 종료' : care ? '진료 종료' : '영업 종료';
-    if (p.always) return { key: 'always', label: care || !eat ? '상시 개방' : '24시간 영업 중', detail: '' };
+    if (p.always) return { key: 'always', label: visit ? '상시 개방' : (care ? '24시간 진료' : '24시간 영업 중'), detail: '' };
     if (!p.hours) {
       if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래는 전화 확인' };
       if (visit) return { key: 'unknown', label: '시간 확인', detail: p.hoursNote ? '' : '' };
