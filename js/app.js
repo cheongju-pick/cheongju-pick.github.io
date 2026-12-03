@@ -674,7 +674,11 @@
     '포차': ['주점', '안주', '호프', '야식'], '술집': ['주점', '호프', '이자카야', '펍', '꼬치'],
     '이자카야': ['주점', '꼬치', '펍'], '호프': ['맥주', '펍', '주점'], '치킨': ['야식'],
     '카페': ['커피', '디저트'], '커피': ['카페'], '회식': ['고기', '한식', '회식'],
-    '버스': ['노선', '급행', '콜버스'], '놀이터': ['공원', '나들이'], '동물원': ['나들이', '아이랑']
+    '버스': ['노선', '급행', '콜버스'], '놀이터': ['공원', '나들이'], '동물원': ['나들이', '아이랑'],
+    '아이스크림': ['젤라또', '빙수', '요거트', '아이스'], '젤라또': ['아이스크림', '빙수'],
+    '빙수': ['아이스크림', '젤라또', '설빙'], '빵집': ['베이커리', '제과', '빵', '파리바게뜨', '뚜레쥬르'],
+    '베이커리': ['빵집', '제과', '빵'], '빵': ['빵집', '베이커리', '제과'], '케이크': ['빵집', '디저트'],
+    '도넛': ['빵집', '던킨', '크리스피크림']
   };
 
   function filteredPlaces() {
@@ -761,6 +765,10 @@
         <div class="chips" role="group" aria-label="분류 선택">
           ${CATS.map((c) => `<button class="chip" type="button" data-action="cat" data-cat="${c.key}" aria-pressed="${state.cat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label}</button>`).join('')}
         </div>
+        ${isOuting ? '' : `<div class="chips quick" role="group" aria-label="빠른 검색">
+          <span class="quick-label">빠른 검색</span>
+          ${[['🍦', '아이스크림'], ['🍨', '젤라또'], ['🍧', '빙수'], ['🥐', '빵집'], ['🎂', '케이크'], ['🍩', '도넛']].map(([em, kw]) => `<button class="chip quick-chip" type="button" data-action="kw" data-kw="${kw}" aria-pressed="${state.q.trim() === kw}"><span class="c-emoji">${em}</span>${kw}</button>`).join('')}
+        </div>`}
         <div class="filter-row">
           ${isOuting ? '' : `<button class="fchip" type="button" data-action="toggle-open" aria-pressed="${onlyOpen}">🟢 지금 문 연 곳 <b style="font-weight:850">${counts.all}</b></button>
           <button class="fchip" type="button" data-action="toggle-late" aria-pressed="${state.late}">🌙 새벽까지 여는 곳</button>`}
@@ -1194,6 +1202,11 @@
     } else if (a === 'cat') {
       state.cat = el.dataset.cat;
       if (state.cat === 'outing') { state.openOnly = false; state.late = false; }
+      resetLimit();
+      render();
+    } else if (a === 'kw') {
+      state.q = el.dataset.kw || '';
+      state.cat = 'cafe';
       resetLimit();
       render();
     } else if (a === 'bus-group') {

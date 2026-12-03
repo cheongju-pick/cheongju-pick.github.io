@@ -39,7 +39,11 @@ for p in places:
     if p["region"] not in REGIONS:
         errors.append(f"{p['name']}: 알 수 없는 region {p['region']}")
     if p["cat"] in ("food", "cafe", "bar") and not p.get("phone"):
-        errors.append(f"{p['name']}: 식당·카페·술집은 전화번호 필요")
+        dessert = p.get("kakaoId") and any(k in (p.get("sub") or "") for k in ("아이스크림", "젤라또", "빙수", "요거트"))
+        if dessert:
+            warnings.append(f"{p['name']}: 전화번호 없음 (카카오맵 등록·영업 확인, 공개 번호 없음)")
+        else:
+            errors.append(f"{p['name']}: 식당·카페·술집은 전화번호 필요")
     if p.get("hours"):
         if set(p["hours"].keys()) != set(DAYS):
             errors.append(f"{p['name']}: 요일 키가 7개가 아님")

@@ -15,3 +15,10 @@ __pycache__/
 data/expand-pool.json
 data/expand-select.json
 data/expand-detail.json
+data/icecream/panel/
+data/icecream/candidates.json
+data/icecream/bakery-candidates.json
+data/icecream/google-phone.json
+data/icecream/ice-selected.json
+data/icecream/bakery-selected.json
+data/icecream/sample.json
