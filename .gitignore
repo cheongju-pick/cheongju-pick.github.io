@@ -22,3 +22,7 @@ data/icecream/google-phone.json
 data/icecream/ice-selected.json
 data/icecream/bakery-selected.json
 data/icecream/sample.json
+data/medical/candidates.json
+data/medical/queries.json
+data/medical/panel/
+data/medical/new-items.json

@@ -4,7 +4,8 @@
 오늘의 쿠팡 파트너스 특가를 한 화면에 모은 정적 웹앱입니다. 빌드 도구 없이 HTML/CSS/JS와 JSON 데이터만으로 동작합니다.
 
 - 주소: https://cheongju-pick.github.io/
-- 권역: 상당구 · 서원구 · 흥덕구 · 청원구
+- 권역: 상당구 · 서원구 · 흥덕구 · 청원구 (오송읍·오창읍 등 읍·면 포함)
+- **병의원·약국**: 카카오맵 장소 상세로 확인한 병의원 1198곳·약국 438곳. 진료과·동·주말진료·야간진료·응급실·공휴일약국 태그를 붙입니다.
 - 핵심 화면: **지금 문 연 가게** — KST 기준으로 실제 영업시간을 판정합니다. 자정을 넘겨 여는 술집·야식집
   (`19:00~04:00`)은 어제 시작된 영업으로 이어서 계산하고, 24시간 매장은 `always: true`로 표시합니다.
 - **아이랑·나들이**: `outing.json`(청주 11곳 + 전국 72곳)을 도/권역 필터(전체·청주·충북·대전·충남·경기·서울·강원·전라·경상·제주)로 봅니다.
@@ -21,7 +22,7 @@
 index.html            화면 전체 (앱 셸, 시트, 설치 안내 모달)
 css/style.css         디자인 토큰과 전체 스타일
 js/app.js             라우팅·필터·검색·영업상태·거리계산·버스·특가 필터
-data/places.json      청주 생활정보 1252곳 (지역·좌표·전화·요일별 영업시간)
+data/places.json      청주 생활정보 2794곳 (지역·좌표·전화·요일별 영업시간)
 data/outing.json      아이랑·나들이 83곳 (청주 + 전국, province 필드로 필터)
 data/bus.json         청주 버스 12개 노선 + 실시간 조회 링크
 data/deals.json       쿠팡 파트너스 특가 31건 (카테고리 포함)
@@ -36,7 +37,15 @@ scripts/check_site.py 정적 검사 (데이터 형식·중복 id·필수 파일�
 python3 scripts/check_site.py   # 검사
 ```
 
-원본 수집 캐시(`data/raw*`, `data/*-cache/`)는 저장소에 올리지 않습니다.
+병의원·약국은 카카오맵 검색·장소 상세(panel3)로 모아 `scripts/medical_build.py --write` 로 병합합니다.
+
+```bash
+python3 scripts/medical_collect.py   # 구·동·읍면 × 진료과 후보 수집 (data/medical/candidates.json)
+python3 scripts/medical_panel.py     # 장소 상세(주소·좌표·전화·요일별 영업시간·상태) 수집
+python3 scripts/medical_build.py --write   # 중복 제거 후 places.json 병합
+```
+
+원본 수집 캐시(`data/raw*`, `data/*-cache/`, `data/medical/`)는 저장소에 올리지 않습니다.
 
 ## 배포
 
