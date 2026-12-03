@@ -103,6 +103,14 @@
   }
   const toMin = (t) => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
 
+  function closeText(t) {
+    const m = toMin(t);
+    if (m < 6 * 60) return `새벽 ${t}`;
+    if (m < 12 * 60) return `오전 ${t}`;
+    if (m === 12 * 60) return '낮 12:00';
+    return `오후 ${t}`;
+  }
+
   function statusOf(p, now) {
     now = now || nowKST();
     const visit = p.cat === 'outing';
@@ -121,7 +129,7 @@
     if (prev && prev.length >= 2) {
       const po = toMin(prev[0]), pc = toMin(prev[1]);
       if (pc <= po && now.minutes < pc) {
-        return { key: 'open', label: openLabel, detail: `새벽 ${prev[1]}까지`, overnight: true };
+        return { key: 'open', label: openLabel, detail: `${closeText(prev[1])}까지`, overnight: true };
       }
     }
     const d = p.hours[now.day];
@@ -136,7 +144,7 @@
     if (overnight) {
       if (now.minutes >= om) {
         if (bs && be && now.minutes >= toMin(bs) && now.minutes < toMin(be)) return { key: 'break', label: '점심시간', detail: `${be}부터` };
-        return { key: 'open', label: openLabel, detail: `새벽 ${c}까지`, overnight: true };
+        return { key: 'open', label: openLabel, detail: `${closeText(c)}까지`, overnight: true };
       }
       if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래 진료 종료' };
       return { key: 'before', label: `${o} 오픈`, detail: '' };
