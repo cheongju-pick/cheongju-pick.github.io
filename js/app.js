@@ -765,9 +765,9 @@
         <div class="chips" role="group" aria-label="분류 선택">
           ${CATS.map((c) => `<button class="chip" type="button" data-action="cat" data-cat="${c.key}" aria-pressed="${state.cat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label}</button>`).join('')}
         </div>
-        ${isOuting ? '' : `<div class="chips quick" role="group" aria-label="빠른 검색">
+        ${isOuting ? '' : `<div class="chips kwrow" role="group" aria-label="빠른 검색">
           <span class="quick-label">빠른 검색</span>
-          ${[['🍦', '아이스크림'], ['🍨', '젤라또'], ['🍧', '빙수'], ['🥐', '빵집'], ['🎂', '케이크'], ['🍩', '도넛']].map(([em, kw]) => `<button class="chip quick-chip" type="button" data-action="kw" data-kw="${kw}" aria-pressed="${state.q.trim() === kw}"><span class="c-emoji">${em}</span>${kw}</button>`).join('')}
+          ${[['🍦', '아이스크림'], ['🍨', '젤라또'], ['🍧', '빙수'], ['🥐', '빵집'], ['🎂', '케이크'], ['🍩', '도넛']].map(([em, kw]) => `<button class="chip kwchip" type="button" data-action="kw" data-kw="${kw}" aria-pressed="${state.q.trim() === kw}"><span class="c-emoji">${em}</span>${kw}</button>`).join('')}
         </div>`}
         <div class="filter-row">
           ${isOuting ? '' : `<button class="fchip" type="button" data-action="toggle-open" aria-pressed="${onlyOpen}">🟢 지금 문 연 곳 <b style="font-weight:850">${counts.all}</b></button>
