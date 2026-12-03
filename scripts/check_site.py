@@ -231,6 +231,13 @@ for ref in re.findall(r'(?:href|src)="([^"#:]+)"', html):
     if not os.path.exists(os.path.join(BASE, ref)):
         errors.append(f"index.html 참조 파일 없음: {ref}")
 
+# 홈 화면에 추가 안내 (브라우저별 단계 + 인앱 브라우저 주의)
+for frag in ("Android · 네이버 앱", "Android · 삼성 인터넷", "Android · Chrome", "iPhone · Safari",
+             "오른쪽 아래 <b>=</b> 메뉴", "오른쪽 아래 <b>≡</b> 메뉴", "현재 페이지 추가",
+             "카카오톡·앱 안에서 열렸다면", "브라우저(크롬·네이버·사파리)로 열어"):
+    if frag not in html:
+        errors.append(f"index.html: 홈 화면 추가 안내에 '{frag}' 없음")
+
 # 이전 지역명이 남아 있는지 (브랜드 전환 확인)
 for f in ("index.html", "js/app.js", "css/style.css", "manifest.json", "data/meta.json",
           "data/news.json", "data/places.json", "data/outing.json", "data/bus.json", "data/deals.json"):
