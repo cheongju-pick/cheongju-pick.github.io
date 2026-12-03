@@ -227,30 +227,27 @@ NAME_RULES = [
     (("스테이크",), "스테이크"), (("버거",), "햄버거"), (("김밥", "분식", "떡볶이", "만두"), "분식"),
     (("횟집", "활어", "물회", "조개구이"), "회·해산물"), (("장어",), "장어"), (("오리",), "오리"),
     (("백반", "한정식"), "한정식"), (("뷔페",), "뷔페"), (("브런치",), "브런치"),
-    (("호프", "맥주", "이자카야", "포차", "주점", "사케"), "술집"),
+    (("이자카야",), "이자카야"), (("포차",), "포차"), (("호프", "맥주", "사케", "하이볼"), "호프·요리주점"),
 ]
 NAME_OK_N2 = (None, "한식", "분식", "중식", "일식", "양식", "아시아음식", "퓨전요리")
 
 
 def genre_of(name2, name3, name=""):
-    """세부 분류 → 표시용 장르. 브랜드명은 상위 업종으로 묶는다."""
+    """세부 분류 → 표시용 장르. 브랜드명은 상위 업종으로, 뭉뚱그린 분류는 이름으로 보정."""
     n2 = name2 or ""
     n3 = name3 or ""
     if n3 and n3 in CAT_SUB.get(n2, {}):
-        return CAT_SUB[n2][n3]
-    if n3 and n2 in ("한식", "중식", "일식", "양식", "분식", "아시아음식", "퓨전요리", "술집", "뷔페"):
-        return DEFAULT_SUB.get(n2, "맛집")
-    if n3 and n2 in ("치킨", "패스트푸드", "도시락", "샐러드", "샤브샤브", "패밀리레스토랑", "기사식당", "푸드코트", "구내식당", "철판요리"):
-        return DEFAULT_SUB.get(n2, "맛집")
-    if not n3:
+        genre = CAT_SUB[n2][n3]
+    elif n3:
+        genre = DEFAULT_SUB.get(n2, "맛집")
+    else:
         if n2 in NAME_OK_N2:
             for kws, sub in NAME_RULES:
                 if any(k in name for k in kws):
                     return sub
-        return DEFAULT_SUB.get(n2, "맛집")
-    genre = DEFAULT_SUB.get(n2, "맛집")
-    # 세부 분류가 '육류,고기' 같이 뭉뚱그려져 있으면 이름의 확실한 단어를 우선한다
-    if genre in ("고기·구이", "회·해산물", "한식", "국수·칼국수"):
+        genre = DEFAULT_SUB.get(n2, "맛집")
+    # '육류,고기'·'해물,생선'처럼 뭉뚱그린 분류는 이름의 확실한 단어를 우선한다
+    if genre in ("고기·구이", "회·해산물", "한식", "국수·칼국수", "찌개·전골"):
         for kws, sub in NAME_RULES:
             if any(k in name for k in kws) and sub != genre:
                 return sub
