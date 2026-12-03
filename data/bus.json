@@ -1,6 +1,8 @@
 {
  "updated": "2026-12-02",
  "source": "국토교통부 공공데이터(버스 노선·첫차·막차)와 청주시 안내를 2026-12-02에 확인했습니다. 첫차·막차는 기점 출발 기준이라 중간 정류장은 더 늦고, 교통 상황에 따라 달라집니다.",
+ "callPhone": "1533-5785",
+ "callPhoneNote": "청주콜버스(수요응답형 DRT) 콜센터. 앱 바로DRT·티머니GO, 정류장 호출벨로도 부를 수 있습니다.",
  "quickLinks": [
   {
    "label": "청주시 버스정보시스템 실시간 조회",
@@ -392,7 +394,8 @@
    "links": {
     "bis": "http://dcbis.go.kr",
     "kakao": "https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%EC%BD%9C%EB%B2%84%EC%8A%A4"
-   }
+   },
+   "phone": "1533-5785"
   }
  ],
  "tips": [

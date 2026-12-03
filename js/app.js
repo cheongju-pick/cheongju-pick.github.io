@@ -80,6 +80,27 @@
     { key: 'outer', label: '오창·외곽', emoji: '🏭' },
     { key: 'call', label: '읍면 콜버스', emoji: '📞' }
   ];
+  const FEST_REGIONS = [
+    { key: 'all', label: '전체', emoji: '✨' },
+    { key: 'chungbuk', label: '충북·청주', emoji: '🏞️' },
+    { key: 'sudogwon', label: '수도권', emoji: '🏙️' },
+    { key: 'gangwon', label: '강원', emoji: '⛄' },
+    { key: 'chungcheong', label: '충청', emoji: '🌰' },
+    { key: 'jeolla', label: '전라', emoji: '🌅' },
+    { key: 'gyeongsang', label: '경상·제주', emoji: '🌊' }
+  ];
+  const FEST_GROUP = {
+    chungbuk: 'chungbuk',
+    seoul: 'sudogwon', gyeonggi: 'sudogwon', incheon: 'sudogwon',
+    gangwon: 'gangwon',
+    chungnam: 'chungcheong', daejeon: 'chungcheong', sejong: 'chungcheong',
+    jeonbuk: 'jeolla', jeonnam: 'jeolla', gwangju: 'jeolla',
+    gyeongbuk: 'gyeongsang', daegu: 'gyeongsang', gyeongnam: 'gyeongsang',
+    busan: 'gyeongsang', ulsan: 'gyeongsang', jeju: 'gyeongsang'
+  };
+  const FEST_KIND = {
+    '빛': '✨', '크리스마스': '🎄', '눈·얼음': '⛄', '해맞이': '🌅', '먹거리': '🍎', '전통': '🥁', '가족': '👨‍👩‍👧'
+  };
   const CAT_EMOJI = { food: '🍚', cafe: '☕', bar: '🍻', medical: '🏥', pharmacy: '💊', mart: '🛒', outing: '🎡', life: '🏛️' };
   const EAT_CATS = ['food', 'cafe', 'bar'];
   const FAV_KEY = 'cheongju-tongki-favs-v1';
@@ -88,6 +109,7 @@
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
     openOnly: false, favOnly: false, late: false, newsFilter: 'all',
     province: 'all', dealCat: 'all', dealSort: 'pick', busGroup: 'all',
+    festRegion: 'all', festOngoing: false,
     geo: null, geoAsked: false, listLimit: 36
   };
   const LIST_STEP = 40;
@@ -212,7 +234,7 @@
   }
 
   /* ── data load ── */
-  const FILES = ['places', 'outing', 'deals', 'news', 'meta', 'bus'];
+  const FILES = ['places', 'outing', 'deals', 'news', 'meta', 'bus', 'festivals'];
   async function load() {
     const out = {};
     await Promise.all(FILES.map(async (k) => {
@@ -224,6 +246,8 @@
     DATA.places = out.places.items || [];
     DATA.outing = out.outing || { items: [] };
     DATA.outing.items = DATA.outing.items || [];
+    DATA.festivals = out.festivals || { items: [] };
+    DATA.festivals.items = DATA.festivals.items || [];
     window.__CHEONGJU_PLACE_COUNT = DATA.places.length;
     window.__CHEONGJU_READY = true;
   }
@@ -233,7 +257,7 @@
     const raw = (location.hash || '#/home').replace(/^#\/?/, '');
     const [tab, qs] = raw.split('?');
     const params = new URLSearchParams(qs || '');
-    const nextTab = ['home', 'deals', 'life', 'news', 'bus'].includes(tab) ? tab : 'home';
+    const nextTab = ['home', 'deals', 'life', 'news', 'bus', 'festivals'].includes(tab) ? tab : 'home';
     if (nextTab !== state.tab) {
       state.q = '';
       state.region = 'all';
@@ -245,6 +269,8 @@
       state.newsFilter = 'all';
       state.province = 'all';
       state.busGroup = 'all';
+      state.festRegion = 'all';
+      state.festOngoing = false;
     }
     state.tab = nextTab;
     if (params.has('cat')) state.cat = params.get('cat');
@@ -536,6 +562,109 @@
     return n.cat === key;
   }
 
+  /* ── 전국 축제 ── */
+  function festDay(iso) { return new Date(String(iso) + 'T00:00:00+09:00').getTime(); }
+  function festState(f) {
+    const t = kstToday();
+    const s = festDay(f.start), e = festDay(f.end);
+    if (!isFinite(s) || !isFinite(e)) return { key: 'unknown', label: '일정 확인', dday: '' };
+    if (t < s) {
+      const d = Math.round((s - t) / 86400000);
+      return { key: 'upcoming', label: d === 1 ? '내일 시작' : '예정', dday: 'D-' + d };
+    }
+    if (t > e) return { key: 'ended', label: '종료', dday: '' };
+    const d = Math.round((t - s) / 86400000);
+    return { key: 'ongoing', label: d === 0 ? '오늘 시작' : '진행중', dday: d === 0 ? '오늘' : 'D+' + d };
+  }
+  function festRange(f) {
+    const a = String(f.start).split('-'), b = String(f.end).split('-');
+    const md = (x) => `${Number(x[1])}.${Number(x[2])}`;
+    if (f.start === f.end) return `${a[0]}.${md(a)}`;
+    return `${a[0]}.${md(a)} ~ ${b[0] !== a[0] ? b[0] + '.' : ''}${md(b)}`;
+  }
+  function festMap(f) {
+    const q = encodeURIComponent([f.name, f.place, f.addr].filter(Boolean).join(' '));
+    return { kakao: `https://map.kakao.com/?q=${q}`, naver: `https://map.naver.com/p/search/${q}` };
+  }
+  function festOrder(f) {
+    const k = festState(f).key;
+    return k === 'ongoing' ? 0 : k === 'upcoming' ? 1 : k === 'ended' ? 2 : 3;
+  }
+  function festList() {
+    let list = DATA.festivals.items.slice();
+    if (state.festRegion !== 'all') list = list.filter((f) => FEST_GROUP[f.region] === state.festRegion);
+    if (state.festOngoing) list = list.filter((f) => festState(f).key === 'ongoing');
+    return list.sort((a, b) => (festOrder(a) - festOrder(b)) || String(a.start).localeCompare(String(b.start)));
+  }
+  function festCard(f) {
+    const st = festState(f);
+    const map = festMap(f);
+    return `<article class="fest-card ${st.key}">
+      <div class="fest-top">
+        <span class="fest-state ${st.key}">${st.key === 'ongoing' ? '<i></i>' : ''}${esc(st.label)}</span>
+        ${st.dday ? `<span class="fest-dday">${esc(st.dday)}</span>` : ''}
+        <span class="fest-kind">${FEST_KIND[f.kind] || '🎪'} ${esc(f.kind || '축제')}</span>
+        <span class="fest-area">📍 ${esc(f.area || '')}</span>
+      </div>
+      <h3>${esc(f.name)}</h3>
+      <div class="fest-when"><b>${esc(festRange(f))}</b>${f.time ? `<span>· ${esc(f.time)}</span>` : ''}</div>
+      <p class="fest-place">${esc(f.place)}</p>
+      <p class="fest-desc">${esc(f.desc)}</p>
+      <div class="fest-fee"><span aria-hidden="true">🎟</span>${esc(f.fee || '주최 공지 확인')}</div>
+      <div class="fest-actions">
+        <a class="cta small" href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.linkLabel || '자세히 보기')} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="fest-map kakao" href="${esc(map.kakao)}" target="_blank" rel="noopener">카카오맵</a>
+        <a class="fest-map naver" href="${esc(map.naver)}" target="_blank" rel="noopener">네이버지도</a>
+      </div>
+    </article>`;
+  }
+  function festMini(f) {
+    const st = festState(f);
+    return `<button class="fest-mini" type="button" data-action="go" data-tab="festivals">
+      <span class="fm-emoji" aria-hidden="true">${FEST_KIND[f.kind] || '🎪'}</span>
+      <span class="fm-body"><strong>${esc(f.name)}</strong><small>${esc(festRange(f))} · ${esc(f.area || '')}</small></span>
+      <span class="fm-dday ${st.key}">${esc(st.dday || st.label)}</span>
+    </button>`;
+  }
+  function viewFestivals() {
+    const all = DATA.festivals.items;
+    const list = festList();
+    const now = nowKST();
+    const ongoing = all.filter((f) => festState(f).key === 'ongoing').length;
+    const soon = all.filter((f) => {
+      const st = festState(f);
+      return st.key === 'upcoming' && Number(String(st.dday).replace('D-', '')) <= 14;
+    }).length;
+    const cnt = (k) => (k === 'all' ? all.length : all.filter((f) => FEST_GROUP[f.region] === k).length);
+    return `
+    <section class="section" style="margin-top:14px" aria-labelledby="festTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">FESTIVAL · 전국</span><h2 id="festTitle">🎉 전국 축제·행사</h2>
+        <span class="sub">${esc(DATA.festivals.range || '2026년 12월 ~ 2027년 2월')} · ${all.length}건 · ${esc(DATA.festivals.updatedLabel || '')} 확인</span></div>
+      </div>
+
+      <div class="fest-sum">
+        <button class="fest-sum-item ${state.festOngoing ? 'on' : ''}" type="button" data-action="toggle-fest-ongoing" aria-pressed="${state.festOngoing}">
+          <span class="fs-emoji" aria-hidden="true">🟢</span><span class="fs-text"><b>${ongoing}곳</b><small>지금 진행 중 (눌러서 보기)</small></span>
+        </button>
+        <div class="fest-sum-item"><span class="fs-emoji" aria-hidden="true">⏰</span><span class="fs-text"><b>${soon}곳</b><small>2주 안에 시작</small></span></div>
+      </div>
+
+      <div class="chips" role="group" aria-label="축제 권역">
+        ${FEST_REGIONS.map((r) => `<button class="chip" type="button" data-action="fest-region" data-region="${r.key}" aria-pressed="${state.festRegion === r.key}"><span class="c-emoji">${r.emoji}</span>${r.label} <b style="font-weight:850">${cnt(r.key)}</b></button>`).join('')}
+      </div>
+      <div class="filter-row">
+        <button class="fchip" type="button" data-action="toggle-fest-ongoing" aria-pressed="${state.festOngoing}">🟢 지금 진행 중 <b style="font-weight:850">${ongoing}</b></button>
+        <span class="fest-tip">진행 중인 곳을 먼저, 그다음 시작이 빠른 순서로 보여드려요.</span>
+      </div>
+
+      <div class="result-line" id="festLine"><span><b>${list.length}</b>건${state.festRegion !== 'all' ? ' · ' + FEST_REGIONS.find((r) => r.key === state.festRegion).label : ''}${state.festOngoing ? ' · 진행 중' : ''}</span><span>${now.clock} 기준</span></div>
+      <div class="fest-grid">${list.map(festCard).join('') || '<p class="result-line">조건에 맞는 축제가 없어요. 다른 권역을 골라 보세요.</p>'}</div>
+
+      <p class="disclosure" style="margin-top:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${esc(DATA.festivals.source || '')}</p>
+    </section>`;
+  }
+
   /* ── views ── */
   function viewHome() {
     const now = nowKST();
@@ -553,6 +682,11 @@
       .slice(0, 8);
     const lateNight = DATA.places.filter((p) => EAT_CATS.includes(p.cat) && isOpenNow(p, now) && (p.always || (closeMinutesOf(p, now) || 0) > 24 * 60)).length;
     const weekendPicks = DATA.outing.items.filter((p) => p.province === 'cheongju').slice(0, 4);
+    const festItems = DATA.festivals.items;
+    const festOngoing = festItems.filter((f) => festState(f).key === 'ongoing').length;
+    const festPicks = festItems.slice()
+      .sort((a, b) => (festOrder(a) - festOrder(b)) || String(a.start).localeCompare(String(b.start)))
+      .slice(0, 4);
     const newsRanked = DATA.news.items.slice().sort((a, b) => {
       const da = newsDaysFromToday(a), db = newsDaysFromToday(b);
       const ka = da >= 0 ? da : 100 + Math.abs(da);
@@ -598,9 +732,9 @@
         <span class="ico" aria-hidden="true">🟢</span>
         <span class="live-text"><span class="num open" id="openCount">${openCount}<small>곳</small></span><span class="lbl">지금 문 연 가게</span></span>
       </button>
-      <button class="live-stat" type="button" data-action="go" data-tab="deals">
-        <span class="ico" aria-hidden="true">🏷️</span>
-        <span class="live-text"><span class="num">${todays.length}<small>건</small></span><span class="lbl">오늘의 특가</span></span>
+      <button class="live-stat" type="button" data-action="go" data-tab="festivals">
+        <span class="ico" aria-hidden="true">🎉</span>
+        <span class="live-text"><span class="num">${DATA.festivals.items.length}<small>건</small></span><span class="lbl">전국 축제</span></span>
       </button>
       <button class="live-stat" type="button" data-action="go" data-tab="news">
         <span class="ico" aria-hidden="true">📌</span>
@@ -669,6 +803,14 @@
         <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="dev">🏗 개발 확정·예정 <b style="font-weight:850">${devCount}</b></button>
         <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="life">🎉 생활·행사 <b style="font-weight:850">${lifeCount}</b></button>
       </div>
+    </section>
+
+    <section class="section" aria-labelledby="festHomeTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">FESTIVAL · 전국</span><h2 id="festHomeTitle">🎉 이달의 전국 축제</h2><span class="sub">지금 진행 중 ${festOngoing}곳 · 12월~2월 ${DATA.festivals.items.length}건</span></div>
+        <a class="more" href="#/festivals">전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="fest-mini-grid">${festPicks.map(festMini).join('')}</div>
     </section>
 
     <section class="section" aria-labelledby="pickTitle">
@@ -971,6 +1113,9 @@
   function busCard(b) {
     const first = b.first ? `<b>${esc(b.first)}</b>` : '<b class="dim">확인 필요</b>';
     const last = b.last ? `<b>${esc(b.last)}</b>` : '<b class="dim">확인 필요</b>';
+    const telNo = b.phone || (b.group === 'call' ? (DATA.bus.callPhone || '') : '');
+    const telDigits = telNo ? String(telNo).replace(/[^0-9+]/g, '') : '';
+    const callBlock = telNo ? `<a class="cta small call wide" href="tel:${esc(telDigits)}" data-action="tel">📞 콜버스 전화 호출 (${esc(telNo)})</a>` : '';
     const rev = b.reverse && (b.reverse.first || b.reverse.last)
       ? `<div class="bus-rev"><span>${esc(b.reverse.from)} → ${esc(b.reverse.to)}</span><b>${esc(b.reverse.first || '—')} ~ ${esc(b.reverse.last || '—')}</b></div>` : '';
     return `<article class="bus-card">
@@ -989,9 +1134,11 @@
         <div class="bt"><small>배차</small><b class="sm">${b.interval ? esc(b.interval) : 'BIS 확인'}</b></div>
       </div>
       ${rev}
+      ${telNo ? `<div class="bus-callno"><span aria-hidden="true">☎</span> 콜센터 <a href="tel:${esc(telDigits)}" data-action="tel">${esc(telNo)}</a></div>` : ''}
       <p class="bus-note">${esc(b.note || '')}</p>
       <div class="bus-actions">
-        <a class="cta small" href="${esc(b.links && b.links.bis || 'http://dcbis.go.kr')}" target="_blank" rel="noopener">실시간 위치 보기</a>
+        ${callBlock}
+        <a class="cta small${telNo ? ' line' : ''}" href="${esc(b.links && b.links.bis || 'http://dcbis.go.kr')}" target="_blank" rel="noopener">실시간 위치 보기</a>
         <a class="cta small line" href="${esc(b.links && b.links.kakao || 'https://map.kakao.com')}" target="_blank" rel="noopener">카카오맵 노선</a>
       </div>
     </article>`;
@@ -1015,6 +1162,16 @@
         ${BUS_GROUPS.map((g) => `<button class="chip" type="button" data-action="bus-group" data-group="${g.key}" aria-pressed="${state.busGroup === g.key}"><span class="c-emoji">${g.emoji}</span>${g.label}</button>`).join('')}
       </div>
 
+      ${state.busGroup === 'all' || state.busGroup === 'call' ? `
+      <div class="bus-call">
+        <div class="bc-copy">
+          <span class="bc-emoji" aria-hidden="true">📞</span>
+          <div><strong>읍면 콜버스는 전화로 부르세요</strong><small>청주콜버스 콜센터 ${esc(bus.callPhone || '1533-5785')} · 성인 500원 · 청소년 400원 · 어린이 200원</small></div>
+        </div>
+        <a class="bc-tel" href="tel:${esc(String(bus.callPhone || '1533-5785').replace(/[^0-9+]/g, ''))}" data-action="tel">📞 콜버스 전화 호출 (${esc(bus.callPhone || '1533-5785')})</a>
+        <p class="bc-note">${esc(bus.callPhoneNote || '')}</p>
+      </div>` : ''}
+
       ${groups.map((g) => {
         const items = bus.items.filter((b) => b.group === g.key);
         if (!items.length) return '';
@@ -1036,7 +1193,7 @@
   function render() {
     if (!DATA) return;
     const view = $('#view');
-    const html = { home: viewHome, deals: viewDeals, life: viewLife, news: viewNews, bus: viewBus }[state.tab]();
+    const html = { home: viewHome, deals: viewDeals, life: viewLife, news: viewNews, bus: viewBus, festivals: viewFestivals }[state.tab]();
     view.innerHTML = html;
     view.classList.remove('enter');
     void view.offsetWidth;
@@ -1067,8 +1224,25 @@
     } else {
       slot.innerHTML = '';
     }
+    syncChrome();
     updateFavCount();
   }
+
+  /* 상단 헤더 높이를 재서 '오늘의 쿠팡 특가' 바를 그 바로 아래에 고정한다 */
+  function syncChrome() {
+    const tb = $('#topbar');
+    if (!tb) return;
+    const h = Math.round(tb.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+  }
+  window.addEventListener('resize', syncChrome);
+  window.addEventListener('orientationchange', syncChrome);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncChrome).catch(() => {});
+  function onScroll() {
+    document.body.classList.toggle('is-scrolled', window.scrollY > 6);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   function updateFavCount() {
     const el = $('#favCount');
@@ -1256,6 +1430,12 @@
       render();
     } else if (a === 'news-filter') {
       state.newsFilter = el.dataset.filter;
+      render();
+    } else if (a === 'fest-region') {
+      state.festRegion = el.dataset.region;
+      render();
+    } else if (a === 'toggle-fest-ongoing') {
+      state.festOngoing = !state.festOngoing;
       render();
     } else if (a === 'clear-q') {
       state.q = '';

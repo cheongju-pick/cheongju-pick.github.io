@@ -212,6 +212,17 @@ for b in bus.get("items", []):
     if not b.get("links") or not str(b["links"].get("bis", "")).startswith("http"):
         errors.append(f"{b.get('no')}: 실시간 조회 링크 없음")
 
+# 읍면 콜버스는 전화 호출번호가 있어야 한다
+if not bus.get("callPhone"):
+    errors.append("bus.callPhone (콜버스 콜센터 번호) 없음")
+for b in bus.get("items", []):
+    if b.get("group") == "call":
+        ph = b.get("phone") or bus.get("callPhone")
+        if not ph:
+            errors.append(f"콜버스 {b.get('no')}: 전화번호 없음")
+        elif not re.fullmatch(r"\d{3,4}-\d{3,4}-?\d{0,4}", str(ph)):
+            warnings.append(f"콜버스 {b.get('no')}: 전화번호 형식 확인 {ph}")
+
 # ── 길찾기 링크 (카카오맵 · 네이버지도 · 티맵) ─────
 from urllib.parse import quote
 
@@ -251,6 +262,13 @@ if os.path.exists(appjs_path):
             errors.append(f"js/app.js: 길찾기 코드 없음 ({frag})")
     if "sheet-navi" not in appjs:
         errors.append("js/app.js: 장소 상세 시트에 길찾기 블록이 없음")
+    for frag in ("viewFestivals", "festCard(", "festMini(", "FEST_GROUP", "festMap(", "data-tab=\"festivals\""):
+        if frag not in appjs:
+            errors.append(f"js/app.js: 전국 축제 코드 없음 ({frag})")
+    if "bus-call" not in appjs or "tel:" not in appjs:
+        errors.append("js/app.js: 콜버스 전화 호출 버튼 없음")
+    if bus.get("callPhone") and bus["callPhone"] not in appjs:
+        warnings.append("js/app.js: 콜버스 번호를 데이터(bus.callPhone)에서 읽도록 되어 있는지 확인")
     for frag in ("cheongyak", "CY_KINDS", "cy-facts", "cy-jump", "news-region", "newsDaysFromToday("):
         if frag not in appjs:
             errors.append(f"js/app.js: 청약·분양 코드 없음 ({frag})")
@@ -265,12 +283,49 @@ if os.path.exists(css_path):
                  ".cy-facts", ".cy-jump", ".cy-note", ".news-region"):
         if frag not in css:
             errors.append(f"css/style.css: 청약·분양 스타일 없음 ({frag})")
+    for frag in (".fest-grid", ".fest-card", ".fest-state", ".fest-mini", ".ribbon-slot{", "position:sticky"):
+        if frag not in css:
+            errors.append(f"css/style.css: 축제·고정바 스타일 없음 ({frag})")
+
+# ── 전국 축제 ─────────────────────────────
+fest = load("festivals")
+FEST_REGIONS = ("chungbuk", "seoul", "gyeonggi", "incheon", "gangwon", "chungnam", "daejeon", "sejong",
+                "jeonbuk", "jeonnam", "gwangju", "gyeongbuk", "daegu", "gyeongnam", "busan", "ulsan", "jeju")
+FEST_KINDS = ("빛", "크리스마스", "눈·얼음", "해맞이", "먹거리", "전통", "가족")
+for key in ("updated", "range", "source", "items"):
+    if not fest.get(key):
+        errors.append(f"festivals.{key} 없음")
+fids = set()
+for f in fest["items"]:
+    for k in ("id", "name", "region", "place", "start", "end", "fee", "desc", "link", "linkLabel"):
+        if not f.get(k):
+            errors.append(f"축제 {f.get('name', '?')}: {k} 없음")
+    if f["id"] in fids:
+        errors.append(f"축제 중복 id: {f['id']}")
+    fids.add(f["id"])
+    if f.get("region") not in FEST_REGIONS:
+        errors.append(f"축제 {f['name']}: 알 수 없는 region {f.get('region')}")
+    for k in ("start", "end"):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.get(k, "")):
+            errors.append(f"축제 {f['name']}: {k} 날짜 형식 오류 {f.get(k)}")
+    if f.get("start", "") > f.get("end", ""):
+        errors.append(f"축제 {f['name']}: 시작일이 종료일보다 늦음")
+    if f.get("kind") and f["kind"] not in FEST_KINDS:
+        warnings.append(f"축제 {f['name']}: 알 수 없는 kind {f['kind']}")
+    if not str(f.get("link", "")).startswith("http"):
+        errors.append(f"축제 {f['name']}: 링크 형식 오류")
+    if len(f.get("desc", "")) < 40:
+        warnings.append(f"축제 {f['name']}: 설명이 짧음")
+if len(fest["items"]) < 25:
+    errors.append(f"전국 축제가 {len(fest['items'])}건 (최소 25건 필요)")
+if fest.get("count") and fest["count"] != len(fest["items"]):
+    warnings.append(f"festivals.count {fest['count']} 와 실제 {len(fest['items'])}건이 다름")
 
 # ── 필수 파일 ─────────────────────────────────
 for f in ("index.html", "css/style.css", "js/app.js", "manifest.json", "assets/hero.jpg",
           "assets/og.jpg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-180.png",
           "data/places.json", "data/outing.json", "data/deals.json", "data/news.json",
-          "data/meta.json", "data/bus.json"):
+          "data/meta.json", "data/bus.json", "data/festivals.json"):
     if not os.path.exists(os.path.join(BASE, f)):
         errors.append(f"필수 파일 없음: {f}")
 

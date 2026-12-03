@@ -114,7 +114,16 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;st
 .ghost-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 
 /* ───────────── deal ribbon ───────────── */
-.ribbon-slot{margin:2px 0 0}
+/* 홈에서 아래로 스크롤해도 '오늘의 쿠팡 특가' 바가 헤더 바로 아래에 붙어 따라온다 */
+.ribbon-slot{
+  position:sticky;top:var(--topbar-h,64px);z-index:30;
+  margin:2px calc(-1 * var(--pad)) 0;
+  padding:6px var(--pad) 10px;
+  background:#FFFDF9;
+}
+body.is-scrolled .ribbon-slot{box-shadow:0 12px 22px -22px rgba(15,42,69,.9)}
+body.is-scrolled .topbar{background:rgba(255,253,249,.985);box-shadow:0 1px 0 rgba(22,58,95,.07)}
+.ribbon-slot:empty{display:none}
 .ribbon{
   position:relative;display:flex;align-items:center;gap:14px;
   width:100%;text-align:left;
@@ -969,3 +978,79 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   .find-more-links { flex-direction: column; }
   .find-btn { width: 100%; }
 }
+
+/* ───────────── 전국 축제·행사 ───────────── */
+.fest-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.fest-sum-item{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:15px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);text-align:left;min-width:0}
+button.fest-sum-item{transition:transform .15s ease,border-color .15s ease}
+button.fest-sum-item:hover{transform:translateY(-1px)}
+.fest-sum-item.on{background:linear-gradient(160deg,#E9F7EF,#F7FCF9);border-color:#BFE3CE}
+.fs-emoji{font-size:17px;line-height:1;flex:0 0 auto}
+.fs-text{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.fs-text b{font-size:15px;font-weight:850;letter-spacing:-.03em}
+.fs-text small{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fest-tip{font-size:11.5px;color:var(--muted);font-weight:600;align-self:center}
+.fest-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px;align-items:start}
+.fest-card{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.fest-card.ongoing{border-color:#BFE3CE;box-shadow:0 1px 2px rgba(20,122,82,.08),0 14px 28px -22px rgba(20,122,82,.6)}
+.fest-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fest-state{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#F1EEE7;color:var(--off)}
+.fest-state.ongoing{background:var(--open-bg);color:var(--open)}
+.fest-state.upcoming{background:var(--cool-bg);color:var(--cool)}
+.fest-state.ongoing i{width:6px;height:6px;border-radius:999px;background:var(--open)}
+.fest-dday{font-size:11px;font-weight:800;color:var(--terra-deep)}
+.fest-kind{font-size:11px;font-weight:700;color:var(--ink-soft)}
+.fest-area{margin-left:auto;font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap}
+.fest-card h3{font-size:16.5px;font-weight:850;letter-spacing:-.03em;line-height:1.35}
+.fest-when{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--ink-soft);font-weight:700}
+.fest-when b{font-weight:850;color:var(--forest)}
+.fest-place{font-size:12.5px;color:var(--muted);font-weight:600}
+.fest-desc{font-size:13px;color:var(--ink-soft);line-height:1.62}
+.fest-fee{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:4px 9px;border-radius:9px;background:var(--gold-soft);color:#8A4A12;font-size:11.5px;font-weight:800}
+.fest-actions{display:flex;align-items:center;gap:7px;margin-top:4px;flex-wrap:wrap}
+.fest-actions .cta.small{flex:1 1 auto}
+.fest-map{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:750;color:var(--ink-soft)}
+.fest-map.kakao{border-color:#F6E0A8;background:#FFF9E8;color:#7A5B00}
+.fest-map.naver{border-color:#CFE7D2;background:#F1FAF2;color:#1B6B2E}
+.fest-mini-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.fest-mini{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:15px;background:#fff;border:1px solid var(--line);text-align:left;box-shadow:var(--shadow-sm);transition:transform .15s ease,border-color .15s ease}
+.fest-mini:hover{transform:translateY(-1px);border-color:#CBD9E6}
+.fm-emoji{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--gold-soft);font-size:16px}
+.fm-body{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25}
+.fm-body strong{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-body small{font-size:11px;color:var(--muted);font-weight:600}
+.fm-dday{font-size:11.5px;font-weight:850;color:var(--forest);background:var(--forest-soft);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.fm-dday.ongoing{background:var(--open-bg);color:var(--open)}
+.fm-dday.upcoming{background:var(--cool-bg);color:var(--cool)}
+@media (min-width:640px){
+  .fest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fest-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:960px){
+  .fest-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .fest-sum{gap:6px}
+  .fest-sum-item{padding:9px 10px;gap:7px}
+  .fs-text b{font-size:14px}
+  .fs-text small{font-size:10px}
+  .fest-tip{display:none}
+  .fest-card{padding:14px;border-radius:17px}
+  .fest-card h3{font-size:15.5px}
+  .fest-actions .cta.small{flex:1 1 100%}
+  .fest-map{flex:1 1 0}
+}
+
+/* ───────────── 읍면 콜버스 전화 호출 ───────────── */
+.bus-call{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#EAF2FB 0%,#F7FBFF 100%);border:1px solid #D3E0EE}
+.bc-copy{display:flex;align-items:center;gap:11px}
+.bc-emoji{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid #D3E0EE;font-size:19px}
+.bc-copy strong{display:block;font-size:14.5px;font-weight:850;letter-spacing:-.02em}
+.bc-copy small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.45}
+.bc-tel{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;background:linear-gradient(160deg,#1E7D57,#10603F);color:#fff;font-weight:850;font-size:15px;letter-spacing:-.02em;box-shadow:0 12px 24px -14px rgba(16,96,63,.85);transition:transform .15s ease,filter .15s ease}
+.bc-tel:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.bc-note{font-size:11.5px;color:var(--muted);line-height:1.5}
+.bus-callno{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:5px 10px;border-radius:9px;background:#EAF2FB;color:#2F5F93;font-size:12px;font-weight:750}
+.bus-callno a{font-weight:850;text-decoration:underline;text-underline-offset:2px}
+.cta.call{background:linear-gradient(160deg,#1E7D57,#10603F);box-shadow:0 12px 24px -14px rgba(16,96,63,.85)}
+.cta.small.wide{width:100%}
