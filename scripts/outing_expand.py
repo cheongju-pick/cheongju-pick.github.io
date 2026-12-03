@@ -461,6 +461,8 @@ def apply():
         cat = d.get("cat") or ""
         if any(x in cat for x in ("음식", "해물", "생선", "숙박", "요리", "주점", "카페")):
             continue
+        if d.get("cat1") == "음식점":
+            continue
         t = type_of({"last_cate_name": cat, "cate_name_depth3": d.get("cat3") or "",
                      "cate_name_depth2": d.get("cat2") or "", "name": d["name"]}) or c["type"]
         cands.append({"c": c, "d": d, "addr": addr, "prov": pr, "type": t})
@@ -493,6 +495,9 @@ def apply():
             skipped += 1
             return False
         if (d.get("ratingCount") or 0) < (1 if relax else MIN_REVIEW.get(t, 2)):
+            skipped += 1
+            return False
+        if d.get("rating") and (d.get("ratingCount") or 0) >= 30 and d["rating"] < 2.5:
             skipped += 1
             return False
         if any(haversine(lat, lng, aa, bb) < 300 for aa, bb in coords):
