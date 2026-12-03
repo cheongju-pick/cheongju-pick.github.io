@@ -26,3 +26,8 @@ data/medical/candidates.json
 data/medical/queries.json
 data/medical/panel/
 data/medical/new-items.json
+data/food/candidates.json
+data/food/candidates-sel.json
+data/food/queries.json
+data/food/panel/
+data/food/new-items.json

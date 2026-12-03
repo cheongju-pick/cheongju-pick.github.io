@@ -5,6 +5,9 @@
 
 - 주소: https://cheongju-pick.github.io/
 - 권역: 상당구 · 서원구 · 흥덕구 · 청원구 (오송읍·오창읍 등 읍·면 포함)
+- **식당·맛집 6,839곳 · 술집·야식 498곳**: 카카오맵 검색·장소 상세로 청주 전지역(구·동·읍면)을 훑어 실제 영업 중인 가게를 모았습니다.
+  한식·고기·국밥·중식·일식·양식·분식·치킨·회·족발·피자·아시안부터 호프·이자카야·포차·와인바·칵테일바·야식까지,
+  동·음식종류·24시간·심야·주말영업 태그와 요일별 영업시간(브레이크타임 포함)·전화·카카오 별점을 붙였습니다.
 - **병의원·약국**: 카카오맵 장소 상세로 확인한 병의원 1198곳·약국 438곳. 진료과·동·주말진료·야간진료·응급실·공휴일약국 태그를 붙입니다.
 - 핵심 화면: **지금 문 연 가게** — KST 기준으로 실제 영업시간을 판정합니다. 자정을 넘겨 여는 술집·야식집
   (`19:00~04:00`)은 어제 시작된 영업으로 이어서 계산하고, 24시간 매장은 `always: true`로 표시합니다.
@@ -22,7 +25,7 @@
 index.html            화면 전체 (앱 셸, 시트, 설치 안내 모달)
 css/style.css         디자인 토큰과 전체 스타일
 js/app.js             라우팅·필터·검색·영업상태·거리계산·버스·특가 필터
-data/places.json      청주 생활정보 2794곳 (지역·좌표·전화·요일별 영업시간)
+data/places.json      청주 생활정보 9719곳 (지역·좌표·전화·요일별 영업시간)
 data/outing.json      아이랑·나들이 83곳 (청주 + 전국, province 필드로 필터)
 data/bus.json         청주 버스 12개 노선 + 실시간 조회 링크
 data/deals.json       쿠팡 파트너스 특가 31건 (카테고리 포함)
@@ -45,7 +48,15 @@ python3 scripts/medical_panel.py     # 장소 상세(주소·좌표·전화·요
 python3 scripts/medical_build.py --write   # 중복 제거 후 places.json 병합
 ```
 
-원본 수집 캐시(`data/raw*`, `data/*-cache/`, `data/medical/`)는 저장소에 올리지 않습니다.
+식당·맛집·술집은 시 전체 음식 키워드와 동·읍면 질의로 후보를 모은 뒤 같은 방식으로 병합합니다.
+
+```bash
+python3 scripts/food_collect.py      # 시 전체 업종 키워드 + 동·읍면 × 맛집·식당·술집·야식 (data/food/candidates.json)
+python3 scripts/food_panel.py        # 장소 상세(주소·좌표·전화·요일별 영업시간·상태) 수집
+python3 scripts/food_build.py --write  # food/bar 분류·중복 제거 후 places.json 병합
+```
+
+원본 수집 캐시(`data/raw*`, `data/*-cache/`, `data/medical/`, `data/food/`)는 저장소에 올리지 않습니다.
 
 ## 배포
 
