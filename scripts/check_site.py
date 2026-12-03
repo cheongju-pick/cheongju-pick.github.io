@@ -115,6 +115,45 @@ for n in dev_items:
     if len(n.get("summary", "")) < 80:
         errors.append(f"개발 소식 {n.get('title')}: 내용이 너무 짧음")
 
+# ── 청약·분양 소식 ─────────────────────────
+CY_KINDS = ("cheongyak", "lease", "upcoming")
+CY_LINK_HOSTS = ("applyhome.co.kr", "apply.lh.or.kr", "cheongju.go.kr", "cjhousewell.co.kr")
+
+news_ids = set()
+for n in news["items"]:
+    if n.get("id") in news_ids:
+        errors.append(f"소식 중복 id: {n.get('id')}")
+    news_ids.add(n.get("id"))
+
+cy_items = [n for n in news["items"] if n.get("kind") or n.get("cat") == "청약"]
+if len(cy_items) < 6:
+    errors.append(f"청약·분양 소식이 {len(cy_items)}건 (최소 6건 필요)")
+for n in cy_items:
+    title = n.get("title", "?")
+    if n.get("cat") != "청약":
+        errors.append(f"청약 소식 {title}: cat 은 '청약'")
+    if n.get("kind") not in CY_KINDS:
+        errors.append(f"청약 소식 {title}: kind 값 오류 {n.get('kind')}")
+    for k in ("region", "scale", "schedule"):
+        if not n.get(k):
+            errors.append(f"청약 소식 {title}: {k} 없음")
+    if len(n.get("summary", "")) < 80:
+        errors.append(f"청약 소식 {title}: 내용이 너무 짧음")
+    link = str(n.get("link", ""))
+    if not link.startswith("http"):
+        errors.append(f"청약 소식 {title}: 공고 링크 없음")
+    elif not any(h in link for h in CY_LINK_HOSTS):
+        errors.append(f"청약 소식 {title}: 출처가 청약홈·LH·청주시가 아님 {link}")
+    if n.get("kind") == "upcoming":
+        chip = n.get("chip") or {}
+        if not chip.get("top") or not chip.get("main"):
+            errors.append(f"청약 소식 {title}: 분양 예정은 chip(top·main) 필요")
+        if n.get("soon") or n.get("hot"):
+            warnings.append(f"청약 소식 {title}: 분양 예정인데 임박 표시가 있음")
+    else:
+        if n.get("chip"):
+            errors.append(f"청약 소식 {title}: 확정 일정 항목에 chip 이 있음")
+
 # ── 별점 (카카오맵 기준) ─────────────────────
 for p in places + outing:
     r = p.get("rating")
@@ -206,6 +245,9 @@ if os.path.exists(appjs_path):
             errors.append(f"js/app.js: 길찾기 코드 없음 ({frag})")
     if "sheet-navi" not in appjs:
         errors.append("js/app.js: 장소 상세 시트에 길찾기 블록이 없음")
+    for frag in ("cheongyak", "CY_KINDS", "cy-facts", "cy-jump", "news-region", "newsDaysFromToday("):
+        if frag not in appjs:
+            errors.append(f"js/app.js: 청약·분양 코드 없음 ({frag})")
 
 css_path = os.path.join(BASE, "css", "style.css")
 if os.path.exists(css_path):
@@ -213,6 +255,10 @@ if os.path.exists(css_path):
     for frag in (".navi-grid", ".navi-btn", ".navi-kakao", ".navi-naver", ".navi-tmap"):
         if frag not in css:
             errors.append(f"css/style.css: 길찾기 스타일 없음 ({frag})")
+    for frag in (".news-dev.cy.cheongyak", ".news-dev.cy.lease", ".news-dev.cy.upcoming",
+                 ".cy-facts", ".cy-jump", ".cy-note", ".news-region"):
+        if frag not in css:
+            errors.append(f"css/style.css: 청약·분양 스타일 없음 ({frag})")
 
 # ── 필수 파일 ─────────────────────────────────
 for f in ("index.html", "css/style.css", "js/app.js", "manifest.json", "assets/hero.jpg",
@@ -248,7 +294,7 @@ for f in ("index.html", "js/app.js", "css/style.css", "manifest.json", "data/met
     if "서" + "산" in txt or "seo" + "san" in txt.lower():
         warnings.append(f"{f}: 이전 지역명이 남아 있음")
 
-print(f"장소 {len(places)}곳 · 나들이 {len(outing)}곳 · 특가 {len(deals['items'])}건 · 소식 {len(news['items'])}건 · 버스 {len(bus.get('items', []))}개 노선")
+print(f"장소 {len(places)}곳 · 나들이 {len(outing)}곳 · 특가 {len(deals['items'])}건 · 소식 {len(news['items'])}건(청약 {len(cy_items)}) · 버스 {len(bus.get('items', []))}개 노선")
 for w in warnings:
     print("WARN", w)
 for e in errors:

@@ -443,24 +443,55 @@
     </article>`;
   }
 
+  const CY_KINDS = {
+    cheongyak: { label: '청약 발표·계약', emoji: '📝' },
+    lease: { label: '공공임대', emoji: '🏠' },
+    upcoming: { label: '분양 예정', emoji: '🏗' }
+  };
+  function kstYear() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric' }).format(new Date()).slice(0, 4);
+  }
+  function kstToday() {
+    return new Date(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) + 'T00:00:00+09:00').getTime();
+  }
+  function newsDaysFromToday(n) {
+    const t = new Date(String(n.date) + 'T00:00:00+09:00').getTime();
+    if (!isFinite(t)) return 999;
+    return Math.round((t - kstToday()) / 86400000);
+  }
+
   function newsCard(n) {
-    const [, mm, dd] = n.date.split('-');
+    const [yy, mm, dd] = String(n.date).split('-');
+    const chipTop = n.chip && n.chip.top ? n.chip.top : (yy === kstYear() ? `${mm}월` : `${yy}년`);
+    const chipMain = n.chip && n.chip.main ? n.chip.main : dd;
     const dev = n.dev
       ? `<span class="news-dev ${esc(n.dev)}">${n.dev === 'confirmed' ? '🏗 개발 확정' : '🕒 개발 예정·추진'}</span>`
       : '';
+    const cyKind = n.kind ? (CY_KINDS[n.kind] || CY_KINDS.cheongyak) : null;
+    const cyBadge = cyKind
+      ? `<span class="news-dev cy ${esc(n.kind)}">${cyKind.emoji} ${esc(cyKind.label)}</span>`
+      : '';
+    const cyFacts = n.kind ? `<div class="cy-facts">
+          <div><small>위치</small><b>${esc(n.region || '')}</b></div>
+          <div><small>규모</small><b>${esc(n.scale || '')}</b></div>
+          <div><small>일정</small><b class="cy-when">${esc(n.schedule || '')}</b></div>
+        </div>` : '';
     const links = [
       n.link ? `<a class="news-link" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.linkLabel || '자세히')} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : '',
       n.link2 ? `<a class="news-link" href="${esc(n.link2)}" target="_blank" rel="noopener">${esc(n.link2Label || '더 보기')} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : ''
     ].join('');
-    return `<article class="news-card${n.dev ? ' dev' : ''}">
-      <div class="date-chip"><small>${esc(mm)}월</small><b>${esc(dd)}</b></div>
+    const cls = n.dev ? ' dev' : (n.kind ? ' cy' : '');
+    return `<article class="news-card${cls}">
+      <div class="date-chip${n.kind ? ' cy' : ''}"><small>${esc(chipTop)}</small><b>${esc(chipMain)}</b></div>
       <div class="news-body">
         <div class="news-meta">
-          ${dev}${n.dev ? '' : `<span class="news-cat">${esc(n.cat)}</span>`}
-          ${n.hot ? '<span class="news-hot">이번 주</span>' : ''}
+          ${dev}${cyBadge}${n.dev || n.kind ? '' : `<span class="news-cat">${esc(n.cat)}</span>`}
+          ${n.kind && n.region ? `<span class="news-region">📍 ${esc(n.region)}</span>` : ''}
+          ${n.soon ? '<span class="news-hot soon">⏰ 임박</span>' : (n.hot ? '<span class="news-hot">이번 주</span>' : '')}
         </div>
         <h3>${esc(n.title)}</h3>
         <p>${esc(n.summary)}</p>
+        ${cyFacts}
         <div class="news-foot"><span class="news-src">${esc(n.meta || '')}</span>${links}</div>
       </div>
     </article>`;
@@ -468,6 +499,7 @@
 
   const NEWS_FILTERS = [
     { key: 'all', label: '전체', emoji: '✨' },
+    { key: 'cheongyak', label: '청약·분양', emoji: '🏢' },
     { key: 'dev', label: '개발 확정·예정', emoji: '🏗' },
     { key: 'confirmed', label: '개발 확정', emoji: '✅' },
     { key: 'planned', label: '개발 예정·추진', emoji: '🕒' },
@@ -475,10 +507,11 @@
   ];
   function matchNewsFilter(n, key) {
     if (!key || key === 'all') return true;
+    if (key === 'cheongyak') return !!n.kind || n.cat === '청약';
     if (key === 'dev') return !!n.dev;
     if (key === 'confirmed') return n.dev === 'confirmed';
     if (key === 'planned') return n.dev === 'planned';
-    if (key === 'life') return !n.dev;
+    if (key === 'life') return !n.dev && !n.kind && n.cat !== '청약';
     return n.cat === key;
   }
 
@@ -499,9 +532,17 @@
       .slice(0, 8);
     const lateNight = DATA.places.filter((p) => EAT_CATS.includes(p.cat) && isOpenNow(p, now) && (p.always || (closeMinutesOf(p, now) || 0) > 24 * 60)).length;
     const weekendPicks = DATA.outing.items.filter((p) => p.province === 'cheongju').slice(0, 4);
-    const news = DATA.news.items.slice(0, 3);
+    const newsRanked = DATA.news.items.slice().sort((a, b) => {
+      const da = newsDaysFromToday(a), db = newsDaysFromToday(b);
+      const ka = da >= 0 ? da : 100 + Math.abs(da);
+      const kb = db >= 0 ? db : 100 + Math.abs(db);
+      return ka - kb;
+    });
+    const news = newsRanked.slice(0, 3);
     const devCount = DATA.news.items.filter((n) => n.dev).length;
-    const lifeCount = DATA.news.items.filter((n) => !n.dev).length;
+    const cyCount = DATA.news.items.filter((n) => !!n.kind).length;
+    const cySoon = DATA.news.items.filter((n) => n.kind && newsDaysFromToday(n) >= 0 && newsDaysFromToday(n) <= 7).length;
+    const lifeCount = DATA.news.items.filter((n) => !n.dev && !n.kind).length;
 
     return `
     <section class="hero" aria-labelledby="heroTitle">
@@ -592,11 +633,17 @@
 
     <section class="section" aria-labelledby="newsTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">CHEONGJU NEWS</span><h2 id="newsTitle">이번 주 청주 소식</h2><span class="sub">개발 확정·예정 사업 ${devCount}건과 공연·축제·혜택을 골랐어요</span></div>
+        <div class="titles"><span class="eyebrow">CHEONGJU NEWS</span><h2 id="newsTitle">이번 주 청주 소식</h2><span class="sub">개발 확정·예정 ${devCount}건, 청약·분양 ${cyCount}건, 공연·혜택을 골랐어요</span></div>
         <a class="more" href="#/news">전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       </div>
       <div class="news-grid">${news.map(newsCard).join('')}</div>
+      <a class="cy-jump" href="#/news?filter=cheongyak">
+        <span class="cj-ico" aria-hidden="true">🏢</span>
+        <span class="cj-copy"><strong>청약·분양 모아보기</strong><small>${cySoon ? `당첨 발표·계약 임박 ${cySoon}건 · ` : ''}청약홈·LH 공고 ${cyCount}건</small></span>
+        <span class="cj-go" aria-hidden="true">→</span>
+      </a>
       <div class="home-news-filter">
+        <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="cheongyak">🏢 청약·분양 <b style="font-weight:850">${cyCount}</b></button>
         <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="dev">🏗 개발 확정·예정 <b style="font-weight:850">${devCount}</b></button>
         <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="life">🎉 생활·행사 <b style="font-weight:850">${lifeCount}</b></button>
       </div>
@@ -830,19 +877,23 @@
 
   function viewNews() {
     const all = DATA.news.items;
+    const cyMode = state.newsFilter === 'cheongyak';
     const list = all.filter((n) => matchNewsFilter(n, state.newsFilter))
-      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      .sort(cyMode
+        ? (a, b) => String(a.date).localeCompare(String(b.date))
+        : (a, b) => String(b.date).localeCompare(String(a.date)));
     const cnt = (k) => all.filter((n) => matchNewsFilter(n, k)).length;
     return `
     <section class="section" style="margin-top:14px" aria-labelledby="newsPageTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">CHEONGJU NOW</span><h2 id="newsPageTitle">청주 소식 · 혜택</h2><span class="sub">개발 확정·예정 사업 ${cnt('dev')}건과 공연·행사·생활 혜택을 모았어요</span></div>
+        <div class="titles"><span class="eyebrow">CHEONGJU NOW</span><h2 id="newsPageTitle">청주 소식 · 혜택</h2><span class="sub">개발 ${cnt('dev')}건 · 청약·분양 ${cnt('cheongyak')}건 · 공연·행사·혜택 ${cnt('life')}건</span></div>
       </div>
       <div class="chips" role="group" aria-label="소식 분류" style="margin-top:0">
         ${NEWS_FILTERS.map((f) => `<button class="chip" type="button" data-action="news-filter" data-filter="${f.key}" aria-pressed="${state.newsFilter === f.key}"><span class="c-emoji">${f.emoji}</span>${f.label} <b style="font-weight:850">${cnt(f.key)}</b></button>`).join('')}
       </div>
+      ${cyMode ? '<p class="cy-note">🏢 청약홈(아파트·오피스텔)과 LH 청약플러스(공공임대) 공고를 확인해 정리했어요. 발표·계약일이 가까운 순서입니다.</p>' : ''}
       <div class="news-grid" style="margin-top:14px">${list.map(newsCard).join('')}</div>
-      <p class="disclosure" style="margin-top:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>개발 소식은 청주시·충북도·국토교통부 보도자료와 고시, 언론 보도로 확인한 내용만 실었어요. 사업 일정은 인허가·보상 절차에 따라 바뀔 수 있습니다. 공연·행사 일정도 주최 측 사정으로 바뀔 수 있으니 예매 전 공식 공지를 확인해 주세요.</p>
+      <p class="disclosure" style="margin-top:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>개발 소식은 청주시·충북도·국토교통부 보도자료와 고시, 언론 보도로 확인한 내용만 실었어요. 청약·분양 일정은 청약홈과 LH 청약플러스 공고를 기준으로 2026년 12월 3일에 확인한 값이며, 공고 정정이나 사업 진행 상황에 따라 발표·계약일과 세대수가 바뀔 수 있습니다. 신청 전에 공고문 원문을 꼭 확인해 주세요. 사업 일정은 인허가·보상 절차에 따라 바뀔 수 있습니다. 공연·행사 일정도 주최 측 사정으로 바뀔 수 있으니 예매 전 공식 공지를 확인해 주세요.</p>
     </section>`;
   }
 
