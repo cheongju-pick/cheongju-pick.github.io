@@ -7,7 +7,9 @@ errors, warnings = [], []
 
 CATS = ("food", "cafe", "bar", "medical", "pharmacy", "mart", "outing", "life")
 REGIONS = ("sangdang", "seowon", "heungdeok", "cheongwon")
-PROVINCES = ("cheongju", "chungbuk", "chungnam", "gyeonggi", "seoul", "gangwon", "jeolla", "gyeongsang", "jeju")
+PROVINCES = ("cheongju", "seoul", "gyeonggi", "incheon", "chungbuk", "chungnam", "daejeon", "sejong",
+             "gangwon", "jeonbuk", "jeonnam", "gwangju", "gyeongbuk", "daegu", "gyeongnam", "busan",
+             "ulsan", "jeju")
 DEAL_CATS = ("living", "food", "baby", "appliance")
 BUS_GROUPS = ("express", "city", "outer", "call")
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")

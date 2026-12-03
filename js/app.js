@@ -41,13 +41,22 @@
   const PROVINCES = [
     { key: 'all', label: '전체' },
     { key: 'cheongju', label: '청주' },
-    { key: 'chungbuk', label: '충북·대전' },
-    { key: 'chungnam', label: '충남' },
-    { key: 'gyeonggi', label: '경기' },
     { key: 'seoul', label: '서울' },
+    { key: 'gyeonggi', label: '경기' },
+    { key: 'incheon', label: '인천' },
+    { key: 'chungbuk', label: '충북' },
+    { key: 'chungnam', label: '충남' },
+    { key: 'daejeon', label: '대전' },
+    { key: 'sejong', label: '세종' },
     { key: 'gangwon', label: '강원' },
-    { key: 'jeolla', label: '전라' },
-    { key: 'gyeongsang', label: '경상' },
+    { key: 'jeonbuk', label: '전북' },
+    { key: 'jeonnam', label: '전남' },
+    { key: 'gwangju', label: '광주' },
+    { key: 'gyeongbuk', label: '경북' },
+    { key: 'daegu', label: '대구' },
+    { key: 'gyeongnam', label: '경남' },
+    { key: 'busan', label: '부산' },
+    { key: 'ulsan', label: '울산' },
     { key: 'jeju', label: '제주' }
   ];
   const PROVINCE = Object.fromEntries(PROVINCES.map((p) => [p.key, p.label]));
@@ -925,8 +934,12 @@
 
       <p class="disclosure" style="margin-top:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${esc(DATA.deals.priceNote)}</p>
 
-      <a class="archive-item" href="https://blog.naver.com/wns9022" target="_blank" rel="noopener" style="margin-top:14px;background:#EAF1F8;border-color:#D3E0EE">
-        <div class="a-main"><strong>통키의 데일리 브리핑 블로그</strong><small>매일 아침 쿠팡최저가와 청주 소식을 글로 정리해요</small></div>
+      <a class="archive-item" href="https://tongki-daily.tistory.com" target="_blank" rel="noopener" style="margin-top:14px;background:#EAF1F8;border-color:#D3E0EE">
+        <div class="a-main"><strong>통키의 데일리 브리핑 (티스토리)</strong><small>매일 아침 쿠팡최저가와 청주 소식을 글로 정리해요</small></div>
+        <div class="a-price"><b>바로가기 ↗</b></div>
+      </a>
+      <a class="archive-item" href="https://x.com/tongki_deal" target="_blank" rel="noopener" style="margin-top:8px;background:#F3F6FB;border-color:#D8E2F0">
+        <div class="a-main"><strong>통키 핫딜·최저가 (X)</strong><small>매일 아침·저녁 쿠팡 최저가와 핫딜을 실시간으로 올려요</small></div>
         <div class="a-price"><b>바로가기 ↗</b></div>
       </a>
     </section>`;

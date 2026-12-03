@@ -11,7 +11,8 @@
 - **병의원·약국**: 카카오맵 장소 상세로 확인한 병의원 1198곳·약국 438곳. 진료과·동·주말진료·야간진료·응급실·공휴일약국 태그를 붙입니다.
 - 핵심 화면: **지금 문 연 가게** — KST 기준으로 실제 영업시간을 판정합니다. 자정을 넘겨 여는 술집·야식집
   (`19:00~04:00`)은 어제 시작된 영업으로 이어서 계산하고, 24시간 매장은 `always: true`로 표시합니다.
-- **아이랑·나들이**: `outing.json`(청주 11곳 + 전국 72곳)을 도/권역 필터(전체·청주·충북·대전·충남·경기·서울·강원·전라·경상·제주)로 봅니다.
+- **아이랑·나들이**: `outing.json` 511곳(청주 23곳 + 전국 488곳)을 시·도 필터(전체·청주·서울·경기·인천·충북·충남·대전·세종·강원·전북·전남·광주·경북·대구·경남·부산·울산·제주)로 봅니다.
+  어린이박물관·과학관·동물원·식물원·아쿠아리움·테마파크·키즈파크·수목원·자연휴양림·목장·체험농장·케이블카·전망대·해수욕장까지 17개 시·도에서 15~49곳씩 담았고, 운영시간·전화·카카오 별점·영업상태를 카카오맵 장소 상세로 확인했습니다.
 - **버스정보**: `bus.json` — 급행(747·502·105)·도심순환(831·832·841·842)·오창외곽(711·717·50-1·50-2)·읍면 콜버스의
   첫차·막차·배차와 BIS/카카오맵 실시간 조회 링크. 정적 데이터라 조회에 티켓을 쓰지 않습니다.
 - **오늘의 특가**: 카테고리(생필품·식품·육아·키즈·생활가전) 필터와 정렬(추천·할인율·낮은가격)을 지원합니다.
@@ -26,7 +27,7 @@ index.html            화면 전체 (앱 셸, 시트, 설치 안내 모달)
 css/style.css         디자인 토큰과 전체 스타일
 js/app.js             라우팅·필터·검색·영업상태·거리계산·버스·특가 필터
 data/places.json      청주 생활정보 9719곳 (지역·좌표·전화·요일별 영업시간)
-data/outing.json      아이랑·나들이 83곳 (청주 + 전국, province 필드로 필터)
+data/outing.json      아이랑·나들이 511곳 (청주 포함 17개 시·도, province 필드로 필터)
 data/bus.json         청주 버스 12개 노선 + 실시간 조회 링크
 data/deals.json       쿠팡 파트너스 특가 31건 (카테고리 포함)
 data/news.json        청주 소식·행사·혜택 + 청약·분양 일정(kind 필드)
@@ -46,6 +47,15 @@ python3 scripts/check_site.py   # 검사
 python3 scripts/medical_collect.py   # 구·동·읍면 × 진료과 후보 수집 (data/medical/candidates.json)
 python3 scripts/medical_panel.py     # 장소 상세(주소·좌표·전화·요일별 영업시간·상태) 수집
 python3 scripts/medical_build.py --write   # 중복 제거 후 places.json 병합
+```
+
+아이랑·나들이는 시·도·지역 키워드로 후보를 모은 뒤 카카오맵 장소 상세로 검증해 `outing.json` 에 병합합니다.
+
+```bash
+python3 scripts/outing_expand.py collect   # 시·도·지역 × 키워드 검색 (data/outing/pool.json)
+python3 scripts/outing_expand.py select    # 시·도별 유형 쿼터로 선별 (data/outing/selected.json)
+python3 scripts/outing_expand.py enrich    # 장소 상세: 주소·좌표·전화·운영시간·별점·영업상태
+python3 scripts/outing_expand.py apply     # 중복 제거 후 outing.json 병합
 ```
 
 식당·맛집·술집은 시 전체 음식 키워드와 동·읍면 질의로 후보를 모은 뒤 같은 방식으로 병합합니다.
