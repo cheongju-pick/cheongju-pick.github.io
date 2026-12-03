@@ -79,8 +79,10 @@
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
     openOnly: false, favOnly: false, late: false, newsFilter: 'all',
     province: 'all', dealCat: 'all', dealSort: 'pick', busGroup: 'all',
-    geo: null, geoAsked: false
+    geo: null, geoAsked: false, listLimit: 36
   };
+  const LIST_STEP = 40;
+  function resetLimit() { state.listLimit = 36; }
 
   let DATA = null;
   let favs = new Set();
@@ -112,7 +114,7 @@
     if (!p.hours) {
       if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래는 전화 확인' };
       if (visit) return { key: 'unknown', label: '시간 확인', detail: p.hoursNote ? '' : '' };
-      return { key: 'unknown', label: '시간 확인', detail: '' };
+      return { key: 'unknown', label: eat ? '영업시간 확인' : '시간 확인', detail: '' };
     }
     const prevDay = DAY_KEYS[(DAY_KEYS.indexOf(now.day) + 6) % 7];
     const prev = p.hours[prevDay];
@@ -235,6 +237,7 @@
     state.favOnly = params.get('fav') === '1';
     state.late = params.get('late') === '1';
     if (params.has('q')) state.q = params.get('q');
+    resetLimit();
     render();
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -409,7 +412,7 @@
         <h3>${p.cat === 'outing' ? '운영 시간' : '영업시간'}</h3>
         <table class="hours-table"><tbody>${rows}</tbody></table>
         ${p.hoursNote ? `<p class="hours-note">${esc(p.hoursNote)}</p>` : ''}
-        ${p.hours ? '<p class="hours-note">2026-12-02 확인 기준 · 방문 전 전화 확인을 권합니다.</p>' : ''}
+        ${p.hours ? '<p class="hours-note">2026-12-03 확인 기준 · 방문 전 전화 확인을 권합니다.</p>' : '<p class="hours-note">영업시간이 확인되지 않았어요. 전화로 확인하시면 헛걸음이 없습니다.</p>'}
         ${p.rating ? '<p class="hours-note">별점·후기는 카카오맵 기준입니다. 확인 시점에 따라 달라질 수 있어요.</p>' : ''}
       </div>
       <div class="sheet-map">
@@ -773,9 +776,9 @@
         </div>
       </div>
       <div class="result-line" id="resultLine">${resultText(list)}</div>
-      <div class="places-grid" id="placeList">${list.map((p) => placeCard(p)).join('')}</div>
-      ${list.length ? '' : emptyState()}
-      <p class="disclosure" style="margin-top:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${isOuting ? '나들이 명소의 운영시간·요금은 2026-12-02에 확인한 값이며, 계절·행사에 따라 바뀔 수 있습니다. 방문 전 시설 홈페이지나 전화로 확인하세요.' : '영업시간은 2026-12-02 확인 기준이에요. 자정을 넘겨 여는 술집·야식집도 반영했지만, 방문 전 전화 한 번으로 확인하시면 헛걸음이 없습니다. 배달앱에 안 올라온 동네 가게도 전화번호로 바로 주문할 수 있어요.'}</p>
+      <div class="places-grid" id="placeList">${list.slice(0, state.listLimit).map((p) => placeCard(p)).join('')}</div>
+      <div id="listFoot">${list.length ? moreButtonHtml(list) + findMoreBlock() : emptyState()}</div>
+      <p class="disclosure" style="margin-top:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${isOuting ? '나들이 명소의 운영시간·요금은 2026-12-03에 확인한 값이며, 계절·행사에 따라 바뀔 수 있습니다. 방문 전 시설 홈페이지나 전화로 확인하세요.' : '영업시간은 2026-12-03 확인 기준이에요. 자정을 넘겨 여는 술집·야식집도 반영했지만, 방문 전 전화 한 번으로 확인하시면 헛걸음이 없습니다. 배달앱에 안 올라온 동네 가게도 전화번호로 바로 주문할 수 있어요.'}</p>
     </section>`;
   }
 
@@ -797,13 +800,50 @@
       <span>${state.sort === 'distance' && state.geo ? '내 위치 기준' : `${now.clock} 기준`}</span>`;
   }
 
+  function searchHint() {
+    const q = state.q.trim();
+    if (q) return q.includes('청주') ? q : q + ' 청주';
+    const parts = [];
+    if (state.region !== 'all') parts.push(REGION[state.region]);
+    if (state.cat !== 'all' && state.cat !== 'outing') parts.push(CAT[state.cat].label.split('·')[0]);
+    return ('청주 ' + parts.join(' ')).trim() || '청주 맛집';
+  }
+  function findMoreBlock() {
+    if (state.cat === 'outing') return '';
+    const q = searchHint();
+    const enc = encodeURIComponent(q);
+    const label = esc(q);
+    return `<div class="find-more">
+      <p>찾는 가게가 아직 없나요? <b>'${label}'</b>로 지도에서 더 찾아보세요.</p>
+      <div class="find-more-links">
+        <a class="find-btn naver" href="https://map.naver.com/p/search/${enc}" target="_blank" rel="noopener">🟢 네이버 지도에서 '${label}' 더 찾기</a>
+        <a class="find-btn kakao" href="https://map.kakao.com/?q=${enc}" target="_blank" rel="noopener">🟡 카카오맵에서 더 찾기</a>
+      </div>
+    </div>`;
+  }
   function emptyState() {
     return `<div class="empty">
       <div class="e-emoji">🔎</div>
       <h3>조건에 맞는 곳이 없어요</h3>
       <p>검색어를 줄이거나 다른 권역·분류를 골라 보세요.</p>
       <button class="cta small" type="button" data-action="reset">필터 초기화</button>
-    </div>`;
+    </div>${findMoreBlock()}`;
+  }
+  function morePlaces() {
+    const grid = document.getElementById('placeList');
+    if (!grid) return;
+    const list = filteredPlaces();
+    const start = state.listLimit;
+    const next = list.slice(start, start + LIST_STEP);
+    if (!next.length) return;
+    grid.insertAdjacentHTML('beforeend', next.map((p) => placeCard(p)).join(''));
+    state.listLimit = start + next.length;
+    const btn = document.getElementById('moreBtn');
+    if (btn) {
+      const rest = list.length - state.listLimit;
+      if (rest <= 0) btn.parentElement.remove();
+      else btn.textContent = `더 보기 (${rest}곳 남음)`;
+    }
   }
 
   function sortDeals(items) {
@@ -1011,17 +1051,19 @@
   }
 
   function refreshList() {
+    resetLimit();
     const list = filteredPlaces();
     const box = $('#placeList');
     const line = $('#resultLine');
-    if (box) box.innerHTML = list.map((p) => placeCard(p)).join('');
+    const foot = $('#listFoot');
+    if (box) box.innerHTML = list.slice(0, state.listLimit).map((p) => placeCard(p)).join('');
     if (line) line.innerHTML = resultText(list);
-    const empty = $('.empty');
-    if (empty) empty.remove();
-    if (!list.length) {
-      const grid = $('#placeList');
-      if (grid) grid.insertAdjacentHTML('afterend', emptyState());
-    }
+    if (foot) foot.innerHTML = list.length ? moreButtonHtml(list) + findMoreBlock() : emptyState();
+  }
+  function moreButtonHtml(list) {
+    const rest = list.length - state.listLimit;
+    if (rest <= 0) return '';
+    return `<div class="more-wrap"><button class="cta line" id="moreBtn" type="button" data-action="more">더 보기 (${rest}곳 남음)</button></div>`;
   }
 
   function refreshDeals() {
@@ -1137,15 +1179,21 @@
       closeSheet();
     } else if (a === 'close-modal') {
       closeModal();
+    } else if (a === 'more') {
+      e.preventDefault();
+      morePlaces();
     } else if (a === 'region') {
       state.region = el.dataset.region;
+      resetLimit();
       render();
     } else if (a === 'province') {
       state.province = el.dataset.province;
+      resetLimit();
       render();
     } else if (a === 'cat') {
       state.cat = el.dataset.cat;
       if (state.cat === 'outing') { state.openOnly = false; state.late = false; }
+      resetLimit();
       render();
     } else if (a === 'bus-group') {
       state.busGroup = el.dataset.group;
@@ -1159,24 +1207,29 @@
     } else if (a === 'toggle-open') {
       state.openOnly = !state.openOnly;
       if (!state.openOnly) state.late = false;
+      resetLimit();
       render();
     } else if (a === 'toggle-late') {
       state.late = !state.late;
       if (state.late) state.openOnly = true;
+      resetLimit();
       render();
     } else if (a === 'toggle-fav') {
       state.favOnly = !state.favOnly;
+      resetLimit();
       render();
     } else if (a === 'news-filter') {
       state.newsFilter = el.dataset.filter;
       render();
     } else if (a === 'clear-q') {
       state.q = '';
+      resetLimit();
       render();
       const q = $('#q');
       if (q) q.focus();
     } else if (a === 'reset') {
       Object.assign(state, { q: '', region: 'all', cat: 'all', sort: 'pick', openOnly: false, favOnly: false, late: false, province: 'all' });
+      resetLimit();
       render();
     } else if (a === 'install') {
       openModal();

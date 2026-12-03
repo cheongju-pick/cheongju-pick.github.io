@@ -12,3 +12,6 @@ data/cj-geo-cache.json
 __pycache__/
 .DS_Store
 *.log
+data/expand-pool.json
+data/expand-select.json
+data/expand-detail.json

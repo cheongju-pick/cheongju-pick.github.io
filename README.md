@@ -21,7 +21,7 @@
 index.html            화면 전체 (앱 셸, 시트, 설치 안내 모달)
 css/style.css         디자인 토큰과 전체 스타일
 js/app.js             라우팅·필터·검색·영업상태·거리계산·버스·특가 필터
-data/places.json      청주 생활정보 90곳 (지역·좌표·전화·요일별 영업시간)
+data/places.json      청주 생활정보 762곳 (지역·좌표·전화·요일별 영업시간)
 data/outing.json      아이랑·나들이 83곳 (청주 + 전국, province 필드로 필터)
 data/bus.json         청주 버스 12개 노선 + 실시간 조회 링크
 data/deals.json       쿠팡 파트너스 특가 31건 (카테고리 포함)
