@@ -498,7 +498,9 @@ def apply():
         if (d.get("ratingCount") or 0) < (1 if relax else MIN_REVIEW.get(t, 2)):
             skipped += 1
             return False
-        if d.get("rating") and (d.get("ratingCount") or 0) >= 30 and d["rating"] < 2.5:
+        rt = d.get("rating")
+        rn = d.get("ratingCount") or 0
+        if rt and (rt < 2.0 or (rn >= 5 and rt < 2.5)):
             skipped += 1
             return False
         if any(haversine(lat, lng, aa, bb) < 300 for aa, bb in coords):

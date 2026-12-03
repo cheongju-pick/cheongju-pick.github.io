@@ -924,6 +924,34 @@
    "kakaoId": "1028632152"
   },
   {
+   "id": "삼일공원",
+   "name": "삼일공원",
+   "cat": "outing",
+   "sub": "테마파크 · 놀이기구",
+   "region": "sangdang",
+   "addr": "충북 청주시 상당구 수동 159-1",
+   "phone": "043-201-2753",
+   "lat": 36.641977,
+   "lng": 127.495471,
+   "map": "https://map.kakao.com/link/to/%EC%82%BC%EC%9D%BC%EA%B3%B5%EC%9B%90,36.64197747301714,127.49547127316347",
+   "hours": null,
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "놀이기구"
+   ],
+   "desc": "청주 테마파크. 놀이기구와 볼거리가 모여 있습니다.",
+   "free": false,
+   "pick": false,
+   "rating": 4.5,
+   "ratingCount": 8,
+   "province": "cheongju",
+   "area": "청주",
+   "ratingVotes": null,
+   "ratingSource": "kakao",
+   "kakaoId": "7926135"
+  },
+  {
    "id": "하나로식물원",
    "name": "하나로식물원",
    "cat": "outing",
@@ -977,34 +1005,6 @@
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "970408269"
-  },
-  {
-   "id": "미원별빛자연휴양림",
-   "name": "미원별빛자연휴양림",
-   "cat": "outing",
-   "sub": "자연휴양림 · 숲·휴양",
-   "region": "sangdang",
-   "addr": "충북 청주시 상당구 미원면 구방2길 169",
-   "phone": "043-820-7297",
-   "lat": 36.658283,
-   "lng": 127.701048,
-   "map": "https://map.kakao.com/link/to/%EB%AF%B8%EC%9B%90%EB%B3%84%EB%B9%9B%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC,36.65828253449292,127.70104753563054",
-   "hours": null,
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "숲·휴양"
-   ],
-   "desc": "청주 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다.",
-   "free": false,
-   "pick": false,
-   "rating": 1.8,
-   "ratingCount": 4,
-   "province": "cheongju",
-   "area": "청주",
-   "ratingVotes": null,
-   "ratingSource": "kakao",
-   "kakaoId": "1562714441"
   },
   {
    "id": "청주시립대청호미술관",
@@ -4724,6 +4724,35 @@
    "kakaoId": "8033003"
   },
   {
+   "id": "강천섬유원지",
+   "name": "강천섬유원지",
+   "cat": "outing",
+   "sub": "놀이공원 · 놀이기구",
+   "region": "gyeonggi",
+   "addr": "경기 여주시 강천면 강천리 627",
+   "phone": "",
+   "lat": 37.234338,
+   "lng": 127.694234,
+   "map": "https://map.kakao.com/link/to/%EA%B0%95%EC%B2%9C%EC%84%AC%EC%9C%A0%EC%9B%90%EC%A7%80,37.234338131678236,127.69423421408837",
+   "hours": null,
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "무료",
+    "놀이기구"
+   ],
+   "desc": "여주 놀이공원. 놀이기구를 타며 하루를 보낼 수 있습니다. (무료 입장)",
+   "free": true,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 81,
+   "province": "gyeonggi",
+   "area": "여주",
+   "ratingVotes": null,
+   "ratingSource": "kakao",
+   "kakaoId": "8174848"
+  },
+  {
    "id": "한국근현대사박물관",
    "name": "한국근현대사박물관",
    "cat": "outing",
@@ -5424,60 +5453,6 @@
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "21930899"
-  },
-  {
-   "id": "해양생태과학관",
-   "name": "해양생태과학관",
-   "cat": "outing",
-   "sub": "과학관 · 체험 위주",
-   "region": "gyeonggi",
-   "addr": "경기 시흥시 거북섬서로 35",
-   "phone": "031-310-4027",
-   "lat": 37.329576,
-   "lng": 126.677274,
-   "map": "https://map.kakao.com/link/to/%ED%95%B4%EC%96%91%EC%83%9D%ED%83%9C%EA%B3%BC%ED%95%99%EA%B4%80,37.3295760965897,126.6772735624278",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
-    "fri": [
-     "10:00",
-     "18:00"
-    ],
-    "sat": [
-     "10:00",
-     "18:00"
-    ],
-    "sun": [
-     "10:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "체험 위주"
-   ],
-   "desc": "시흥 과학관. 몸으로 만져 보는 체험 전시가 많습니다.",
-   "free": false,
-   "pick": false,
-   "rating": 2.2,
-   "ratingCount": 26,
-   "province": "gyeonggi",
-   "area": "시흥",
-   "ratingVotes": null,
-   "ratingSource": "kakao",
-   "kakaoId": "2103386721"
   },
   {
    "id": "경기북부어린이박물관",
@@ -7412,63 +7387,6 @@
    "kakaoId": "26645197"
   },
   {
-   "id": "속리산테마파크-모노레일",
-   "name": "속리산테마파크 모노레일",
-   "cat": "outing",
-   "sub": "테마파크 · 놀이기구",
-   "region": "chungbuk",
-   "addr": "충북 보은군 속리산면 갈목리 산 21",
-   "phone": "043-542-7998",
-   "lat": 36.499484,
-   "lng": 127.801464,
-   "map": "https://map.kakao.com/link/to/%EC%86%8D%EB%A6%AC%EC%82%B0%ED%85%8C%EB%A7%88%ED%8C%8C%ED%81%AC%20%EB%AA%A8%EB%85%B8%EB%A0%88%EC%9D%BC,36.49948446454027,127.80146389942377",
-   "hours": {
-    "mon": [
-     "10:00",
-     "18:00"
-    ],
-    "tue": [
-     "10:00",
-     "18:00"
-    ],
-    "wed": [
-     "10:00",
-     "18:00"
-    ],
-    "thu": [
-     "10:00",
-     "18:00"
-    ],
-    "fri": [
-     "10:00",
-     "18:00"
-    ],
-    "sat": [
-     "10:00",
-     "18:00"
-    ],
-    "sun": [
-     "10:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "연중무휴",
-   "tags": [
-    "놀이기구"
-   ],
-   "desc": "보은 테마파크. 놀이기구와 볼거리가 모여 있습니다.",
-   "free": false,
-   "pick": false,
-   "rating": 2.4,
-   "ratingCount": 24,
-   "province": "chungbuk",
-   "area": "보은",
-   "ratingVotes": null,
-   "ratingSource": "kakao",
-   "kakaoId": "871621133"
-  },
-  {
    "id": "쌍곡계곡",
    "name": "쌍곡계곡",
    "cat": "outing",
@@ -7879,6 +7797,36 @@
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "793335766"
+  },
+  {
+   "id": "계명산자연휴양림",
+   "name": "계명산자연휴양림",
+   "cat": "outing",
+   "sub": "자연휴양림 · 숲·휴양",
+   "region": "chungbuk",
+   "addr": "충북 충주시 충주호수로 1170",
+   "phone": "043-830-9350",
+   "lat": 36.979317,
+   "lng": 127.995087,
+   "map": "https://map.kakao.com/link/to/%EA%B3%84%EB%AA%85%EC%82%B0%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC,36.979316659851825,127.99508715747362",
+   "hours": null,
+   "always": false,
+   "hoursNote": "연중무휴",
+   "tags": [
+    "무료",
+    "주차",
+    "숲·휴양"
+   ],
+   "desc": "충주 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다. (무료 입장, 주차 가능)",
+   "free": true,
+   "pick": false,
+   "rating": 4.6,
+   "ratingCount": 14,
+   "province": "chungbuk",
+   "area": "충주",
+   "ratingVotes": null,
+   "ratingSource": "kakao",
+   "kakaoId": "26866191"
   },
   {
    "id": "한독의약박물관",
@@ -17314,63 +17262,6 @@
    "kakaoId": "1882610413"
   },
   {
-   "id": "광주김치박물관",
-   "name": "광주김치박물관",
-   "cat": "outing",
-   "sub": "박물관 · 실내 관람",
-   "region": "gwangju",
-   "addr": "전남광주통합특별시 남구 김치로 60",
-   "phone": "062-613-8222",
-   "lat": 35.10901,
-   "lng": 126.866553,
-   "map": "https://map.kakao.com/link/to/%EA%B4%91%EC%A3%BC%EA%B9%80%EC%B9%98%EB%B0%95%EB%AC%BC%EA%B4%80,35.10901025361045,126.86655253923236",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "18:00"
-    ],
-    "wed": [
-     "09:00",
-     "18:00"
-    ],
-    "thu": [
-     "09:00",
-     "18:00"
-    ],
-    "fri": [
-     "09:00",
-     "18:00"
-    ],
-    "sat": [
-     "09:00",
-     "18:00"
-    ],
-    "sun": [
-     "09:00",
-     "18:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "무료",
-    "주차",
-    "실내",
-    "실내 관람"
-   ],
-   "desc": "남구 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장, 주차 가능)",
-   "free": true,
-   "pick": false,
-   "rating": 1.0,
-   "ratingCount": 3,
-   "province": "gwangju",
-   "area": "남구",
-   "ratingVotes": null,
-   "ratingSource": "kakao",
-   "kakaoId": "18342873"
-  },
-  {
    "id": "시화문화마을-금봉미술관",
    "name": "시화문화마을 금봉미술관",
    "cat": "outing",
@@ -17453,6 +17344,34 @@
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "18276534"
+  },
+  {
+   "id": "광주미술관",
+   "name": "광주미술관",
+   "cat": "outing",
+   "sub": "미술관 · 실내 관람",
+   "region": "gwangju",
+   "addr": "전남광주통합특별시 동구 예술길 29",
+   "phone": "",
+   "lat": 35.149542,
+   "lng": 126.91922,
+   "map": "https://map.kakao.com/link/to/%EA%B4%91%EC%A3%BC%EB%AF%B8%EC%88%A0%EA%B4%80,35.1495424495715,126.91922019625876",
+   "hours": null,
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "실내 관람"
+   ],
+   "desc": "동구 미술관. 실내에서 편하게 관람할 수 있습니다.",
+   "free": false,
+   "pick": false,
+   "rating": 5.0,
+   "ratingCount": 1,
+   "province": "gwangju",
+   "area": "동구",
+   "ratingVotes": null,
+   "ratingSource": "kakao",
+   "kakaoId": "64473692"
   },
   {
    "id": "gyeongju-world",
@@ -20338,6 +20257,61 @@
    "kakaoId": "11199854"
   },
   {
+   "id": "경상남도수목원",
+   "name": "경상남도수목원",
+   "cat": "outing",
+   "sub": "수목원 · 산책·정원",
+   "region": "gyeongnam",
+   "addr": "경남 진주시 이반성면 수목원로 386",
+   "phone": "055-254-3861",
+   "lat": 35.159629,
+   "lng": 128.294698,
+   "map": "https://map.kakao.com/link/to/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%EC%88%98%EB%AA%A9%EC%9B%90,35.159628749329755,128.2946976452365",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "09:00",
+     "17:00"
+    ],
+    "wed": [
+     "09:00",
+     "17:00"
+    ],
+    "thu": [
+     "09:00",
+     "17:00"
+    ],
+    "fri": [
+     "09:00",
+     "17:00"
+    ],
+    "sat": [
+     "09:00",
+     "17:00"
+    ],
+    "sun": [
+     "09:00",
+     "17:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "주차",
+    "산책·정원"
+   ],
+   "desc": "진주 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다. (주차 가능)",
+   "free": false,
+   "pick": false,
+   "rating": 4.4,
+   "ratingCount": 75,
+   "province": "gyeongnam",
+   "area": "진주",
+   "ratingVotes": null,
+   "ratingSource": "kakao",
+   "kakaoId": "8181046"
+  },
+  {
    "id": "김해가야테마파크",
    "name": "김해가야테마파크",
    "cat": "outing",
@@ -20991,62 +20965,6 @@
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "19566612"
-  },
-  {
-   "id": "선샤인밀양테마파크",
-   "name": "선샤인밀양테마파크",
-   "cat": "outing",
-   "sub": "테마파크 · 놀이기구",
-   "region": "gyeongnam",
-   "addr": "경남 밀양시 단장면 관광단지로 78",
-   "phone": "055-359-2900",
-   "lat": 35.500475,
-   "lng": 128.833356,
-   "map": "https://map.kakao.com/link/to/%EC%84%A0%EC%83%A4%EC%9D%B8%EB%B0%80%EC%96%91%ED%85%8C%EB%A7%88%ED%8C%8C%ED%81%AC,35.50047520872623,128.83335581551643",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "10:00",
-     "17:30"
-    ],
-    "wed": [
-     "10:00",
-     "17:30"
-    ],
-    "thu": [
-     "10:00",
-     "17:30"
-    ],
-    "fri": [
-     "10:00",
-     "17:30"
-    ],
-    "sat": [
-     "10:00",
-     "17:30"
-    ],
-    "sun": [
-     "10:00",
-     "17:30"
-    ]
-   },
-   "always": false,
-   "hoursNote": "월요일이 공휴일인 경우 월요일 운영, 다음날 휴무",
-   "tags": [
-    "주차",
-    "반려동물",
-    "놀이기구"
-   ],
-   "desc": "밀양 테마파크. 놀이기구와 볼거리가 모여 있습니다. (주차 가능)",
-   "free": false,
-   "pick": false,
-   "rating": 2.3,
-   "ratingCount": 18,
-   "province": "gyeongnam",
-   "area": "밀양",
-   "ratingVotes": null,
-   "ratingSource": "kakao",
-   "kakaoId": "91203706"
   },
   {
    "id": "클레이아크-김해미술관",
@@ -23358,61 +23276,6 @@
    "kakaoId": "13017496"
   },
   {
-   "id": "울산해양박물관",
-   "name": "울산해양박물관",
-   "cat": "outing",
-   "sub": "박물관 · 실내 관람",
-   "region": "ulsan",
-   "addr": "울산 울주군 서생면 해맞이로 1251 1-3층",
-   "phone": "052-239-6708",
-   "lat": 35.361651,
-   "lng": 129.35471,
-   "map": "https://map.kakao.com/link/to/%EC%9A%B8%EC%82%B0%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80,35.36165131913676,129.35471035601148",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "09:00",
-     "17:00"
-    ],
-    "wed": [
-     "09:00",
-     "17:00"
-    ],
-    "thu": [
-     "09:00",
-     "17:00"
-    ],
-    "fri": [
-     "09:00",
-     "17:00"
-    ],
-    "sat": [
-     "09:00",
-     "17:00"
-    ],
-    "sun": [
-     "09:00",
-     "17:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "",
-   "tags": [
-    "주차",
-    "실내 관람"
-   ],
-   "desc": "울주 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
-   "free": false,
-   "pick": false,
-   "rating": 2.3,
-   "ratingCount": 9,
-   "province": "ulsan",
-   "area": "울주",
-   "ratingVotes": null,
-   "ratingSource": "kakao",
-   "kakaoId": "17025626"
-  },
-  {
    "id": "울산수목원",
    "name": "울산수목원",
    "cat": "outing",
@@ -23554,6 +23417,60 @@
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1431641091"
+  },
+  {
+   "id": "주연자동차박물관",
+   "name": "주연자동차박물관",
+   "cat": "outing",
+   "sub": "박물관 · 실내 관람",
+   "region": "ulsan",
+   "addr": "울산 남구 산업로 675",
+   "phone": "052-267-2031",
+   "lat": 35.541309,
+   "lng": 129.352686,
+   "map": "https://map.kakao.com/link/to/%EC%A3%BC%EC%97%B0%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B0%95%EB%AC%BC%EA%B4%80,35.54130917134762,129.35268564521323",
+   "hours": {
+    "mon": [],
+    "tue": [
+     "12:00",
+     "17:00"
+    ],
+    "wed": [
+     "12:00",
+     "17:00"
+    ],
+    "thu": [
+     "12:00",
+     "17:00"
+    ],
+    "fri": [
+     "12:00",
+     "17:00"
+    ],
+    "sat": [
+     "11:00",
+     "17:00"
+    ],
+    "sun": [
+     "11:00",
+     "17:00"
+    ]
+   },
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "실내 관람"
+   ],
+   "desc": "남구 박물관. 전시를 보며 배우는 실내 나들이입니다.",
+   "free": false,
+   "pick": false,
+   "rating": 4.2,
+   "ratingCount": 5,
+   "province": "ulsan",
+   "area": "남구",
+   "ratingVotes": null,
+   "ratingSource": "kakao",
+   "kakaoId": "24454808"
   },
   {
    "id": "울산옹기박물관",
