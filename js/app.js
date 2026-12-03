@@ -99,7 +99,7 @@
     busan: 'gyeongsang', ulsan: 'gyeongsang', jeju: 'gyeongsang'
   };
   const FEST_KIND = {
-    '빛': '✨', '크리스마스': '🎄', '눈·얼음': '⛄', '해맞이': '🌅', '먹거리': '🍎', '전통': '🥁', '가족': '👨‍👩‍👧'
+    '빛': '✨', '크리스마스': '🎄', '눈·얼음': '⛄', '해맞이': '🌅', '먹거리': '🍎', '전통': '🥁', '가족': '👨‍👩‍👧', '문화': '🎭'
   };
   const CAT_EMOJI = { food: '🍚', cafe: '☕', bar: '🍻', medical: '🏥', pharmacy: '💊', mart: '🛒', outing: '🎡', life: '🏛️' };
   const EAT_CATS = ['food', 'cafe', 'bar'];

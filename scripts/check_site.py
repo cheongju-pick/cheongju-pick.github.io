@@ -291,7 +291,7 @@ if os.path.exists(css_path):
 fest = load("festivals")
 FEST_REGIONS = ("chungbuk", "seoul", "gyeonggi", "incheon", "gangwon", "chungnam", "daejeon", "sejong",
                 "jeonbuk", "jeonnam", "gwangju", "gyeongbuk", "daegu", "gyeongnam", "busan", "ulsan", "jeju")
-FEST_KINDS = ("빛", "크리스마스", "눈·얼음", "해맞이", "먹거리", "전통", "가족")
+FEST_KINDS = ("빛", "크리스마스", "눈·얼음", "해맞이", "먹거리", "전통", "가족", "문화")
 for key in ("updated", "range", "source", "items"):
     if not fest.get(key):
         errors.append(f"festivals.{key} 없음")
