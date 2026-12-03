@@ -1898,13 +1898,13 @@
     "주차",
     "전망"
    ],
-   "desc": "중 케이블카. 케이블카에서 주변 경치를 내려다봅니다. (주차 가능)",
+   "desc": "중구 케이블카. 케이블카에서 주변 경치를 내려다봅니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.2,
    "ratingCount": 203,
    "province": "seoul",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "8233285"
@@ -2322,13 +2322,13 @@
    "tags": [
     "실내 관람"
    ],
-   "desc": "중 미술관. 실내에서 편하게 관람할 수 있습니다.",
+   "desc": "중구 미술관. 실내에서 편하게 관람할 수 있습니다.",
    "free": false,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 90,
    "province": "seoul",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "7836503"
@@ -2540,7 +2540,7 @@
    "id": "여의도-한강공원-수영장",
    "name": "여의도 한강공원 수영장",
    "cat": "outing",
-   "sub": "공원 · 산책·피크닉",
+   "sub": "물놀이장 · 여름 물놀이",
    "region": "seoul",
    "addr": "서울 영등포구 여의도동 82-3",
    "phone": "02-785-0478",
@@ -2552,9 +2552,9 @@
    "hoursNote": "",
    "tags": [
     "주차",
-    "산책·피크닉"
+    "여름 물놀이"
    ],
-   "desc": "영등포 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (주차 가능)",
+   "desc": "영등포 물놀이장. 여름철 물놀이를 즐길 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.4,
@@ -2569,7 +2569,7 @@
    "id": "뚝섬-한강공원-수영장",
    "name": "뚝섬 한강공원 수영장",
    "cat": "outing",
-   "sub": "공원 · 산책·피크닉",
+   "sub": "물놀이장 · 여름 물놀이",
    "region": "seoul",
    "addr": "서울 광진구 자양동 112",
    "phone": "02-452-5955",
@@ -2581,9 +2581,9 @@
    "hoursNote": "",
    "tags": [
     "주차",
-    "산책·피크닉"
+    "여름 물놀이"
    ],
-   "desc": "광진 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (주차 가능)",
+   "desc": "광진 물놀이장. 여름철 물놀이를 즐길 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.3,
@@ -2765,7 +2765,7 @@
    "id": "잠원-한강공원-수영장",
    "name": "잠원 한강공원 수영장",
    "cat": "outing",
-   "sub": "공원 · 산책·피크닉",
+   "sub": "물놀이장 · 여름 물놀이",
    "region": "seoul",
    "addr": "서울 서초구 잠원동 121",
    "phone": "02-536-8263",
@@ -2777,9 +2777,9 @@
    "hoursNote": "",
    "tags": [
     "주차",
-    "산책·피크닉"
+    "여름 물놀이"
    ],
-   "desc": "서초 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (주차 가능)",
+   "desc": "서초 물놀이장. 여름철 물놀이를 즐길 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.0,
@@ -2880,7 +2880,7 @@
    "id": "난지-한강공원-물놀이장",
    "name": "난지 한강공원 물놀이장",
    "cat": "outing",
-   "sub": "공원 · 산책·피크닉",
+   "sub": "물놀이장 · 여름 물놀이",
    "region": "seoul",
    "addr": "서울 마포구 상암동 482-182",
    "phone": "070-7715-3933",
@@ -2892,9 +2892,9 @@
    "hoursNote": "",
    "tags": [
     "주차",
-    "산책·피크닉"
+    "여름 물놀이"
    ],
-   "desc": "마포 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (주차 가능)",
+   "desc": "마포 물놀이장. 여름철 물놀이를 즐길 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.4,
@@ -2987,6 +2987,35 @@
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "7813554"
+  },
+  {
+   "id": "북한산국립공원-백운대탐방지원센터",
+   "name": "북한산국립공원 백운대탐방지원센터",
+   "cat": "outing",
+   "sub": "공원 · 산책·피크닉",
+   "region": "seoul",
+   "addr": "서울 강북구 우이동 산 68-1",
+   "phone": "02-905-8062",
+   "lat": 37.658256,
+   "lng": 126.99121,
+   "map": "https://map.kakao.com/link/to/%EB%B6%81%ED%95%9C%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90%20%EB%B0%B1%EC%9A%B4%EB%8C%80%ED%83%90%EB%B0%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0,37.65825635765121,126.99121018465426",
+   "hours": null,
+   "always": false,
+   "hoursNote": "",
+   "tags": [
+    "무료",
+    "산책·피크닉"
+   ],
+   "desc": "강북 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (무료 입장)",
+   "free": true,
+   "pick": false,
+   "rating": 4.8,
+   "ratingCount": 16,
+   "province": "seoul",
+   "area": "강북",
+   "ratingVotes": null,
+   "ratingSource": "kakao",
+   "kakaoId": "15166547"
   },
   {
    "id": "신림계곡",
@@ -6699,63 +6728,6 @@
    "kakaoId": "26429133"
   },
   {
-   "id": "인천광역시교육청교육과학정보원-인천학생과학관",
-   "name": "인천광역시교육청교육과학정보원 인천학생과학관",
-   "cat": "outing",
-   "sub": "과학관 · 체험 위주",
-   "region": "incheon",
-   "addr": "인천 영종구 영종대로277번길 74-10",
-   "phone": "032-880-0792",
-   "lat": 37.490891,
-   "lng": 126.50804,
-   "map": "https://map.kakao.com/link/to/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%EA%B5%90%EC%9C%A1%EC%B2%AD%EA%B5%90%EC%9C%A1%EA%B3%BC%ED%95%99%EC%A0%95%EB%B3%B4%EC%9B%90%20%EC%9D%B8%EC%B2%9C%ED%95%99%EC%83%9D%EA%B3%BC%ED%95%99%EA%B4%80,37.49089074862219,126.5080400617953",
-   "hours": {
-    "mon": [],
-    "tue": [
-     "10:00",
-     "17:00"
-    ],
-    "wed": [
-     "10:00",
-     "17:00"
-    ],
-    "thu": [
-     "10:00",
-     "17:00"
-    ],
-    "fri": [
-     "10:00",
-     "17:00"
-    ],
-    "sat": [
-     "10:00",
-     "17:00"
-    ],
-    "sun": [
-     "10:00",
-     "17:00"
-    ]
-   },
-   "always": false,
-   "hoursNote": "임시 휴일은 홈페이지에 사전 공지",
-   "tags": [
-    "무료",
-    "주차",
-    "실내",
-    "체험 위주"
-   ],
-   "desc": "영종 과학관. 몸으로 만져 보는 체험 전시가 많습니다. (무료 입장, 주차 가능)",
-   "free": true,
-   "pick": false,
-   "rating": 4.6,
-   "ratingCount": 14,
-   "province": "incheon",
-   "area": "영종",
-   "ratingVotes": null,
-   "ratingSource": "kakao",
-   "kakaoId": "17807118"
-  },
-  {
    "id": "검단선사박물관",
    "name": "검단선사박물관",
    "cat": "outing",
@@ -6865,6 +6837,34 @@
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1105436310"
+  },
+  {
+   "id": "남동물빛놀이터",
+   "name": "남동물빛놀이터",
+   "cat": "outing",
+   "sub": "물놀이장 · 여름 물놀이",
+   "region": "incheon",
+   "addr": "인천 남동구 논현동 644-1",
+   "phone": "032-460-0523",
+   "lat": 37.402941,
+   "lng": 126.706279,
+   "map": "https://map.kakao.com/link/to/%EB%82%A8%EB%8F%99%EB%AC%BC%EB%B9%9B%EB%86%80%EC%9D%B4%ED%84%B0,37.40294090031492,126.70627922970952",
+   "hours": null,
+   "always": false,
+   "hoursNote": "우천,태풍 등 기상악화나 안전사고 예방 필요시 휴장",
+   "tags": [
+    "여름 물놀이"
+   ],
+   "desc": "남동 물놀이장. 여름철 물놀이를 즐길 수 있습니다.",
+   "free": false,
+   "pick": false,
+   "rating": 4.0,
+   "ratingCount": 2,
+   "province": "incheon",
+   "area": "남동",
+   "ratingVotes": null,
+   "ratingSource": "kakao",
+   "kakaoId": "655750937"
   },
   {
    "id": "danuri-aquarium",
@@ -10512,13 +10512,13 @@
     "주차",
     "숲·휴양"
    ],
-   "desc": "서 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다. (주차 가능)",
+   "desc": "서구 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 253,
    "province": "daejeon",
-   "area": "서",
+   "area": "서구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1528777731"
@@ -10567,13 +10567,13 @@
     "주차",
     "실내 관람"
    ],
-   "desc": "서 미술관. 실내에서 편하게 관람할 수 있습니다. (주차 가능)",
+   "desc": "서구 미술관. 실내에서 편하게 관람할 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.2,
    "ratingCount": 165,
    "province": "daejeon",
-   "area": "서",
+   "area": "서구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "7830214"
@@ -10684,13 +10684,13 @@
     "무료",
     "숲·휴양"
    ],
-   "desc": "동 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다. (무료 입장)",
+   "desc": "동구 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.4,
    "ratingCount": 58,
    "province": "daejeon",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "13115302"
@@ -10827,13 +10827,13 @@
     "무료",
     "전망"
    ],
-   "desc": "동 전망대. 전망대에서 멀리까지 조망할 수 있습니다. (무료 입장)",
+   "desc": "동구 전망대. 전망대에서 멀리까지 조망할 수 있습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.3,
    "ratingCount": 40,
    "province": "daejeon",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "26430330"
@@ -10885,13 +10885,13 @@
     "주차",
     "실내 관람"
    ],
-   "desc": "동 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
+   "desc": "동구 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.4,
    "ratingCount": 36,
    "province": "daejeon",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "21335299"
@@ -10944,13 +10944,13 @@
     "주차",
     "숲·휴양"
    ],
-   "desc": "동 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다. (무료 입장, 주차 가능)",
+   "desc": "동구 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 4.2,
    "ratingCount": 26,
    "province": "daejeon",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "26101775"
@@ -11142,13 +11142,13 @@
     "무료",
     "숲 체험"
    ],
-   "desc": "중 숲·휴양. 숲길을 걸으며 쉬어 가기 좋습니다. (무료 입장)",
+   "desc": "중구 숲·휴양. 숲길을 걸으며 쉬어 가기 좋습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.0,
    "ratingCount": 14,
    "province": "daejeon",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "343581788"
@@ -11201,13 +11201,13 @@
     "물놀이",
     "캠핑"
    ],
-   "desc": "동 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다.",
+   "desc": "동구 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다.",
    "free": false,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 11,
    "province": "daejeon",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "26864597"
@@ -11285,13 +11285,13 @@
     "무료",
     "실내 관람"
    ],
-   "desc": "중 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장)",
+   "desc": "중구 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 5.0,
    "ratingCount": 4,
    "province": "daejeon",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "778419731"
@@ -16740,13 +16740,13 @@
     "주차",
     "아이와 반나절"
    ],
-   "desc": "북 동물원. 동물을 가까이에서 볼 수 있어 아이들이 좋아합니다. (무료 입장, 주차 가능)",
+   "desc": "북구 동물원. 동물을 가까이에서 볼 수 있어 아이들이 좋아합니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 3.9,
    "ratingCount": 58,
    "province": "gwangju",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "18090459"
@@ -16798,13 +16798,13 @@
     "무료",
     "전망"
    ],
-   "desc": "남 전망대. 전망대에서 멀리까지 조망할 수 있습니다. (무료 입장)",
+   "desc": "남구 전망대. 전망대에서 멀리까지 조망할 수 있습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.3,
    "ratingCount": 47,
    "province": "gwangju",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "24449004"
@@ -16857,13 +16857,13 @@
     "아이놀이",
     "실내 관람"
    ],
-   "desc": "북 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
+   "desc": "북구 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.4,
    "ratingCount": 45,
    "province": "gwangju",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "8215041"
@@ -16911,13 +16911,13 @@
    "tags": [
     "산책·정원"
    ],
-   "desc": "남 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다.",
+   "desc": "남구 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다.",
    "free": false,
    "pick": false,
    "rating": 4.1,
    "ratingCount": 43,
    "province": "gwangju",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "978069918"
@@ -16964,13 +16964,13 @@
     "주차",
     "산책·피크닉"
    ],
-   "desc": "북 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (무료 입장, 주차 가능)",
+   "desc": "북구 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 35,
    "province": "gwangju",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "18862213"
@@ -17021,13 +17021,13 @@
     "수유실",
     "실내 관람"
    ],
-   "desc": "북 미술관. 실내에서 편하게 관람할 수 있습니다. (주차 가능)",
+   "desc": "북구 미술관. 실내에서 편하게 관람할 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.7,
    "ratingCount": 32,
    "province": "gwangju",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "17807372"
@@ -17077,13 +17077,13 @@
     "실내",
     "체험 위주"
    ],
-   "desc": "북 과학관. 몸으로 만져 보는 체험 전시가 많습니다. (주차 가능)",
+   "desc": "북구 과학관. 몸으로 만져 보는 체험 전시가 많습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.9,
    "ratingCount": 31,
    "province": "gwangju",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "12630145"
@@ -17106,13 +17106,13 @@
     "주차",
     "놀이기구"
    ],
-   "desc": "동 놀이공원. 놀이기구를 타며 하루를 보낼 수 있습니다. (주차 가능)",
+   "desc": "동구 놀이공원. 놀이기구를 타며 하루를 보낼 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.8,
    "ratingCount": 29,
    "province": "gwangju",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "10778503"
@@ -17161,13 +17161,13 @@
     "무료",
     "신비 체험"
    ],
-   "desc": "남 동굴. 동굴 안의 시원한 풍경을 볼 수 있습니다. (무료 입장)",
+   "desc": "남구 동굴. 동굴 안의 시원한 풍경을 볼 수 있습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.4,
    "ratingCount": 19,
    "province": "gwangju",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "27495730"
@@ -17216,13 +17216,13 @@
     "무료",
     "놀이기구"
    ],
-   "desc": "남 테마파크. 놀이기구와 볼거리가 모여 있습니다. (무료 입장)",
+   "desc": "남구 테마파크. 놀이기구와 볼거리가 모여 있습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 10,
    "province": "gwangju",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "93536714"
@@ -17271,13 +17271,13 @@
     "주차",
     "실내 관람"
    ],
-   "desc": "동 미술관. 실내에서 편하게 관람할 수 있습니다. (주차 가능)",
+   "desc": "동구 미술관. 실내에서 편하게 관람할 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.2,
    "ratingCount": 9,
    "province": "gwangju",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "10071641"
@@ -17302,13 +17302,13 @@
     "야외",
     "물놀이"
    ],
-   "desc": "북 테마파크. 놀이기구와 볼거리가 모여 있습니다. (무료 입장, 주차 가능)",
+   "desc": "북구 테마파크. 놀이기구와 볼거리가 모여 있습니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 3.9,
    "ratingCount": 7,
    "province": "gwangju",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1882610413"
@@ -17359,13 +17359,13 @@
     "실내",
     "실내 관람"
    ],
-   "desc": "남 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장, 주차 가능)",
+   "desc": "남구 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 1.0,
    "ratingCount": 3,
    "province": "gwangju",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "18342873"
@@ -17414,13 +17414,13 @@
     "무료",
     "실내 관람"
    ],
-   "desc": "북 미술관. 실내에서 편하게 관람할 수 있습니다. (무료 입장)",
+   "desc": "북구 미술관. 실내에서 편하게 관람할 수 있습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 2,
    "province": "gwangju",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "25918917"
@@ -17443,13 +17443,13 @@
     "무료",
     "산책·피크닉"
    ],
-   "desc": "동 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (무료 입장)",
+   "desc": "동구 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 2.5,
    "ratingCount": 2,
    "province": "gwangju",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "18276534"
@@ -18982,13 +18982,13 @@
     "주차",
     "전망"
    ],
-   "desc": "동 케이블카. 케이블카에서 주변 경치를 내려다봅니다. (주차 가능)",
+   "desc": "동구 케이블카. 케이블카에서 주변 경치를 내려다봅니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.3,
    "ratingCount": 84,
    "province": "daegu",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "315072668"
@@ -19067,13 +19067,13 @@
     "주차",
     "놀이기구"
    ],
-   "desc": "동 놀이공원. 놀이기구를 타며 하루를 보낼 수 있습니다. (무료 입장, 주차 가능)",
+   "desc": "동구 놀이공원. 놀이기구를 타며 하루를 보낼 수 있습니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 4.6,
    "ratingCount": 81,
    "province": "daegu",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "7844701"
@@ -19127,13 +19127,13 @@
     "수유실",
     "실내 관람"
    ],
-   "desc": "동 아쿠아리움. 실내에서 바다 동물을 볼 수 있습니다. (주차 가능)",
+   "desc": "동구 아쿠아리움. 실내에서 바다 동물을 볼 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.3,
    "ratingCount": 60,
    "province": "daegu",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "26959210"
@@ -19184,13 +19184,13 @@
    "tags": [
     "전망"
    ],
-   "desc": "남 케이블카. 케이블카에서 주변 경치를 내려다봅니다.",
+   "desc": "남구 케이블카. 케이블카에서 주변 경치를 내려다봅니다.",
    "free": false,
    "pick": false,
    "rating": 4.0,
    "ratingCount": 50,
    "province": "daegu",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "27136039"
@@ -19242,13 +19242,13 @@
     "무료",
     "아이와 반나절"
    ],
-   "desc": "중 동물원. 동물을 가까이에서 볼 수 있어 아이들이 좋아합니다. (무료 입장)",
+   "desc": "중구 동물원. 동물을 가까이에서 볼 수 있어 아이들이 좋아합니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 2.5,
    "ratingCount": 47,
    "province": "daegu",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "13127850"
@@ -19555,13 +19555,13 @@
     "무료",
     "놀이기구"
    ],
-   "desc": "남 테마파크. 놀이기구와 볼거리가 모여 있습니다. (무료 입장)",
+   "desc": "남구 테마파크. 놀이기구와 볼거리가 모여 있습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.3,
    "ratingCount": 22,
    "province": "daegu",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "910529097"
@@ -19696,13 +19696,13 @@
     "주차",
     "실내 관람"
    ],
-   "desc": "중 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
+   "desc": "중구 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.4,
    "ratingCount": 19,
    "province": "daegu",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "11696995"
@@ -19754,13 +19754,13 @@
     "무료",
     "산책·정원"
    ],
-   "desc": "동 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다. (무료 입장)",
+   "desc": "동구 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.2,
    "ratingCount": 19,
    "province": "daegu",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "19611134"
@@ -19870,13 +19870,13 @@
     "실내",
     "실내 관람"
    ],
-   "desc": "동 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
+   "desc": "동구 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.9,
    "ratingCount": 12,
    "province": "daegu",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "26818206"
@@ -19929,13 +19929,13 @@
     "주차",
     "전망"
    ],
-   "desc": "남 전망대. 전망대에서 멀리까지 조망할 수 있습니다. (무료 입장, 주차 가능)",
+   "desc": "남구 전망대. 전망대에서 멀리까지 조망할 수 있습니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 12,
    "province": "daegu",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "442915195"
@@ -19958,13 +19958,13 @@
     "주차",
     "캠핑"
    ],
-   "desc": "북 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다. (주차 가능)",
+   "desc": "북구 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.6,
    "ratingCount": 7,
    "province": "daegu",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1900235019"
@@ -21531,13 +21531,13 @@
     "수유실",
     "전망"
    ],
-   "desc": "서 케이블카. 케이블카에서 주변 경치를 내려다봅니다. (주차 가능)",
+   "desc": "서구 케이블카. 케이블카에서 주변 경치를 내려다봅니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.0,
    "ratingCount": 302,
    "province": "busan",
-   "area": "서",
+   "area": "서구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1878852238"
@@ -21849,13 +21849,13 @@
     "무료",
     "산책·피크닉"
    ],
-   "desc": "남 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (무료 입장)",
+   "desc": "남구 공원. 잔디밭과 산책로에서 피크닉하기 좋습니다. (무료 입장)",
    "free": true,
    "pick": false,
    "rating": 4.6,
    "ratingCount": 63,
    "province": "busan",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1405707951"
@@ -21961,13 +21961,13 @@
     "주차",
     "산책·정원"
    ],
-   "desc": "북 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다. (무료 입장, 주차 가능)",
+   "desc": "북구 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 53,
    "province": "busan",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "19292019"
@@ -22017,13 +22017,13 @@
     "야외",
     "실내 관람"
    ],
-   "desc": "남 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
+   "desc": "남구 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.5,
    "ratingCount": 48,
    "province": "busan",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "9037691"
@@ -22271,13 +22271,13 @@
     "주차",
     "캠핑"
    ],
-   "desc": "북 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다. (주차 가능)",
+   "desc": "북구 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.7,
    "ratingCount": 20,
    "province": "busan",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "44292151"
@@ -22522,13 +22522,13 @@
     "주차",
     "실내 관람"
    ],
-   "desc": "남 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장, 주차 가능)",
+   "desc": "남구 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 4.0,
    "ratingCount": 3,
    "province": "busan",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "491487631"
@@ -22723,13 +22723,13 @@
     "수유실",
     "실내 관람"
    ],
-   "desc": "남 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
+   "desc": "남구 박물관. 전시를 보며 배우는 실내 나들이입니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.5,
    "ratingCount": 73,
    "province": "ulsan",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "8053416"
@@ -22782,13 +22782,13 @@
     "수유실",
     "놀이기구"
    ],
-   "desc": "남 테마파크. 놀이기구와 볼거리가 모여 있습니다. (주차 가능)",
+   "desc": "남구 테마파크. 놀이기구와 볼거리가 모여 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.4,
    "ratingCount": 70,
    "province": "ulsan",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "8030988"
@@ -22841,13 +22841,13 @@
     "주차",
     "전망"
    ],
-   "desc": "동 전망대. 전망대에서 멀리까지 조망할 수 있습니다. (무료 입장, 주차 가능)",
+   "desc": "동구 전망대. 전망대에서 멀리까지 조망할 수 있습니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 4.6,
    "ratingCount": 45,
    "province": "ulsan",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "26425406"
@@ -22897,13 +22897,13 @@
     "수유실",
     "실내 관람"
    ],
-   "desc": "중 미술관. 실내에서 편하게 관람할 수 있습니다. (주차 가능)",
+   "desc": "중구 미술관. 실내에서 편하게 관람할 수 있습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 4.2,
    "ratingCount": 30,
    "province": "ulsan",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "26524120"
@@ -22951,13 +22951,13 @@
    "tags": [
     "신비 체험"
    ],
-   "desc": "남 동굴. 동굴 안의 시원한 풍경을 볼 수 있습니다.",
+   "desc": "남구 동굴. 동굴 안의 시원한 풍경을 볼 수 있습니다.",
    "free": false,
    "pick": false,
    "rating": 3.7,
    "ratingCount": 29,
    "province": "ulsan",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "862744623"
@@ -23147,13 +23147,13 @@
     "주차",
     "실내 관람"
    ],
-   "desc": "남 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장, 주차 가능)",
+   "desc": "남구 박물관. 전시를 보며 배우는 실내 나들이입니다. (무료 입장, 주차 가능)",
    "free": true,
    "pick": false,
    "rating": 4.1,
    "ratingCount": 11,
    "province": "ulsan",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "25049342"
@@ -23205,13 +23205,13 @@
     "주차",
     "산책·정원"
    ],
-   "desc": "동 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다. (주차 가능)",
+   "desc": "동구 수목원. 정원과 숲길을 걸으며 쉬어 가기 좋습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 2.5,
    "ratingCount": 11,
    "province": "ulsan",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "8462734"
@@ -23346,13 +23346,13 @@
     "실내",
     "체험 위주"
    ],
-   "desc": "남 과학관. 몸으로 만져 보는 체험 전시가 많습니다. (주차 가능)",
+   "desc": "남구 과학관. 몸으로 만져 보는 체험 전시가 많습니다. (주차 가능)",
    "free": false,
    "pick": false,
    "rating": 3.7,
    "ratingCount": 9,
    "province": "ulsan",
-   "area": "남",
+   "area": "남구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "13017496"
@@ -23488,13 +23488,13 @@
     "물놀이",
     "캠핑"
    ],
-   "desc": "중 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다.",
+   "desc": "중구 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다.",
    "free": false,
    "pick": false,
    "rating": 4.0,
    "ratingCount": 6,
    "province": "ulsan",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "188245916"
@@ -23516,13 +23516,13 @@
    "tags": [
     "놀이기구"
    ],
-   "desc": "동 테마파크. 놀이기구와 볼거리가 모여 있습니다.",
+   "desc": "동구 테마파크. 놀이기구와 볼거리가 모여 있습니다.",
    "free": false,
    "pick": false,
    "rating": 5.0,
    "ratingCount": 5,
    "province": "ulsan",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "447551760"
@@ -23544,13 +23544,13 @@
    "tags": [
     "캠핑"
    ],
-   "desc": "북 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다.",
+   "desc": "북구 캠핑장. 가족 캠핑으로 하루를 보내기 좋습니다.",
    "free": false,
    "pick": false,
    "rating": 4.2,
    "ratingCount": 5,
    "province": "ulsan",
-   "area": "북",
+   "area": "북구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1431641091"
@@ -23628,13 +23628,13 @@
    "tags": [
     "숲·휴양"
    ],
-   "desc": "중 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다.",
+   "desc": "중구 자연휴양림. 숲과 계곡에서 쉬어 가기 좋습니다.",
    "free": false,
    "pick": false,
    "rating": 3.7,
    "ratingCount": 3,
    "province": "ulsan",
-   "area": "중",
+   "area": "중구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1835968760"
@@ -23682,13 +23682,13 @@
    "tags": [
     "실내 관람"
    ],
-   "desc": "동 미술관. 실내에서 편하게 관람할 수 있습니다.",
+   "desc": "동구 미술관. 실내에서 편하게 관람할 수 있습니다.",
    "free": false,
    "pick": false,
    "rating": 3.7,
    "ratingCount": 3,
    "province": "ulsan",
-   "area": "동",
+   "area": "동구",
    "ratingVotes": null,
    "ratingSource": "kakao",
    "kakaoId": "1124105830"
