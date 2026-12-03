@@ -574,7 +574,7 @@
     }
     if (t > e) return { key: 'ended', label: '종료', dday: '' };
     const d = Math.round((t - s) / 86400000);
-    return { key: 'ongoing', label: d === 0 ? '오늘 시작' : '진행중', dday: d === 0 ? '오늘' : 'D+' + d };
+    return { key: 'ongoing', label: d === 0 ? '오늘 시작' : '진행중', dday: d === 0 ? '' : 'D+' + d };
   }
   function festRange(f) {
     const a = String(f.start).split('-'), b = String(f.end).split('-');
