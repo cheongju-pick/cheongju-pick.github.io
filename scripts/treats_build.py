@@ -221,6 +221,9 @@ SPECIALTY_KW = ("젤라또", "빙수", "요거트", "벤앤제리스", "파스�
                 "구슬", "러푼젤", "엘리앤이비스", "간식창고", "설아", "아이스크림스토리", "응응")
 
 
+GENERIC_PARENT = ("백화점", "마트", "몰", "터미널", "역", "병원", "대학교", "프라자", "휴게소", "아울렛")
+
+
 def build(cand_path, cls, finder, existing, seen_coords, tagbase, allow_nophone=False):
     cands = json.load(open(cand_path, encoding="utf-8"))
     out, dropped = [], {"phone": 0, "dup": 0, "relevance": 0, "addr": 0, "panel": 0}
@@ -274,7 +277,9 @@ def build(cand_path, cls, finder, existing, seen_coords, tagbase, allow_nophone=
             if d > 0.2:
                 continue
             a, b = norm(e["name"]), norm(name)
-            if a == b or (len(a) >= 4 and a in b) or (len(b) >= 4 and b in a):
+            short = e["name"] if len(a) <= len(b) else name
+            generic_parent = any(short.strip().endswith(g) for g in GENERIC_PARENT) or any(g in short and len(short) <= 10 for g in GENERIC_PARENT)
+            if a == b or (not generic_parent and ((len(a) >= 4 and a in b) or (len(b) >= 4 and b in a))):
                 dup = True
                 break
         if dup:
@@ -358,7 +363,10 @@ def build(cand_path, cls, finder, existing, seen_coords, tagbase, allow_nophone=
 
 def main():
     write = "--write" in sys.argv
-    places_doc = json.load(open(os.path.join(BASE, "data", "places.json"), encoding="utf-8"))
+    base_path = os.path.join(BASE, "data", "places.base.json")
+    if not os.path.exists(base_path):
+        base_path = os.path.join(BASE, "data", "places.json")
+    places_doc = json.load(open(base_path, encoding="utf-8"))
     existing = places_doc["items"]
 
     ice, d1 = build(os.path.join(ICE, "candidates.json"), classify_ice, None, existing, set(), ["아이스크림"], allow_nophone=True)
