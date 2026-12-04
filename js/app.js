@@ -1240,7 +1240,7 @@
       </div>
       <div class="toolbar-sub">
         ${!isOuting && state.cat === 'medical' ? `<div class="chips mchip-row" role="group" aria-label="병의원 조건">
-          <button class="chip mchip" type="button" data-action="mfilter" data-m="docdoc" aria-pressed="${state.docdoc}"><span class="c-emoji">🩺</span>똑닥 가능 <b>${mDd}</b></button>
+          <button class="chip mchip ddoc-chip" type="button" data-action="mfilter" data-m="docdoc" aria-pressed="${state.docdoc}"><span class="ddoc-ico" aria-hidden="true">D+</span>똑닥 가능 <b>${mDd}</b></button>
           <button class="chip mchip" type="button" data-action="mfilter" data-m="infant" aria-pressed="${state.infant}"><span class="c-emoji">👶</span>영유아검진 <b>${mInf}</b></button>
           <button class="chip mchip" type="button" data-action="mfilter" data-m="flu" aria-pressed="${state.flu}"><span class="c-emoji">💉</span>독감접종 <b>${mFlu}</b></button>
         </div>
