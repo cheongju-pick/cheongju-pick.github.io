@@ -1,9 +1,110 @@
 {
- "updated": "2026-12-02",
- "updatedLabel": "2026년 12월 2일 오전",
+ "updated": "2026-12-04",
+ "updatedLabel": "2026년 12월 4일 오전",
  "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
- "priceNote": "가격은 2026년 12월 2일 오전 쿠팡 화면에서 확인한 값입니다. 와우할인 상품은 와우회원 기준가이니 결제 화면에서 최종 금액을 확인하세요.",
+ "priceNote": "가격은 2026년 12월 4일 오전 쿠팡 화면에서 확인한 값입니다. 와우할인 상품은 와우회원 기준가이니 결제 화면에서 최종 금액을 확인하세요.",
  "items": [
+  {
+   "id": "d-1204-01",
+   "date": "2026-12-04",
+   "cat": "appliance",
+   "name": "홈플래닛 초음파 가습기 4L, RD210/화이트",
+   "price": 23690,
+   "original": 49500,
+   "discount": 52,
+   "emoji": "💧",
+   "features": [
+    "4L 대용량",
+    "초음파 가습",
+    "상품평 5.1만"
+   ],
+   "link": "https://link.coupang.com/a/jccHDKKNgW",
+   "badge": "로켓배송",
+   "hot": true
+  },
+  {
+   "id": "d-1204-02",
+   "date": "2026-12-04",
+   "cat": "food",
+   "name": "귤탐 당도선별 11Brix 감귤 2kg (로열과)",
+   "price": 11990,
+   "original": 20900,
+   "discount": 42,
+   "emoji": "🍊",
+   "features": [
+    "당도 11Brix",
+    "2kg 로열과",
+    "상품평 15만"
+   ],
+   "link": "https://link.coupang.com/a/jccFQZ3dTw",
+   "badge": "로켓프레시"
+  },
+  {
+   "id": "d-1204-03",
+   "date": "2026-12-04",
+   "cat": "living",
+   "name": "페리오 뉴 후레쉬 알파 치약 170g × 10개",
+   "price": 9600,
+   "original": 19500,
+   "discount": 50,
+   "emoji": "🦷",
+   "features": [
+    "개당 960원",
+    "170g 10개",
+    "상품평 8.5만"
+   ],
+   "link": "https://link.coupang.com/a/jccJGZi27U",
+   "badge": "로켓배송"
+  },
+  {
+   "id": "d-1204-04",
+   "date": "2026-12-04",
+   "cat": "living",
+   "name": "카밀 핸드 앤 네일 크림 클래식 100ml × 3개",
+   "price": 7740,
+   "original": 21600,
+   "discount": 64,
+   "emoji": "🧴",
+   "features": [
+    "100ml 3개",
+    "겨울 필수템"
+   ],
+   "link": "https://link.coupang.com/a/jccLHvNwbY",
+   "badge": "로켓배송"
+  },
+  {
+   "id": "d-1204-05",
+   "date": "2026-12-04",
+   "cat": "living",
+   "name": "클리나 뉴 원더 텀블러 크림 900ml",
+   "price": 17520,
+   "original": 39900,
+   "discount": 56,
+   "emoji": "☕",
+   "features": [
+    "900ml 대용량",
+    "보온보냉"
+   ],
+   "link": "https://link.coupang.com/a/jccTIKLqg0",
+   "badge": "로켓배송"
+  },
+  {
+   "id": "d-1204-06",
+   "date": "2026-12-04",
+   "cat": "food",
+   "name": "맛선생 멸치 디포리 국물내기 한알 40개입 × 2개",
+   "price": 9730,
+   "original": 31360,
+   "discount": 68,
+   "emoji": "🐟",
+   "features": [
+    "40개입 2개",
+    "국물용 멸치",
+    "68% 할인"
+   ],
+   "link": "https://link.coupang.com/a/jccR7YnpBI",
+   "badge": "로켓배송"
+  },
   {
    "id": "d-1202-01",
    "date": "2026-12-02",
@@ -81,8 +182,7 @@
     "1개입당 57원",
     "상품평 8,272"
    ],
-   "link": "https://link.coupang.com/a/i9nk4bu7tk",
-   "hot": true
+   "link": "https://link.coupang.com/a/i9nk4bu7tk"
   },
   {
    "id": "d-1202-06",
@@ -259,8 +359,7 @@
     "상품평 3.7만",
     "새벽 도착"
    ],
-   "link": "https://link.coupang.com/a/i8S4nzIRwG",
-   "hot": true
+   "link": "https://link.coupang.com/a/i8S4nzIRwG"
   },
   {
    "id": "d-1202-17",
