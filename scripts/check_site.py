@@ -176,6 +176,51 @@ for p in places + outing:
     if not p.get("kakaoId"):
         warnings.append(f"{p['name']}: 카카오 장소 ID 없음")
 
+# ── 주유소 최저가 (오피넷) ─────────────────────
+gas_path = os.path.join(BASE, "data", "gas.json")
+gas = None
+if not os.path.exists(gas_path):
+    errors.append("data/gas.json 없음 (scripts/fetch_gas.py 실행)")
+else:
+    gas = load("gas")
+    for key in ("updated", "source", "products", "gus", "counts", "items"):
+        if not gas.get(key):
+            errors.append(f"gas.{key} 없음")
+    prod_keys = {p["key"] for p in gas.get("products", [])}
+    if prod_keys != {"gasoline", "diesel", "premium", "lpg"}:
+        errors.append(f"gas.products 유종 키 오류: {sorted(prod_keys)}")
+    gu_keys = {g["key"] for g in gas.get("gus", [])}
+    if gu_keys != {"sangdang", "seowon", "heungdeok", "cheongwon"}:
+        errors.append(f"gas.gus 구 키 오류: {sorted(gu_keys)}")
+    gids = set()
+    for g in gas.get("items", []):
+        name = g.get("name", "?")
+        for k in ("id", "name", "addr", "guKey", "brand"):
+            if not g.get(k):
+                errors.append(f"주유소 {name}: {k} 없음")
+        if g.get("id") in gids:
+            errors.append(f"주유소 id 중복: {g.get('id')}")
+        gids.add(g.get("id"))
+        if g.get("guKey") not in gu_keys:
+            errors.append(f"주유소 {name}: guKey {g.get('guKey')} 오류")
+        prices = g.get("prices") or {}
+        if not prices:
+            errors.append(f"주유소 {name}: 가격 없음")
+        for pk, pv in prices.items():
+            if pk not in prod_keys:
+                errors.append(f"주유소 {name}: 알 수 없는 유종 {pk}")
+            elif not isinstance(pv, int) or not (500 <= pv <= 4000):
+                errors.append(f"주유소 {name}: {pk} 가격 이상 {pv}")
+            elif pk not in (g.get("dates") or {}):
+                warnings.append(f"주유소 {name}: {pk} 신고일 없음")
+        lat, lng = g.get("lat"), g.get("lng")
+        if not (lat and lng):
+            warnings.append(f"주유소 {name}: 좌표 없음")
+        elif not (36.3 <= lat <= 37.0 and 127.2 <= lng <= 127.9):
+            errors.append(f"주유소 {name}: 좌표가 청주 밖({lat}, {lng})")
+    if gas.get("counts", {}).get("total") != len(gas.get("items", [])):
+        errors.append("gas.counts.total 과 items 수가 다름")
+
 # ── 버스 ──────────────────────────────────────
 for key in ("updated", "quickLinks", "groups", "items"):
     if not bus.get(key):
