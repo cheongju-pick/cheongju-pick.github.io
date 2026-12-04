@@ -241,7 +241,8 @@
   async function load() {
     const out = {};
     await Promise.all(FILES.map(async (k) => {
-      const r = await fetch(`data/${k}.json`, { cache: 'no-cache' });
+      const bust = k === 'places' ? '20261204-2' : String(Math.floor(Date.now() / 60000));
+      const r = await fetch(`data/${k}.json?v=${bust}`, { cache: 'no-store' });
       if (!r.ok) throw new Error(`${k}.json ${r.status}`);
       out[k] = await r.json();
     }));
