@@ -127,6 +127,7 @@
   const state = {
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
     openOnly: false, favOnly: false, late: false, newsFilter: 'all',
+    docdoc: false, infant: false, flu: false,
     province: 'all', dealCat: 'all', dealSort: 'discount', busGroup: 'all', busQ: '',
     festRegion: 'all', festOngoing: false, benefitCat: 'all',
     gasProduct: 'gasoline', gasGu: 'all', gasLimit: 40, gasRadius: 0,
@@ -289,6 +290,9 @@
       state.openOnly = false;
       state.favOnly = false;
       state.late = false;
+      state.docdoc = false;
+      state.infant = false;
+      state.flu = false;
       state.newsFilter = 'all';
       state.province = 'all';
       state.busGroup = 'all';
@@ -303,6 +307,7 @@
     }
     state.tab = nextTab;
     if (params.has('cat')) state.cat = params.get('cat');
+    if (state.cat !== 'medical') { state.docdoc = false; state.infant = false; state.flu = false; }
     if (params.has('filter')) state.newsFilter = params.get('filter');
     if (params.has('bcat')) state.benefitCat = params.get('bcat');
     if (params.has('province')) state.province = params.get('province');
@@ -473,6 +478,15 @@
     return `<span class="sheet-ratings">${body}</span>`;
   }
 
+  function medBadges(p, big) {
+    if (p.cat !== 'medical') return '';
+    const out = [];
+    if (p.ddocdoc) out.push(`<span class="ddoc-badge${big ? ' big' : ''}"><i aria-hidden="true"></i>똑닥 접수·예약</span>`);
+    if (p.infantCheckup) out.push('<span class="mini-tag baby">영유아검진</span>');
+    if (p.fluShot) out.push('<span class="mini-tag flu">독감접종</span>');
+    return out.length ? `<div class="med-badges">${out.join('')}</div>` : '';
+  }
+
   function placeCard(p, opts = {}) {
     const q = state.q;
     const d = state.geo && p.lat ? haversine(state.geo, p) : null;
@@ -486,12 +500,13 @@
       </div>
       <button type="button" data-action="open-place" data-id="${esc(p.id)}" style="text-align:left;display:block;width:100%">
         <h3 class="place-name">${highlight(p.name, q)}</h3>
+        ${medBadges(p)}
         <div class="status-row">${statusChip(p)}${topBadges(p)}${ratingsInline(p)}${d != null ? `<span class="dist">${distText(d)}</span>` : ''}</div>
         ${p.sub ? `<div class="place-sub">${highlight(p.sub, q)}</div>` : ''}
       </button>
       <div class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>${highlight(p.addr, q)}</span></div>
       ${tags ? `<div class="tags">${tags}</div>` : ''}
-      <div class="place-actions">${tel}${map}<button class="act" type="button" data-action="open-place" data-id="${esc(p.id)}">자세히</button></div>
+      <div class="place-actions">${p.ddocdocUrl ? `<a class="act ddoc-act" href="${esc(p.ddocdocUrl)}" target="_blank" rel="noopener">똑닥 바로가기</a>` : ''}${tel}${map}<button class="act" type="button" data-action="open-place" data-id="${esc(p.id)}">자세히</button></div>
     </article>`;
   }
 
@@ -522,6 +537,13 @@
       </div>
       <div class="sheet-status">${statusChip(p)}${topBadges(p)}</div>
       ${p.desc ? `<p class="sheet-desc">${esc(p.desc)}</p>` : ''}
+      ${p.cat === 'medical' && (p.ddocdoc || p.infantCheckup || p.fluShot) ? `<div class="sheet-block sheet-med">
+        <h3>진료 접수·검진</h3>
+        ${medBadges(p, true)}
+        ${p.ddocdocUrl ? `<a class="cta ddoc-cta" href="${esc(p.ddocdocUrl)}" target="_blank" rel="noopener">똑닥에서 접수·예약하기</a>` : ''}
+        ${p.fluTags && p.fluTags.length ? `<p class="hours-note">독감 국가예방접종 대상: ${p.fluTags.map(esc).join(' · ')}</p>` : ''}
+        <p class="hours-note">접수·예약 가능 여부는 2026-12-05 똑닥 병원 정보에서, 영유아검진·독감접종 지정 여부는 청주시·국민건강보험공단 공개 자료에서 확인했습니다. 실제 접수는 똑닥 앱에서 진행되고, 방문 전 병원에 한 번 더 확인하시면 좋습니다.</p>
+      </div>` : ''}
       <div class="sheet-block">
         <h3>${p.cat === 'outing' ? '운영 시간' : '영업시간'}</h3>
         <table class="hours-table"><tbody>${rows}</tbody></table>
@@ -947,7 +969,7 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-media">
         <picture>
-          <source media="(max-width: 640px)" srcset="assets/hero-mobile.jpg?v=20261205-up" type="image/jpeg">
+          <source media="(max-width: 640px)" srcset="assets/hero-mobile.jpg?v=20261205-med" type="image/jpeg">
           <source srcset="assets/hero.jpg?v=20261205-exact" type="image/jpeg">
           <img src="assets/hero.jpg?v=20261205-exact" alt="청주 무심천 벚꽃길 산책로를 걷는 네 가족 수채화 일러스트" fetchpriority="high" width="1600" height="697">
         </picture>
@@ -1117,6 +1139,9 @@
       if ((state.openOnly || state.late) && !isOpenNow(p)) return false;
       if (state.late && !(p.always || (closeMinutesOf(p, nowKST()) || 0) > 24 * 60)) return false;
       if (state.favOnly && !favs.has(p.id)) return false;
+      if (state.docdoc && !p.ddocdoc) return false;
+      if (state.infant && !p.infantCheckup) return false;
+      if (state.flu && !p.fluShot) return false;
       return true;
     });
     if (q) {
@@ -1156,6 +1181,10 @@
     const isOuting = state.cat === 'outing';
     const onlyOpen = (state.openOnly || state.late) && !isOuting;
     const cnt = (k) => DATA.places.filter((p) => p.cat === k).length;
+    const mAll = DATA.places.filter((p) => p.cat === 'medical');
+    const mDd = mAll.filter((p) => p.ddocdoc).length;
+    const mInf = mAll.filter((p) => p.infantCheckup).length;
+    const mFlu = mAll.filter((p) => p.fluShot).length;
     const outingCnt = DATA.outing.items.length;
     const cjOuting = DATA.outing.items.filter((p) => p.province === 'cheongju').length;
     return `
@@ -1187,6 +1216,12 @@
         <div class="chips" role="group" aria-label="분류 선택">
           ${CATS.map((c) => `<button class="chip" type="button" data-action="cat" data-cat="${c.key}" aria-pressed="${state.cat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label}</button>`).join('')}
         </div>
+        ${!isOuting && state.cat === 'medical' ? `<div class="chips mchip-row" role="group" aria-label="병의원 조건">
+          <span class="quick-label">병의원</span>
+          <button class="chip mchip" type="button" data-action="mfilter" data-m="docdoc" aria-pressed="${state.docdoc}"><span class="c-emoji">🩺</span>똑닥 가능 <b>${mDd}</b></button>
+          <button class="chip mchip" type="button" data-action="mfilter" data-m="infant" aria-pressed="${state.infant}"><span class="c-emoji">👶</span>영유아검진 <b>${mInf}</b></button>
+          <button class="chip mchip" type="button" data-action="mfilter" data-m="flu" aria-pressed="${state.flu}"><span class="c-emoji">💉</span>독감접종 <b>${mFlu}</b></button>
+        </div>` : ''}
         ${isOuting ? '' : `<div class="chips kwrow" role="group" aria-label="빠른 검색">
           <span class="quick-label">빠른 검색</span>
           ${[['🍨', '아이스크림·빙수', 'cafe'], ['🥐', '빵집', 'cafe'], ['🎂', '케이크', 'cafe'], ['🍩', '도넛', 'cafe'], ['🌙', '야간진료', 'medical'], ['💊', '공휴일약국', 'pharmacy'], ['🚑', '응급실', 'medical']].map(([em, kw, cat]) => `<button class="chip kwchip" type="button" data-action="kw" data-kw="${kw}" data-cat="${cat}" aria-pressed="${state.q.trim() === kw}"><span class="c-emoji">${em}</span>${kw}</button>`).join('')}
@@ -1222,6 +1257,9 @@
       if (state.cat !== 'all') bits.push(CAT[state.cat].label);
       if (state.openOnly && !state.late) bits.push('지금 영업 중');
       if (state.late) bits.push('새벽까지 영업');
+      if (state.docdoc) bits.push('똑닥 가능');
+      if (state.infant) bits.push('영유아검진');
+      if (state.flu) bits.push('독감접종');
     }
     if (state.favOnly) bits.push('즐겨찾기');
     if (state.sort === 'distance' && state.geo) bits.push('가까운 순');
@@ -1781,6 +1819,12 @@
     } else if (a === 'cat') {
       state.cat = el.dataset.cat;
       if (state.cat === 'outing') { state.openOnly = false; state.late = false; }
+      if (state.cat !== 'medical') { state.docdoc = false; state.infant = false; state.flu = false; }
+      resetLimit();
+      render();
+    } else if (a === 'mfilter') {
+      const k = el.dataset.m;
+      state[k] = !state[k];
       resetLimit();
       render();
     } else if (a === 'kw') {

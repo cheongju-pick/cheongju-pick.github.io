@@ -1,0 +1,24 @@
+{
+ "updated": "2026-12-05",
+ "sources": {
+  "ddocdoc": {
+   "url": "https://ddocdoc.com/search/hospital?keyword=청주시",
+   "api": "https://web.api.ddocdoc.kr/v1/search/hospitals",
+   "listed": 1223,
+   "matched": 1107
+  },
+  "infant": {
+   "url": "https://byeongwonbiyong.com/checkup/ (국민건강보험공단 검진기관 자료 2026-11-03 기준)",
+   "listed": 58
+  },
+  "flu": {
+   "url": "https://www.cheongju.go.kr/www/contents.do?key=23883",
+   "listed": 335
+  }
+ },
+ "counts": {
+  "ddocdoc": 61,
+  "infantCheckup": 65,
+  "fluShot": 334
+ }
+}
