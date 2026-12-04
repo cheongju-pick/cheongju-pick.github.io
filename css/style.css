@@ -1257,7 +1257,7 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
 /* ─────────────────────────────────────────────
    🏷️ 할인·이벤트
    ───────────────────────────────────────────── */
-.benefit-chips{margin-top:12px;overflow-x:auto;flex-wrap:nowrap}
+.benefit-chips{margin-top:12px;flex-wrap:wrap;overflow:visible;row-gap:7px}
 .benefit-updated{margin-top:10px;font-size:11.5px;color:#7C8C9E;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
 .benefit-grid{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
 .benefit-card{
