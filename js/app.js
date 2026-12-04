@@ -109,7 +109,7 @@
   const state = {
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
     openOnly: false, favOnly: false, late: false, newsFilter: 'all',
-    province: 'all', dealCat: 'all', dealSort: 'pick', busGroup: 'all',
+    province: 'all', dealCat: 'all', dealSort: 'discount', busGroup: 'all',
     festRegion: 'all', festOngoing: false,
     geo: null, geoAsked: false, listLimit: 36
   };
@@ -822,7 +822,7 @@
         <div class="titles"><span class="eyebrow">TODAY'S DEAL</span><h2 id="dealTitle">🔥 오늘의 쿠팡 특가</h2><span class="sub">${esc(DATA.deals.updatedLabel || '12월 2일')} 확인 · 최대 ${Math.max(...todays.map((d) => d.discount))}% 할인</span></div>
         <a class="more" href="#/deals">전체 ${DATA.deals.items.length}건 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="deal-grid">${todays.slice(0, 4).map(dealCard).join('')}</div>
+      <div class="deal-grid">${todays.slice().sort((a, b) => b.discount - a.discount).slice(0, 4).map(dealCard).join('')}</div>
       <p class="disclosure"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${esc(DATA.deals.disclosure)}</p>
     </section>
 
