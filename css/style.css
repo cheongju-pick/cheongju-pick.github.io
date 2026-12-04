@@ -534,6 +534,7 @@ button.live-stat:hover{transform:translateY(-2px)}
 .seg[aria-pressed="true"]{background:#fff;color:var(--forest);box-shadow:0 1px 3px rgba(30,42,35,.12)}
 .chips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
 .chips::-webkit-scrollbar{display:none}
+.chips.bus-groups{flex-wrap:wrap;overflow:visible;row-gap:6px}
 .chip{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
   padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);

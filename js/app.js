@@ -1486,7 +1486,7 @@
           <input id="busQ" type="search" inputmode="search" placeholder="노선 번호·출발지·경유지 검색 (예: 747, 오창, 문의)" value="${esc(state.busQ)}" aria-label="버스 노선 검색" autocomplete="off">
           ${state.busQ ? '<button class="clear-btn" type="button" data-action="bus-clear" aria-label="검색어 지우기">✕</button>' : ''}
         </div>
-        <div class="chips" role="group" aria-label="노선 구분" style="margin-top:12px">
+        <div class="chips bus-groups" role="group" aria-label="노선 구분" style="margin-top:12px">
           ${BUS_GROUPS.map((g) => `<button class="chip" type="button" data-action="bus-group" data-group="${g.key}" aria-pressed="${state.busGroup === g.key}"><span class="c-emoji">${g.emoji}</span>${g.label} <b style="font-weight:850">${busGroupCount(g.key)}</b></button>`).join('')}
         </div>
       </div>
@@ -1496,7 +1496,7 @@
         <div class="bus-grid">${favBuses.map(busCard).join('')}</div>
       </section>` : ''}
 
-      ${state.busGroup === 'all' || state.busGroup === 'call' ? `
+      ${state.busGroup === 'call' ? `
       <div class="bus-call">
         <div class="bc-copy">
           <span class="bc-emoji" aria-hidden="true">📞</span>
