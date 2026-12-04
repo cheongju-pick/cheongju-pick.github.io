@@ -1,9 +1,91 @@
 {
  "updated": "2026-12-04",
- "updatedLabel": "2026년 12월 4일 오전",
+ "updatedLabel": "2026년 12월 4일 저녁",
  "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
- "priceNote": "가격은 2026년 12월 4일 오전 쿠팡 화면에서 확인한 값입니다. 와우할인 상품은 와우회원 기준가이니 결제 화면에서 최종 금액을 확인하세요.",
+ "priceNote": "가격은 2026년 12월 4일 저녁 쿠팡 화면에서 확인한 값입니다. 와우할인 상품은 와우회원 기준가이니 결제 화면에서 최종 금액을 확인하세요.",
  "items": [
+  {
+   "id": "d-1204-pm-01",
+   "date": "2026-12-04",
+   "cat": "living",
+   "name": "스마티 국내산 KF94 숨쉬기 편한 새부리형 마스크 대형, 화이트, 50매",
+   "price": 5900,
+   "original": 29900,
+   "discount": 80,
+   "emoji": "😷",
+   "features": [
+    "50매 1팩",
+    "1매 118원",
+    "국내산 KF94"
+   ],
+   "link": "https://link.coupang.com/a/jcSX52H9oW",
+   "hot": true
+  },
+  {
+   "id": "d-1204-pm-02",
+   "date": "2026-12-04",
+   "cat": "appliance",
+   "name": "MIGA 전자파없는 스마트 터치식 온수매트 무소음 침대용, SS 110×190cm",
+   "price": 62900,
+   "original": 199000,
+   "discount": 68,
+   "emoji": "♨️",
+   "features": [
+    "SS 110×190cm",
+    "무소음 온수 순환",
+    "정가 대비 13.6만원↓"
+   ],
+   "link": "https://link.coupang.com/a/jcSU78C3vo"
+  },
+  {
+   "id": "d-1204-pm-03",
+   "date": "2026-12-04",
+   "cat": "living",
+   "name": "헤드앤숄더 딥 클린 샴푸, 850ml, 2개",
+   "price": 16740,
+   "original": 37800,
+   "discount": 55,
+   "emoji": "🧴",
+   "features": [
+    "850ml×2개",
+    "1개 8,370원",
+    "55% 할인"
+   ],
+   "link": "https://link.coupang.com/a/jcSSTR7GjA"
+  },
+  {
+   "id": "d-1204-pm-04",
+   "date": "2026-12-04",
+   "cat": "food",
+   "name": "비비고 진한 고기만두 (냉동), 327g, 2개",
+   "price": 7980,
+   "original": 15960,
+   "discount": 50,
+   "emoji": "🥟",
+   "features": [
+    "327g×2봉",
+    "1봉 3,990원",
+    "로켓프레시"
+   ],
+   "link": "https://link.coupang.com/a/jcSV6u3uJU",
+   "badge": "로켓프레시"
+  },
+  {
+   "id": "d-1204-pm-05",
+   "date": "2026-12-04",
+   "cat": "living",
+   "name": "탐사 세탁조 크리너, 150g, 4개",
+   "price": 5490,
+   "original": 9500,
+   "discount": 42,
+   "emoji": "🫧",
+   "features": [
+    "150g×4개",
+    "1개 1,372원",
+    "간편 세탁조 세척"
+   ],
+   "link": "https://link.coupang.com/a/jcSW9nHNMi"
+  },
   {
    "id": "d-1204-01",
    "date": "2026-12-04",
@@ -19,8 +101,7 @@
     "상품평 5.1만"
    ],
    "link": "https://link.coupang.com/a/jccHDKKNgW",
-   "badge": "로켓배송",
-   "hot": true
+   "badge": "로켓배송"
   },
   {
    "id": "d-1204-02",
@@ -437,21 +518,6 @@
    "link": "https://link.coupang.com/a/i9noHnZeOO"
   },
   {
-   "id": "d-1202-22",
-   "date": "2026-12-02",
-   "cat": "food",
-   "name": "삼양라면 120g × 10개",
-   "price": 5540,
-   "original": 7360,
-   "discount": 25,
-   "emoji": "🍜",
-   "features": [
-    "100g당 462원",
-    "상품평 22만"
-   ],
-   "link": "https://link.coupang.com/a/i9npceArfw"
-  },
-  {
    "id": "d-1202-23",
    "date": "2026-12-02",
    "cat": "food",
@@ -557,36 +623,6 @@
     "편수16+양수20"
    ],
    "link": "https://link.coupang.com/a/i3TSmUcpXw"
-  },
-  {
-   "id": "d-1202-30",
-   "date": "2026-12-02",
-   "cat": "appliance",
-   "name": "홈플래닛 초음파 가습기 4L RD210",
-   "price": 23390,
-   "original": 49500,
-   "discount": 53,
-   "emoji": "💨",
-   "features": [
-    "4L 대용량",
-    "상품평 5.1만"
-   ],
-   "link": "https://link.coupang.com/a/i9nsdWMBaK"
-  },
-  {
-   "id": "d-1202-31",
-   "date": "2026-12-02",
-   "cat": "appliance",
-   "name": "누오 간편세척 무드등 초음파 가습기 NU-A100UH",
-   "price": 19800,
-   "original": 45800,
-   "discount": 57,
-   "emoji": "💨",
-   "features": [
-    "무드등 겸용",
-    "상품평 1,498"
-   ],
-   "link": "https://link.coupang.com/a/i9nsHJM17c"
   },
   {
    "id": "d-1202-32",
