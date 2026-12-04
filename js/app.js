@@ -417,6 +417,30 @@
     return REGION[p.region] || '';
   }
 
+  // 카카오·네이버·구글 별점 (확인된 플랫폼만)
+  function ratingItems(p) {
+    const items = [];
+    if (p.rating != null) items.push({ k: 'kakao', label: '카카오', v: p.rating, c: p.ratingCount });
+    if (p.naverRating != null) items.push({ k: 'naver', label: '네이버', v: p.naverRating, c: p.naverRatingCount });
+    if (p.googleRating != null) items.push({ k: 'google', label: '구글', v: p.googleRating, c: p.googleRatingCount });
+    return items;
+  }
+  function cntText(n) {
+    return n != null && n !== '' ? Number(n).toLocaleString('ko-KR') : '';
+  }
+  function ratingsInline(p) {
+    const items = ratingItems(p);
+    if (!items.length) return '';
+    const body = items.map((it, i) => `<span class="rt rt-${it.k}" title="${it.label} 별점${it.c ? ' · 후기 ' + cntText(it.c) + '건' : ''}">${i === 0 ? '★ ' : ''}${it.label} <b>${it.v}</b>${it.k === 'kakao' && it.c ? `<i>(${cntText(it.c)})</i>` : ''}</span>`).join('<span class="rt-sep" aria-hidden="true">·</span>');
+    return `<span class="ratings">${body}</span>`;
+  }
+  function ratingsSheet(p) {
+    const items = ratingItems(p);
+    if (!items.length) return '';
+    const body = items.map((it) => `<span class="srt srt-${it.k}">${it.label} <b>${it.v}</b>${it.c ? ` <span class="rating-src">후기 ${cntText(it.c)}</span>` : ''}</span>`).join('<span class="rt-sep" aria-hidden="true">·</span>');
+    return `<span class="sheet-ratings">${body}</span>`;
+  }
+
   function placeCard(p, opts = {}) {
     const q = state.q;
     const d = state.geo && p.lat ? haversine(state.geo, p) : null;
@@ -430,7 +454,7 @@
       </div>
       <button type="button" data-action="open-place" data-id="${esc(p.id)}" style="text-align:left;display:block;width:100%">
         <h3 class="place-name">${highlight(p.name, q)}</h3>
-        <div class="status-row">${statusChip(p)}${topBadges(p)}${p.rating ? `<span class="rating" title="카카오맵 별점">★ ${p.rating}<small> 카카오${p.ratingCount ? `(${p.ratingCount})` : ''}</small></span>` : ''}${d != null ? `<span class="dist">${distText(d)}</span>` : ''}</div>
+        <div class="status-row">${statusChip(p)}${topBadges(p)}${ratingsInline(p)}${d != null ? `<span class="dist">${distText(d)}</span>` : ''}</div>
         ${p.sub ? `<div class="place-sub">${highlight(p.sub, q)}</div>` : ''}
       </button>
       <div class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>${highlight(p.addr, q)}</span></div>
@@ -460,7 +484,7 @@
         <div>
           <span class="sheet-cat">${CAT_EMOJI[p.cat] || '📍'} ${esc(CAT[p.cat] ? CAT[p.cat].label : '장소')} · ${esc(placeRegionLabel(p))}</span>
           <h2 id="sheetTitle">${esc(p.name)}</h2>
-          <div class="sheet-sub">${esc(p.sub || '')}${p.rating ? ` · <b>★ ${p.rating}</b> <span class="rating-src">카카오 후기 ${p.ratingCount ? p.ratingCount.toLocaleString('ko-KR') : '확인 중'}</span>` : ''}</div>
+          <div class="sheet-sub">${esc(p.sub || '')}${ratingsSheet(p)}</div>
         </div>
         <button class="sheet-close" type="button" data-action="close-sheet" aria-label="닫기">✕</button>
       </div>
@@ -471,7 +495,7 @@
         <table class="hours-table"><tbody>${rows}</tbody></table>
         ${p.hoursNote ? `<p class="hours-note">${esc(p.hoursNote)}</p>` : ''}
         ${p.hours ? '<p class="hours-note">2026-12-03 확인 기준 · 방문 전 전화 확인을 권합니다.</p>' : '<p class="hours-note">영업시간이 확인되지 않았어요. 전화로 확인하시면 헛걸음이 없습니다.</p>'}
-        ${p.rating ? '<p class="hours-note">별점·후기는 카카오맵 기준입니다. 확인 시점에 따라 달라질 수 있어요.</p>' : ''}
+        ${ratingItems(p).length ? '<p class="hours-note">별점·후기는 카카오맵·네이버 플레이스·구글맵에서 확인한 값입니다(2026-12-04 기준). 확인 시점에 따라 달라질 수 있어요.</p>' : ''}
       </div>
       <div class="sheet-map">
         <div><b>${esc(p.addr)}</b>${p.phone ? esc(p.phone) : (p.cat === 'outing' ? '전화번호는 시설 홈페이지 확인' : '전화번호 확인 필요')}</div>

@@ -1,0 +1,1592 @@
+{
+ "숯토리-청주강서점": {
+  "dist": 23,
+  "rating": 4.5,
+  "ratingCount": 4,
+  "googleName": "숯토리 청주강서점",
+  "googlePlaceId": "ChIJ6di0aQApZTURssqivoO82wc",
+  "cid": "566253452190206642",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, 상가동 Garosu-ro 1164beon-gil, 41-33 1층 102, 103호",
+  "checked": "2026-12-04"
+ },
+ "야키토리동작-청주동남지구점": {
+  "dist": 1,
+  "rating": 4.9,
+  "ratingCount": 41,
+  "googleName": "야키토리 동작",
+  "googlePlaceId": "ChIJQ2285PcnZTURULqG47LqcdM",
+  "cid": "15236217068413434448",
+  "address": "3082 Yongam-dong, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "평화로운집-강서본점": {
+  "dist": 0,
+  "rating": 4,
+  "ratingCount": 7,
+  "googleName": "평화로운집 청주강서점",
+  "googlePlaceId": "ChIJvSxujLYpZTURsF4q1Xy3RxY",
+  "cid": "1605453538961022640",
+  "address": "23 SeohyeonDong-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "모미지-청주복대점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "모미지 청주복대점",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "구도로통닭-청주율량점": {
+  "dist": 11,
+  "rating": 5,
+  "ratingCount": 4,
+  "googleName": "구도로통닭 청주율량점",
+  "googlePlaceId": "ChIJB2b2jRDZZDURDCHSXGJTryM",
+  "cid": "2571365594181017868",
+  "address": "2074 Yullyang-dong, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "로지토라": {
+  "dist": 6,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "로지토라",
+  "googlePlaceId": "ChIJITY1IwApZTURMsQ8SDHC3wo",
+  "cid": "783558377106883634",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Seohyeonjung-ro, 57 1층 104호",
+  "checked": "2026-12-04"
+ },
+ "야키토리잔잔-청주복대점": {
+  "dist": 0,
+  "rating": 5,
+  "ratingCount": 45,
+  "googleName": "야키토리잔잔청주복대점 l Yakitori Janjan Cheongju Bokdae Branch l 焼き鳥じゃんじゃん 清州福大店 l 焼鸟잔잔 清州福大店 l 복대동맛집",
+  "googlePlaceId": "ChIJQ0esod0pZTURWA4DcB8Rv3Q",
+  "cid": "8412461455672282712",
+  "address": "516-5 Bokdae-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "이태리양조장-청주지웰시티점": {
+  "dist": 4,
+  "rating": 3.8,
+  "ratingCount": 5,
+  "googleName": "이태리양조장 청주지웰시티점",
+  "googlePlaceId": "ChIJbXXe5QApZTURshDM6StY1lU",
+  "cid": "6185228083869257906",
+  "address": "Chungcheongbuk-do, Cheongju, Jinjae-ro 109beon-gil, 33 1층",
+  "checked": "2026-12-04"
+ },
+ "달빛정원": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "별빛정원 야외바베큐",
+    "src": "Google Maps"
+   },
+   {
+    "name": "Dalbichpeob",
+    "src": "Google Maps"
+   },
+   {
+    "name": "달빛정원천안직영점",
+    "src": "Google Maps"
+   },
+   {
+    "name": "달빛정원",
+    "src": "Google Maps"
+   },
+   {
+    "name": "천안 달빛호수정원",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "고요": {
+  "dist": 3,
+  "rating": 5,
+  "ratingCount": 4,
+  "googleName": "Goyo",
+  "googlePlaceId": "ChIJCyWv48cnZTURHDzjxxtRnkA",
+  "cid": "4656248244507196444",
+  "address": "Chungcheongbuk-do, Cheongju, Sangdang-gu, Bungmunno 2(i)-ga, 번지 3층 84-1",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "여우각주-동남지구본점": {
+  "dist": 20,
+  "rating": 5,
+  "ratingCount": 3,
+  "googleName": "여우각주 동남지구본점",
+  "googlePlaceId": "ChIJ7UsLagAnZTURBlRl43fV7ew",
+  "cid": "17072536473324311558",
+  "address": "13-12 Junggogae-ro 141beon-gil, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "금별맥주-청주대점": {
+  "dist": 5,
+  "rating": 5,
+  "ratingCount": 33,
+  "googleName": "금별맥주청주대점",
+  "googlePlaceId": "ChIJ67paausnZTURGa9GTQz0IDY",
+  "cid": "3900385610976112409",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, 중앙로 164-2",
+  "checked": "2026-12-04"
+ },
+ "명분": {
+  "dist": 1,
+  "rating": 5,
+  "ratingCount": 6,
+  "googleName": "이자카야 명분",
+  "googlePlaceId": "ChIJ3y47fLcpZTURrUXLbenhgZM",
+  "cid": "10629024988256748973",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, 충북 청주시 흥덕구 진재로109번길 31 1층 102호 명분",
+  "checked": "2026-12-04"
+ },
+ "모모카": {
+  "dist": 2,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "Momoka",
+  "googlePlaceId": "ChIJ61qiaQAnZTURq4nK1GWhJqE",
+  "cid": "11612146147955214763",
+  "address": "22-13 Sajik-daero 361beon-gil, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "우이락-청주동남지구점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "우이락 청주동남지구점",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "이태리양조장-충북대점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "이태리양조장",
+    "src": "Google Maps"
+   },
+   {
+    "name": "이태리양조장 진천광혜원점",
+    "src": "Google Maps"
+   },
+   {
+    "name": "밀라노키친(충북대본점)",
+    "src": "Google Maps"
+   },
+   {
+    "name": "작은이태리",
+    "src": "Google Maps"
+   },
+   {
+    "name": "달빛양조장",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "이자카야-탕": {
+  "dist": 1,
+  "rating": 3.7,
+  "ratingCount": 7,
+  "googleName": "이자카야 탕 오송본점",
+  "googlePlaceId": "ChIJw08lJgAtZTURt0oPIwC7N1U",
+  "cid": "6140582226205559479",
+  "address": "1173 Bongsan-ri, Osong-eup, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "하우스피스": {
+  "dist": 2,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "하우스피스",
+  "googlePlaceId": "ChIJmWrhaHgnZTURcNdFpqXAGuo",
+  "cid": "16869007171961345904",
+  "address": "14-8 Sajik-daero 361beon-gil, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "을지포차-율량동본점": {
+  "dist": 37,
+  "rating": 4.5,
+  "ratingCount": 2,
+  "googleName": "율량포차",
+  "googlePlaceId": "ChIJP5apbOTZZDURqnW58XbEqY4",
+  "cid": "10279963639590516138",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, 율량.사천동 485-7",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "주주옥": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "Jujuog",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "숯토리-청주봉명점": {
+  "dist": 0,
+  "rating": 5,
+  "ratingCount": 56,
+  "googleName": "숯토리 청주봉명점",
+  "googlePlaceId": "ChIJWdftfw0pZTUR8LMp47JRe3U",
+  "cid": "8465449753330168816",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Deogam-ro 114beon-gil, 70 1층",
+  "checked": "2026-12-04"
+ },
+ "대동집-청주봉명점": {
+  "dist": 4,
+  "rating": 3,
+  "ratingCount": 2,
+  "googleName": "대동집청주봉명점",
+  "googlePlaceId": "ChIJwW6yD3AoZTUR_SLInj2_Sv0",
+  "cid": "18251610711250182909",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Bongmyeong-dong, 2739번지 1층 101호",
+  "checked": "2026-12-04"
+ },
+ "제주아홉-혼술바-청주율량점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "제주아홉 혼술바 청주 성안길점",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "평화로운집-동남지구점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "평화로운집 동남지구점",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "가끔": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "Gakkeum",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "토성마을": {
+  "dist": 24,
+  "rating": 4.3,
+  "ratingCount": 113,
+  "googleName": "토성마을",
+  "googlePlaceId": "ChIJ6Q6nMPDZZDURiTTc-mmAT4M",
+  "cid": "9461922534797358217",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Toseong-ro, 163-1 KR",
+  "checked": "2026-12-04"
+ },
+ "포이드캐롯": {
+  "dist": 21,
+  "rating": 4.3,
+  "ratingCount": 125,
+  "googleName": "포이드캐롯",
+  "googlePlaceId": "ChIJkfihBsYvZTURT8XA_y7qMwo",
+  "cid": "735188651771741519",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Hyuam-dong, Gaposan-ro, 39-18 포이드캐롯",
+  "checked": "2026-12-04"
+ },
+ "우리베이커리": {
+  "dist": 8,
+  "rating": 4.5,
+  "ratingCount": 123,
+  "googleName": "우리베이커리",
+  "googlePlaceId": "ChIJRYTOE90vZTURvzOD07aBM1o",
+  "cid": "6499681309458379711",
+  "address": "413 Daerim-ro, Seowon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "베이커리카페-공간": {
+  "dist": 36,
+  "rating": 4.4,
+  "ratingCount": 231,
+  "googleName": "Bakery Cafe Space",
+  "googlePlaceId": "ChIJrSC1Ci8nZTURf1_ij8sg72M",
+  "cid": "7201010387853139839",
+  "address": "106-22 Mongnyeon-ro, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "엔트라포레": {
+  "dist": 0,
+  "rating": 4.3,
+  "ratingCount": 188,
+  "googleName": "엔트라포레",
+  "googlePlaceId": "ChIJddD1u8YlZTURkRBqqzG8ZxU",
+  "cid": "1542408318912958609",
+  "address": "190-53 Gajwasinsong-ro, Namil-myeon, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "루체테커피": {
+  "dist": 4,
+  "rating": 5,
+  "ratingCount": 8,
+  "googleName": "Lucete coffee",
+  "googlePlaceId": "ChIJy4hghqYnZTURDoSoIy-OCTM",
+  "cid": "3677626903837574158",
+  "address": "Chungcheongbuk-do, Cheongju, Sangdang-gu, Bungmunno 2(i)-ga, 80-4 201호",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "바누아투과자점": {
+  "dist": 3,
+  "rating": 4.3,
+  "ratingCount": 379,
+  "googleName": "Vanuatu Bakery Cafe",
+  "googlePlaceId": "ChIJZY08r_ooZTURNKgjlQQvUFY",
+  "cid": "6219522782127171636",
+  "address": "29 Jukcheon-ro 79beon-gil, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "우소빵-본점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "우소빵 도청점",
+    "src": "Google Maps"
+   },
+   {
+    "name": "Usoppang",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "런디스타운": {
+  "dist": 7,
+  "rating": 4.8,
+  "ratingCount": 43,
+  "googleName": "런디스타운",
+  "googlePlaceId": "ChIJG56DGwAnZTURaijB_Uw05Jo",
+  "cid": "11161103281810385002",
+  "address": "47 Jikji-daero 848beon-gil, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "제이델링베이커리카페-가경점": {
+  "dist": 3,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "제이델링베이커리카페 가경점",
+  "googlePlaceId": "ChIJk5uxWwApZTURyRJsVJmLzlM",
+  "cid": "6038917641013039817",
+  "address": "1781 Gagyeong-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "흥흥제과-본점": {
+  "dist": 5,
+  "rating": 4.4,
+  "ratingCount": 252,
+  "googleName": "흥흥제과 본점",
+  "googlePlaceId": "ChIJZS7qFsgnZTURAVhpUYf7mGQ",
+  "cid": "7248820158857828353",
+  "address": "5-3 Jungang-ro, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "뵈르뵈르-하우스-청주점": {
+  "dist": 4,
+  "rating": 4.6,
+  "ratingCount": 25,
+  "googleName": "뵈르뵈르하우스",
+  "googlePlaceId": "ChIJo9XsYQApZTURedcGniMpihE",
+  "cid": "1263867878382688121",
+  "address": "12 Sinseong-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "우소-빵-도청직영점": {
+  "dist": 3,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "우소빵 도청점",
+  "googlePlaceId": "ChIJcXbEEgAnZTURyd3_bM2HwPE",
+  "cid": "17420072675035831753",
+  "address": "58 Sangdang-ro, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "스톤폴스": {
+  "dist": 5,
+  "rating": 4.3,
+  "ratingCount": 244,
+  "googleName": "스톤폴스",
+  "googlePlaceId": "ChIJLWDea8PZZDUR-ObtJy8MmaI",
+  "cid": "11716409302253954808",
+  "address": "19-33 1sunhwan-ro 1896beon-gil, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "콜온미": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "Kol-Onmi",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "에피": {
+  "dist": 5,
+  "rating": 3,
+  "ratingCount": 1,
+  "googleName": "Epi",
+  "googlePlaceId": "ChIJm5TUM27fZDURNNMYxdMzLVQ",
+  "cid": "6065561257775780660",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Naesu-eup, Dowonsegyo-ro, 350 1층 EPPY",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "험블라이언": {
+  "dist": 17,
+  "rating": 4.4,
+  "ratingCount": 36,
+  "googleName": "험블라이언",
+  "googlePlaceId": "ChIJm3x9SwDXZDUR4X3CybhDvV0",
+  "cid": "6754629477063622113",
+  "address": "64-2 Chang-ri, Ochang-eup, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "해호미": {
+  "dist": 0,
+  "rating": 5,
+  "ratingCount": 2,
+  "googleName": "Haehomi",
+  "googlePlaceId": "ChIJS6hOh5knZTURIYBB575w018",
+  "cid": "6904986618915029025",
+  "address": "Chungcheongbuk-do, Cheongju, Seowon-gu, Sajik-daero, 308-2 해호미 2층",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "소로리쌀상회": {
+  "dist": 6,
+  "rating": 4.2,
+  "ratingCount": 17,
+  "googleName": "소로리 쌀상회",
+  "googlePlaceId": "ChIJidqEerEpZTURGgDIokPXgf4",
+  "cid": "18339175843123167258",
+  "address": "52 Soro 1-gil, Oksan-myeon, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "카페캘리포니아": {
+  "dist": 11,
+  "rating": 3.8,
+  "ratingCount": 10,
+  "googleName": "캘리포니아 카페 베이커리",
+  "googlePlaceId": "ChIJ_86CWQDbZDURfBlIL2SSfxY",
+  "cid": "1621175349864307068",
+  "address": "120 Cheongam-ro, Naesu-eup, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "베이커리-까페더멜": {
+  "dist": 29,
+  "rating": 4.6,
+  "ratingCount": 218,
+  "googleName": "Deomel",
+  "googlePlaceId": "ChIJNWipvEspZTURx8yp9VpnQTs",
+  "cid": "4269807562090204359",
+  "address": "619-39 Biha-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "후마니타스": {
+  "dist": 18,
+  "rating": 4.5,
+  "ratingCount": 253,
+  "googleName": "Archive cafe Yangleem & Humanitas",
+  "googlePlaceId": "ChIJmTxlZPgpZTUR7Zm9LyTeWv4",
+  "cid": "18328205880538798573",
+  "address": "571 Biha-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "오차오차": {
+  "dist": 6,
+  "rating": 4.6,
+  "ratingCount": 18,
+  "googleName": "오차오차",
+  "googlePlaceId": "ChIJSSAZaQAnZTURH8uVfuTl-9w",
+  "cid": "15923573677037570847",
+  "address": "40 Sudong-ro 5beon-gil, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "인어빗": {
+  "dist": 1,
+  "rating": 5,
+  "ratingCount": 11,
+  "googleName": "Inabit",
+  "googlePlaceId": "ChIJm3Bw7JcnZTURHAMYubOTyJ4",
+  "cid": "11441557253448532764",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Jungang-ro, 123 1층",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "콥프키노": {
+  "error": "no match",
+  "candidates": []
+ },
+ "수암골연어곳간": {
+  "dist": 16,
+  "rating": 4.7,
+  "ratingCount": 50,
+  "googleName": "수암골연어곳간",
+  "googlePlaceId": "ChIJFfijseIoZTURAMuNq4Iedtw",
+  "cid": "15885918282168781568",
+  "address": "39 Daenong-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "창심관-율량점": {
+  "dist": 3,
+  "rating": 4.6,
+  "ratingCount": 23,
+  "googleName": "창심관 율량점",
+  "googlePlaceId": "ChIJnVfnifPZZDURg4DFOzfE1O0",
+  "cid": "17137538223556624515",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Yullyang-dong, 2220번지 창심관 율량점 1층",
+  "checked": "2026-12-04"
+ },
+ "창심관-지웰시티점": {
+  "dist": 0,
+  "rating": 4.9,
+  "ratingCount": 32,
+  "googleName": "창심관 지웰시티점",
+  "googlePlaceId": "ChIJkW1-zDopZTURKmOWs7WAzyE",
+  "cid": "2436307441321141034",
+  "address": "108 Jinjae-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "화춘-가든-복대점": {
+  "dist": 11,
+  "rating": 4.8,
+  "ratingCount": 35,
+  "googleName": "화춘가든 복대직영점",
+  "googlePlaceId": "ChIJ7839FQApZTURBct80dJ1Mq8",
+  "cid": "12624282253791120133",
+  "address": "3241 Bokdae-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "봉용불고기": {
+  "dist": 0,
+  "rating": 4,
+  "ratingCount": 1650,
+  "googleName": "봉용불고기",
+  "googlePlaceId": "ChIJu_tja8AnZTURypa25N-ZXKQ",
+  "cid": "11843510306971489994",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, 우암동 131-4",
+  "checked": "2026-12-04"
+ },
+ "태원": {
+  "dist": 18,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "태원",
+  "googlePlaceId": "ChIJf-hIDQAnZTUR8DIdXY0ad_U",
+  "cid": "17687635255975817968",
+  "address": "13-21 Junggogae-ro 141beon-gil, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "연암곱창-청주본점": {
+  "dist": 8,
+  "rating": 4.5,
+  "ratingCount": 562,
+  "googleName": "연암곱창 본점",
+  "googlePlaceId": "ChIJVyciOeMoZTUREEBNhdAVACw",
+  "cid": "3170558123002642448",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Jinjae-ro 109beon-gil, 22 1층",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "담솥-청주지웰시티점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "Damsot",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "황할머니갈비집-본점": {
+  "dist": 6,
+  "rating": 4.1,
+  "ratingCount": 449,
+  "googleName": "황할머니 갈비집 본점",
+  "googlePlaceId": "ChIJk4qcd7UnZTURr6tpgWLMbKA",
+  "cid": "11559839067003268015",
+  "address": "9-6 Gangseo-ro 27beon-gil, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "고산스시": {
+  "dist": 58,
+  "rating": 4.5,
+  "ratingCount": 29,
+  "googleName": "고산스시",
+  "googlePlaceId": "ChIJewW5pAIpZTUR9zGWVX3rQXc",
+  "cid": "8593408487538962935",
+  "address": "Cheongju-si, South Korea",
+  "checked": "2026-12-04"
+ },
+ "쿠우쿠우-청주점": {
+  "dist": 18,
+  "rating": 3.8,
+  "ratingCount": 24,
+  "googleName": "쿠우쿠우 청주점",
+  "googlePlaceId": "ChIJK1ZXHgApZTURv9UF6Qqwdd4",
+  "cid": "16029912009600783807",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, 가경동 Pungsan-ro, 15 대우메가폴리스 2층",
+  "checked": "2026-12-04"
+ },
+ "면식당-지웰시티점": {
+  "dist": 23,
+  "rating": 5,
+  "ratingCount": 278,
+  "googleName": "면식당 지웰시티점",
+  "googlePlaceId": "ChIJv-fkJAMpZTUR6hiwnzMPL1c",
+  "cid": "6282256719601998058",
+  "address": "39 Daenong-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "고깃리88번지-청주복대점": {
+  "dist": 4,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "고깃리88번지 청주복대점",
+  "googlePlaceId": "ChIJ_0LuNxgpZTURY3xJpUl5Ul4",
+  "cid": "6796628144868129891",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Bokdae-dong, 292-19 1층",
+  "checked": "2026-12-04"
+ },
+ "배가네묵은지감자탕": {
+  "dist": 0,
+  "rating": 4.8,
+  "ratingCount": 6,
+  "googleName": "배가네 묵은지감자탕",
+  "googlePlaceId": "ChIJ2ZYYfAApZTURra7ShaMfyc0",
+  "cid": "14828418035279376045",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Bongmyeong-dong, 번지 1층 2847-2 배가네묵은지감자탕",
+  "checked": "2026-12-04"
+ },
+ "스시예담": {
+  "dist": 57,
+  "rating": 4.5,
+  "ratingCount": 2,
+  "googleName": "스시예담",
+  "googlePlaceId": "ChIJNYbrm7TXZDURPgydEWhS-GE",
+  "cid": "7059483022828833854",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Ochang-eup, Yangcheong-ri, 821-1 104호 엘파크",
+  "checked": "2026-12-04"
+ },
+ "족발의격-율량점": {
+  "dist": 36,
+  "rating": 4.6,
+  "ratingCount": 18,
+  "googleName": "족발의 격(格)",
+  "googlePlaceId": "ChIJLepjoOTZZDURJFepx2T1Lw4",
+  "cid": "1022305453631690532",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Yullyang-dong, 2072 KR 족발의격 율량점 101호",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "새가덕순대": {
+  "dist": 2,
+  "rating": 4.1,
+  "ratingCount": 839,
+  "googleName": "새가덕순대",
+  "googlePlaceId": "ChIJHUfXR7UnZTUR_yM_p2GhLCc",
+  "cid": "2822808507244291071",
+  "address": "Cheongju-si, South Korea",
+  "checked": "2026-12-04"
+ },
+ "산장삼겹-본점": {
+  "dist": 7,
+  "rating": 4.7,
+  "ratingCount": 15,
+  "googleName": "산장삼겹",
+  "googlePlaceId": "ChIJQyokvvwpZTURfCBmZTP20Yo",
+  "cid": "10003046947971539068",
+  "address": "2862 Bongmyeong-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "만승제면소": {
+  "dist": 0,
+  "rating": 4.3,
+  "ratingCount": 87,
+  "googleName": "Manseung",
+  "googlePlaceId": "ChIJhRhbahQmZTURnDdCXUGVwkI",
+  "cid": "4810571459955144604",
+  "address": "Cheongju-si, South Korea",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "상무초밥-청주점": {
+  "dist": 0,
+  "rating": 4.3,
+  "ratingCount": 443,
+  "googleName": "상무초밥 청주점",
+  "googlePlaceId": "ChIJwX2ukWEpZTURz0irNzPc2hI",
+  "cid": "1358640350141040847",
+  "address": "49 Daenong-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "소코아-청주동남점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "소코아 청주동남지구점",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "스시로운": {
+  "dist": 6,
+  "rating": 3.7,
+  "ratingCount": 3,
+  "googleName": "스시로운",
+  "googlePlaceId": "ChIJR9fHP50tZTURg6auDLWGpVk",
+  "cid": "6459717352692819587",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Osong-eup, Osongsaengmyeong 7-ro, 146 하모니타워 2층",
+  "checked": "2026-12-04"
+ },
+ "편편집-청주복대점": {
+  "dist": 0,
+  "rating": 4.8,
+  "ratingCount": 45,
+  "googleName": "편편집 청주복대점",
+  "googlePlaceId": "ChIJt_x3SAApZTURc59rqQzusXk",
+  "cid": "8769051687616487283",
+  "address": "342-6 Bokdae-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "퐁당샤브-율량점": {
+  "dist": 7,
+  "rating": 3,
+  "ratingCount": 2,
+  "googleName": "퐁당샤브 율량점",
+  "googlePlaceId": "ChIJ3-6FAQDZZDURBHPKuv2rsi4",
+  "cid": "3364940977848087300",
+  "address": "17 Juseong-ro 279beon-gil, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "고기명작-복대점-직영점": {
+  "dist": 30,
+  "rating": 4.5,
+  "ratingCount": 10,
+  "googleName": "고기명작 복대점",
+  "googlePlaceId": "ChIJH-Gdgc0pZTURiZ9oh7XqrE4",
+  "cid": "5669164096334372745",
+  "address": "292-14 Bokdae-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "육화점": {
+  "dist": 3,
+  "rating": 4,
+  "ratingCount": 8,
+  "googleName": "Yughwajeom",
+  "googlePlaceId": "ChIJ3cjJjC8pZTURGQiBNHM73Bg",
+  "cid": "1791372117774764057",
+  "address": "97-1 Jukcheon-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "탐라도니-오창점": {
+  "dist": 13,
+  "rating": 4.2,
+  "ratingCount": 113,
+  "googleName": "탐라도니 오창점",
+  "googlePlaceId": "ChIJqeRkKSnXZDURs6N9ZWKT5wc",
+  "cid": "569585928704467891",
+  "address": "792-3 Yangcheong-ri, Ochang-eup, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "고향축산물불고기-금천직영점": {
+  "dist": 18,
+  "rating": 4.7,
+  "ratingCount": 139,
+  "googleName": "고향축산물불고기",
+  "googlePlaceId": "ChIJVcdRuqgnZTURDl8fo1hfuok",
+  "cid": "9924349563162812174",
+  "address": "399번지 Yongdam-dong, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "꾸본석갈비": {
+  "dist": 54,
+  "rating": 4,
+  "ratingCount": 646,
+  "googleName": "꾸본석갈비",
+  "googlePlaceId": "ChIJV40DlffXZDURcCejnDzJVJA",
+  "cid": "10400158701668476784",
+  "address": "Chungcheongbuk-do, Cheongju, Ochang-eup, KR 청원구 오창읍 중심상업로 66-9 청원구, Chongju",
+  "checked": "2026-12-04"
+ },
+ "명육": {
+  "dist": 2,
+  "rating": 4.8,
+  "ratingCount": 5,
+  "googleName": "Myeong-Yug",
+  "googlePlaceId": "ChIJbwJyKgspZTURkEvsjSXvnbY",
+  "cid": "13158936630820359056",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Seohyeonjung-ro 36beon-gil, 10 1층",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "편편집-청주오송점": {
+  "dist": 5,
+  "rating": 4.9,
+  "ratingCount": 69,
+  "googleName": "편편집 청주오송점",
+  "googlePlaceId": "ChIJaxMGagAtZTURAoPiuNkrqh4",
+  "cid": "2209626781288399618",
+  "address": "708 Yeonje-ri, Osong-eup, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "우미솥-청주제일국밥": {
+  "dist": 0,
+  "rating": 4.5,
+  "ratingCount": 71,
+  "googleName": "우미솥 청주제일국밥",
+  "googlePlaceId": "ChIJLTqvA_jXZDUR10vcgNWpj9E",
+  "cid": "15100474810051611607",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Ochang-eup, 2산단1로 14 104호~107호",
+  "checked": "2026-12-04"
+ },
+ "동백카츠-강서점": {
+  "dist": 3,
+  "rating": 3.9,
+  "ratingCount": 11,
+  "googleName": "동백카츠 강서점",
+  "googlePlaceId": "ChIJ5dogKlQpZTURawkog2VgHAo",
+  "cid": "728563228835580267",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Gangseo-ro, 119 동백카츠 1층",
+  "checked": "2026-12-04"
+ },
+ "오봉집-청주지웰점": {
+  "dist": 7,
+  "rating": 4,
+  "ratingCount": 4,
+  "googleName": "오봉집 청주지웰점",
+  "googlePlaceId": "ChIJhyV9KAApZTURavFj1n-pAiw",
+  "cid": "3171283454145065322",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Jinjae-ro, 105 1 층",
+  "checked": "2026-12-04"
+ },
+ "육거리소문난만두": {
+  "dist": 0,
+  "rating": 4.8,
+  "ratingCount": 510,
+  "googleName": "육거리소문난만두",
+  "googlePlaceId": "ChIJjeNCVjUmZTURm4-v2gjNSCk",
+  "cid": "2974852991790583707",
+  "address": "Chungcheongbuk-do, Cheongju, Sangdang-gu, Sangdang-ro 1beon-gil, 36 1층",
+  "checked": "2026-12-04"
+ },
+ "청주짱갈황제장어갈비": {
+  "dist": 1,
+  "rating": 4.6,
+  "ratingCount": 962,
+  "googleName": "청주짱갈 황제장어갈비",
+  "googlePlaceId": "ChIJBXtf7CQnZTURcp-JdpKx0Y8",
+  "cid": "10363259460168294258",
+  "address": "Chungcheongbuk-do, Cheongju, Seowon-gu, 분평동 Yongpyeong-ro 93beon-gil, 57 황제장어갈비",
+  "checked": "2026-12-04"
+ },
+ "더하고부대찌개가경점": {
+  "dist": 0,
+  "rating": 4.7,
+  "ratingCount": 34,
+  "googleName": "더하고부대찌개가경점",
+  "googlePlaceId": "ChIJ8XlblwspZTURCHthHFq3MZI",
+  "cid": "10534402601047390984",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Gagyeong-dong, 1450-2 더하고부대찌개가경점 103호",
+  "checked": "2026-12-04"
+ },
+ "대왕아구찜해물찜": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "Steamed Seafood Mix & King Monkfish",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "만재네-청주복대지웰점": {
+  "dist": 6,
+  "rating": 4,
+  "ratingCount": 4,
+  "googleName": "Manjaene",
+  "googlePlaceId": "ChIJFSd4PwApZTUR_sEDK4zW5G8",
+  "cid": "8062805130405462526",
+  "address": "115 Jinjae-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "두심온": {
+  "dist": 11,
+  "rating": 4.3,
+  "ratingCount": 157,
+  "googleName": "Dusim-On",
+  "googlePlaceId": "ChIJBbMN3dvXZDUR-tdOHmRZBz0",
+  "cid": "4397581847690663930",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, A동 Jungsimsangeop-ro, 66-9 두심온 KR",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "장원갑손칼국수-청주본점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "장원갑 손칼국수 청주점",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "무심천드래곤": {
+  "dist": 13,
+  "rating": 4.2,
+  "ratingCount": 98,
+  "googleName": "무심천드래곤",
+  "googlePlaceId": "ChIJK8uPKv0nZTURdXb1ZWwAZVY",
+  "cid": "6225382525476632181",
+  "address": "101-2 Bungmunno 2(i)-ga, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "신림춘천집-청주지웰시티점": {
+  "dist": 0,
+  "rating": 5,
+  "ratingCount": 209,
+  "googleName": "신림춘천집 청주지웰시티점",
+  "googlePlaceId": "ChIJNdJ1VAApZTURtLPcMUD3jtk",
+  "cid": "15676739208009790388",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Jinjae-ro 110beon-gil, 7 1층",
+  "checked": "2026-12-04"
+ },
+ "모토이시-청주복대점": {
+  "dist": 9,
+  "rating": 4.8,
+  "ratingCount": 4,
+  "googleName": "모토이시 청주점",
+  "googlePlaceId": "ChIJqRvnFsApZTURI0yCS-iZ90Y",
+  "cid": "5113725124880780323",
+  "address": "40-1 Jinjae-ro 110beon-gil, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "반지하-율량점": {
+  "dist": 20,
+  "rating": 5,
+  "ratingCount": 2,
+  "googleName": "반지하 율량점",
+  "googlePlaceId": "ChIJgyj5agDZZDURNkIFQZHGsmE",
+  "cid": "7039907494696927798",
+  "address": "2217 Yullyang-dong, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "탕화쿵푸마라탕-터미널점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "탕화쿵푸마라탕",
+    "src": "Google Maps"
+   },
+   {
+    "name": "탕화쿵푸 마라탕 청주지웰시티점",
+    "src": "Google Maps"
+   },
+   {
+    "name": "탕화쿵푸 마라탕",
+    "src": "Google Maps"
+   },
+   {
+    "name": "탕화쿵푸",
+    "src": "Google Maps"
+   },
+   {
+    "name": "탕화쿵푸마라탕서문동점",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "삼미화로-본점": {
+  "dist": 6,
+  "rating": 4.4,
+  "ratingCount": 13,
+  "googleName": "삼미화로",
+  "googlePlaceId": "ChIJt1KWtpMpZTUR4nAJl3lPUVw",
+  "cid": "6652185508246548706",
+  "address": "3214 Bokdae-dong, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "테디헤이데이": {
+  "dist": 5,
+  "rating": 4.5,
+  "ratingCount": 107,
+  "googleName": "테디헤이데이",
+  "googlePlaceId": "ChIJ4SgL0F8nZTURF38b3ud1HPg",
+  "cid": "17878294259478265623",
+  "address": "89 Sangdang-ro, 성안동 Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "뱃놈": {
+  "dist": 59,
+  "rating": 4,
+  "ratingCount": 29,
+  "googleName": "Baesnom",
+  "googlePlaceId": "ChIJpZlFx0QpZTURmza2SJfJ4Gc",
+  "cid": "7485204232286910107",
+  "address": "Chungcheongbuk-do, Cheongju, Seowon-gu, Yongho-ro, 66 1층 뱃놈",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "우숙": {
+  "dist": 13,
+  "rating": 5,
+  "ratingCount": 6,
+  "googleName": "Usug",
+  "googlePlaceId": "ChIJn5f_fADZZDUR16mIBnn0ezM",
+  "cid": "3709827518707575255",
+  "address": "Yullyang-dong, 상당구 Cheongju-si, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "보배반점-청주가경점": {
+  "dist": 7,
+  "rating": 4.9,
+  "ratingCount": 38,
+  "googleName": "보배반점 청주가경점",
+  "googlePlaceId": "ChIJYVvKLwApZTURlOitj6I0WQU",
+  "cid": "385397115916773524",
+  "address": "8 SeohyeonDong-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "제주생고기": {
+  "dist": 6,
+  "rating": 4.2,
+  "ratingCount": 105,
+  "googleName": "제주생고기",
+  "googlePlaceId": "ChIJlZ-PakImZTURtNLO2zULwro",
+  "cid": "13457330962485400244",
+  "address": "Cheongju-si, South Korea",
+  "checked": "2026-12-04"
+ },
+ "불타는명태찜": {
+  "dist": 11,
+  "rating": 5,
+  "ratingCount": 4,
+  "googleName": "불타는명태찜",
+  "googlePlaceId": "ChIJ5zjPtIYpZTURXSp6HAfAdFM",
+  "cid": "6013642539221527133",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, 가경동 번지 지하 1059 1층",
+  "checked": "2026-12-04"
+ },
+ "소로리-본점": {
+  "dist": 1,
+  "rating": 4.2,
+  "ratingCount": 159,
+  "googleName": "소로리솥밥 청주본점",
+  "googlePlaceId": "ChIJp7KSM9InZTURuPFGrgwj7cs",
+  "cid": "14694439696550261176",
+  "address": "37 Jungang-ro, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "제주바당": {
+  "dist": 62,
+  "rating": 5,
+  "ratingCount": 76,
+  "googleName": "제주바당",
+  "googlePlaceId": "ChIJ1cjSMAApZTURYYlXsySoFwE",
+  "cid": "78716394083420513",
+  "address": "Cheongju, 서현남 로 제주바당",
+  "checked": "2026-12-04"
+ },
+ "수제햄고래부대찌개-오창본점": {
+  "dist": 8,
+  "rating": 4.5,
+  "ratingCount": 397,
+  "googleName": "수제햄 고래부대찌개 오창본점",
+  "googlePlaceId": "ChIJs0M8ZLHXZDURqk55XKVkjE8",
+  "cid": "5732067087119634090",
+  "address": "13 Jungsimsangeop 2-ro, Ochang-eup, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "유림대패": {
+  "dist": 2,
+  "rating": 4.7,
+  "ratingCount": 3,
+  "googleName": "유림대패삼겹 비하점",
+  "googlePlaceId": "ChIJj-16cAApZTURUm7Dw2pkRb8",
+  "cid": "13782532644350946898",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, 2sunhwan-ro 1168beon-gil, 23 1 층",
+  "checked": "2026-12-04"
+ },
+ "홍홍대패": {
+  "dist": 4,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "홍홍대패 오창",
+  "googlePlaceId": "ChIJHdukZADXZDURyz-5yo0lJHE",
+  "cid": "8152682516369194955",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Ochang-eup, Jungsimsangeop 2-ro, 9-38 1층 105호, 106호",
+  "checked": "2026-12-04"
+ },
+ "다이너-청주점": {
+  "dist": 1,
+  "rating": 4.2,
+  "ratingCount": 13,
+  "googleName": "다이너 청주점",
+  "googlePlaceId": "ChIJ1Qi-SAAnZTURenpG6hwsqMU",
+  "cid": "14242682324260387450",
+  "address": "55 Sangdang-ro 69beon-gil, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "청원불고기-오창점": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "오창생불고기",
+    "src": "Google Maps"
+   },
+   {
+    "name": "고기굽는방앗간 청주오창점",
+    "src": "Google Maps"
+   },
+   {
+    "name": "청원한우마실",
+    "src": "Google Maps"
+   },
+   {
+    "name": "양철식당 본점",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "육거리춘천닭갈비": {
+  "dist": 4,
+  "rating": 4.5,
+  "ratingCount": 224,
+  "googleName": "원조춘천닭갈비",
+  "googlePlaceId": "ChIJ3VTQfrUnZTURMZlIYuendPk",
+  "cid": "17975176624970701105",
+  "address": "Chungcheongbuk-do, Cheongju, Nammunno 1(il)-ga, 79-1 육거리춘천닭갈비 KR",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "스시히어로": {
+  "dist": 9,
+  "rating": 4.5,
+  "ratingCount": 368,
+  "googleName": "스시히어로",
+  "googlePlaceId": "ChIJFfijseIoZTURVNFfdLpyuFA",
+  "cid": "5816525063890915668",
+  "address": "Cheongju-si, South Korea",
+  "checked": "2026-12-04"
+ },
+ "하노이별-오창점": {
+  "dist": 15,
+  "rating": 4.7,
+  "ratingCount": 55,
+  "googleName": "하노이별 오창점",
+  "googlePlaceId": "ChIJ2SfmhYfXZDUR7gvXj4IEc6I",
+  "cid": "11705704815271545838",
+  "address": "819-2 Yangcheong-ri, Ochang-eup, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "박혜경예담추어명가-청주점": {
+  "dist": 11,
+  "rating": 4.5,
+  "ratingCount": 73,
+  "googleName": "박혜경 예담추어명가",
+  "googlePlaceId": "ChIJHTJt9eYmZTURaRJecnNh25w",
+  "cid": "11302734838284292713",
+  "address": "236 Mongnyeon-ro, Sangdang-gu, Cheongju",
+  "checked": "2026-12-04"
+ },
+ "고기명작-율량점": {
+  "dist": 15,
+  "rating": 4.6,
+  "ratingCount": 7,
+  "googleName": "고기(高氣)명작",
+  "googlePlaceId": "ChIJ4QUVkwnZZDURO9sNEa5L3AU",
+  "cid": "422295676048497467",
+  "address": "Chungcheongbuk-do, Cheongju, Cheongwon-gu, Yullyang-ro 190beon-gil, 43 고기명작 율량점",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "토속순대국밥": {
+  "dist": 6,
+  "rating": 4.7,
+  "ratingCount": 6,
+  "googleName": "토속순대국밥",
+  "googlePlaceId": "ChIJb2wvIAAtZTURP0WphphkVd0",
+  "cid": "15948764261659526463",
+  "address": "1347 Bongsan-ri, Osong-eup, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "부에노부스": {
+  "dist": 8,
+  "rating": 4.7,
+  "ratingCount": 15,
+  "googleName": "BUENO BOOTH(부에노부스)",
+  "googlePlaceId": "ChIJIepVwkrZZDURqcB3L7_78zM",
+  "cid": "3743612513828716713",
+  "address": "184 Yullyang-ro, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "수이재1928": {
+  "dist": 3,
+  "rating": 4.4,
+  "ratingCount": 54,
+  "googleName": "수이재1928",
+  "googlePlaceId": "ChIJx0GOJygpZTURwDh9uFKkBzI",
+  "cid": "3605030701922859200",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Gangseo-ro 71beon-gil, 4 한옥기와집",
+  "checked": "2026-12-04"
+ },
+ "중문칼국수-청주본점": {
+  "dist": 6,
+  "rating": 5,
+  "ratingCount": 3,
+  "googleName": "중문칼국수",
+  "googlePlaceId": "ChIJ1Yg4DwAnZTUR1Y_yDqKRci4",
+  "cid": "3346897598311206869",
+  "address": "Chungcheongbuk-do, Cheongju, Seowon-gu, Bunpyeong-ro 6beon-gil, 22-8 1층",
+  "checked": "2026-12-04"
+ },
+ "방방파닭닭발-청주가경본점": {
+  "dist": 1,
+  "rating": 4.9,
+  "ratingCount": 18,
+  "googleName": "방방파닭 청주가경본점",
+  "googlePlaceId": "ChIJuQ_HWMUoZTUR1THkUsCjYXE",
+  "cid": "8169991245446525397",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, KR Pungnyeon-ro, 104-2 방방파닭 청주가경본점 1층",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "성지짬뽕": {
+  "dist": 1,
+  "rating": 4.3,
+  "ratingCount": 18,
+  "googleName": "성지짬뽕",
+  "googlePlaceId": "ChIJURnkJwAnZTURX1cQkfcpyt8",
+  "cid": "16125747559020910431",
+  "address": "Chungcheongbuk-do, Cheongju, Sangdang-gu, Danjae-ro, 301 1층",
+  "checked": "2026-12-04"
+ },
+ "한우가그립다": {
+  "dist": 12,
+  "rating": 5,
+  "ratingCount": 5,
+  "googleName": "한우가그립다",
+  "googlePlaceId": "ChIJRTXaIQPZZDURjjDuHHiEuiY",
+  "cid": "2790688570525757582",
+  "address": "2023 Yullyang-dong, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "오장동흥남집-청주점": {
+  "dist": 19,
+  "rating": 4.1,
+  "ratingCount": 798,
+  "googleName": "오장동흥남집 청주점",
+  "googlePlaceId": "ChIJvULQu8olZTURWyBM_hhfvFI",
+  "cid": "5961744567681949787",
+  "address": "Chungcheongbuk-do, Cheongju, Namil-myeon, Goeun-ri, 473-9",
+  "checked": "2026-12-04"
+ },
+ "삼우금형축산": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "삼우금형 축산",
+    "src": "Google Maps"
+   },
+   {
+    "name": "삼우금형축산",
+    "src": "Google Maps"
+   }
+  ]
+ },
+ "중화요리인하": {
+  "dist": 0,
+  "rating": 4.5,
+  "ratingCount": 28,
+  "googleName": "중화요리 인하",
+  "googlePlaceId": "ChIJfWp9BAAtZTURxdZ0Z_o8MJI",
+  "cid": "10533986574594791109",
+  "address": "143 Osongsaengmyeong 3-ro, Osong-eup, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "칭다오양꼬치": {
+  "dist": 10,
+  "rating": 4.3,
+  "ratingCount": 211,
+  "googleName": "칭다오양꼬치",
+  "googlePlaceId": "ChIJH2ye2eQoZTURzEZ5TVnFZNg",
+  "cid": "15592804797206054604",
+  "address": "Cheongju-si, South Korea",
+  "checked": "2026-12-04"
+ },
+ "청주담한상": {
+  "dist": 8,
+  "rating": 3.6,
+  "ratingCount": 5,
+  "googleName": "청주담한상",
+  "googlePlaceId": "ChIJiRIZCfkpZTURSFVMMeEYaAw",
+  "cid": "893991881506837832",
+  "address": "44 Jinjae-ro 109beon-gil, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "가보래한정식": {
+  "dist": 4,
+  "rating": 3.6,
+  "ratingCount": 7,
+  "googleName": "가보래한정식",
+  "googlePlaceId": "ChIJKZtpMcsoZTUR-vycpDo2GYw",
+  "cid": "10095159665225432314",
+  "address": "Chungcheongbuk-do, Cheongju, Seowon-gu, Jungnim-dong, 82번지 2층",
+  "checked": "2026-12-04"
+ },
+ "깻잎막회-청주봉명점": {
+  "dist": 6,
+  "rating": 4,
+  "ratingCount": 1,
+  "googleName": "깻잎막회",
+  "googlePlaceId": "ChIJPQnKNwApZTURp5Rt_xF_cw0",
+  "cid": "969258060091331751",
+  "address": "597 Jikji-daero, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "우암산호랭이": {
+  "dist": 1,
+  "rating": 4.3,
+  "ratingCount": 308,
+  "googleName": "우암산호랭이",
+  "googlePlaceId": "ChIJpfpy_zQnZTURUyPIX0qBLDg",
+  "cid": "4047752321533748051",
+  "address": "Chungcheongbuk-do, Cheongju, Sangdang-gu, Bungmunno 2(i)-ga, 중앙로 5-7",
+  "checked": "2026-12-04"
+ },
+ "통통쪽갈비-본점": {
+  "dist": 17,
+  "rating": 3.6,
+  "ratingCount": 8,
+  "googleName": "통통쪽갈비",
+  "googlePlaceId": "ChIJb5OFOvwmZTURbqlmJQUFU9s",
+  "cid": "15803981037033662830",
+  "address": "Cheongju-si, South Korea",
+  "checked": "2026-12-04"
+ },
+ "호이안식당": {
+  "dist": 3,
+  "rating": 5,
+  "ratingCount": 1,
+  "googleName": "호이안식당",
+  "googlePlaceId": "ChIJUbNbIwAnZTURTbhKBhrZwUg",
+  "cid": "5242710147033905229",
+  "address": "3190 Yongam-dong, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "시타라인도커리": {
+  "dist": 9,
+  "rating": 4.5,
+  "ratingCount": 135,
+  "googleName": "Sitara Indian Curry",
+  "googlePlaceId": "ChIJxbinq68nZTURNUv5PI02M_0",
+  "cid": "18244986495649270581",
+  "address": "Chungcheongbuk-do, Cheongju, Sangdang-gu, 성안동 11-1",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "죽림홍두깨칼국수보쌈": {
+  "dist": 237,
+  "rating": 4.5,
+  "ratingCount": 108,
+  "googleName": "원조 죽림홍두깨 칼국수보쌈 청주본점",
+  "googlePlaceId": "ChIJ9SLI2IYpZTURn-64U0B2aes",
+  "cid": "16963219490122296991",
+  "address": "Chungcheongbuk-do, Cheongju, 2sunhwan-ro, 1471 1층",
+  "checked": "2026-12-04"
+ },
+ "에이엔": {
+  "dist": 16,
+  "rating": 4.8,
+  "ratingCount": 6,
+  "googleName": "Eien",
+  "googlePlaceId": "ChIJNa9mAZQpZTURwGzozPGbUU4",
+  "cid": "5643463270899150016",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, 2sunhwan-ro, 1124 1층 에이엔",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "특별횟집": {
+  "dist": 8,
+  "rating": 4.3,
+  "ratingCount": 23,
+  "googleName": "특별횟집",
+  "googlePlaceId": "ChIJK6AmUwDXZDUROPV_Kldtvc0",
+  "cid": "14825125769516152120",
+  "address": "428-1 Guryong-ri, Ochang-eup, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "오송조개구이-무한리필": {
+  "dist": 2,
+  "rating": 5,
+  "ratingCount": 4,
+  "googleName": "오송 조개구이 무한리필",
+  "googlePlaceId": "ChIJUftH1bgtZTURx4-PeIQTFY8",
+  "cid": "10310168381613903815",
+  "address": "1294 Bongsan-ri, Osong-eup, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "칠성반점": {
+  "dist": 26,
+  "rating": 4.2,
+  "ratingCount": 246,
+  "googleName": "칠성반점 본점",
+  "googlePlaceId": "ChIJCXN2argpZTURTKWlkSpbQ7o",
+  "cid": "13421671552884516172",
+  "address": "1130 2sunhwan-ro, Heungdeok-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "더덕솥뚜껑삼겹살-우암점": {
+  "dist": 14,
+  "rating": 4.3,
+  "ratingCount": 25,
+  "googleName": "더덕솥뚜껑삼겹살",
+  "googlePlaceId": "ChIJY97HFOknZTURPpxXFCG-XzQ",
+  "cid": "3773944062044249150",
+  "address": "379-6 Uam-dong, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "미풍집": {
+  "dist": 15,
+  "rating": 4.5,
+  "ratingCount": 4,
+  "googleName": "미풍집",
+  "googlePlaceId": "ChIJ_yCGXQApZTURLxIEjcWRx3g",
+  "cid": "8703085082577211951",
+  "address": "119 Gangseo-ro, Heungdeok-gu, Cheongju",
+  "checked": "2026-12-04"
+ },
+ "원조고추만두국집": {
+  "dist": 2,
+  "rating": 4.3,
+  "ratingCount": 52,
+  "googleName": "원조고추만두국집",
+  "googlePlaceId": "ChIJIS-wOAAnZTUReiVXfqHj4pM",
+  "cid": "10656329951060895098",
+  "address": "61 Sajik-daero 350beon-gil, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "타볼라": {
+  "dist": 2,
+  "rating": 4.5,
+  "ratingCount": 109,
+  "googleName": "Tabolla",
+  "googlePlaceId": "ChIJl2ZRSMwnZTURW2PH-slXtX8",
+  "cid": "9202357938608890715",
+  "address": "21 Saun-ro 46beon-gil, Seowon-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "겐로쿠우동-청주점": {
+  "dist": 45,
+  "rating": 4.8,
+  "ratingCount": 5,
+  "googleName": "겐로쿠우동 청주점",
+  "googlePlaceId": "ChIJ3UQokPopZTURolh3kd019t8",
+  "cid": "16138145540473313442",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Daenong-ro, 33 1층 113호, 114호",
+  "checked": "2026-12-04"
+ },
+ "솔밭샤브-지웰시티점": {
+  "dist": 6,
+  "rating": 4.3,
+  "ratingCount": 28,
+  "googleName": "솔밭샤브",
+  "googlePlaceId": "ChIJBUxxbPkpZTURpR32kqZlqMg",
+  "cid": "14458918369777556901",
+  "address": "Chungcheongbuk-do, Cheongju, Daenong-ro, 42-17 101호",
+  "checked": "2026-12-04"
+ },
+ "보성갈비": {
+  "dist": 7,
+  "rating": 5,
+  "ratingCount": 2,
+  "googleName": "보성갈비",
+  "googlePlaceId": "ChIJkWWn_bfZZDUR2LNmAAPz5Zs",
+  "cid": "11233652039762752472",
+  "address": "23 Yullyang-ro 9beon-gil, Cheongwon-gu, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "명장갈비": {
+  "dist": 4,
+  "rating": 4.4,
+  "ratingCount": 122,
+  "googleName": "명장갈비",
+  "googlePlaceId": "ChIJhU_qpe4tZTURUPQo6VRX9E4",
+  "cid": "5689268251476423760",
+  "address": "259 Osonggarak-ro, Osong-eup, Cheongju, Chungcheongbuk-do",
+  "checked": "2026-12-04"
+ },
+ "청주생선구이전문점-정가네": {
+  "dist": 25,
+  "rating": 4.2,
+  "ratingCount": 546,
+  "googleName": "청주생선구이 정가네",
+  "googlePlaceId": "ChIJzxS1a9snZTURSrvF6SLs_fA",
+  "cid": "17365295372905593674",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Saun-ro, 199 생선구이전문점 KR 정가네",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "아웃백스테이크하우스-청주점": {
+  "dist": 28,
+  "rating": 4.1,
+  "ratingCount": 951,
+  "googleName": "Outback Steakhouse",
+  "googlePlaceId": "ChIJCUl8RtooZTURTKVpWwlhr_Q",
+  "cid": "17631417758995031372",
+  "address": "Chungcheongbuk-do, Cheongju, Heungdeok-gu, Bokdae-dong, Daenong-ro, 43 신영지웰시티 2층 아웃백스테이크하우스 청주점",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "뚝심-본점": {
+  "dist": 3,
+  "rating": 4.5,
+  "ratingCount": 102,
+  "googleName": "Ttugsim",
+  "googlePlaceId": "ChIJs-Zk_aIpZTURAfGX_l5m6oc",
+  "cid": "9793752897854894337",
+  "address": "Chungcheongbuk-do, Cheongju, Bongmyeong-dong, Bongmyeong-ro, 176 KR",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "마가레뜨": {
+  "dist": 3,
+  "rating": 4.5,
+  "ratingCount": 35,
+  "googleName": "Magarette",
+  "googlePlaceId": "ChIJQ4KCIcInZTURLdN1OQvrZUU",
+  "cid": "5000661394705994541",
+  "address": "41-4 Sajik-daero 361beon-gil, Sangdang-gu, Cheongju, Chungcheongbuk-do",
+  "match": "near",
+  "checked": "2026-12-04"
+ },
+ "25si-haejangguk": {
+  "error": "no match",
+  "candidates": [
+   {
+    "name": "25시해장국",
+    "src": "Google Maps"
+   }
+  ]
+ }
+}
