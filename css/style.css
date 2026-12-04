@@ -667,9 +667,9 @@ button.live-stat:hover{transform:translateY(-2px)}
   box-shadow:0 20px 44px -34px rgba(22,58,95,.55);
 }
 .report-box::before{
-  content:"\1F4AC";position:absolute;right:-4px;top:-26px;
-  font-size:104px;line-height:1;opacity:.06;transform:rotate(-8deg);
-  pointer-events:none;user-select:none;
+  content:"";position:absolute;right:-40px;top:-50px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(232,93,38,.14) 0%,rgba(232,93,38,0) 70%);
+  pointer-events:none;
 }
 .report-copy{position:relative;flex:1 1 340px;min-width:0}
 .report-tag{
@@ -689,7 +689,7 @@ button.live-stat:hover{transform:translateY(-2px)}
 
 @media (max-width:520px){
   .report-box{margin-top:32px;padding:20px 18px;border-radius:20px;gap:15px}
-  .report-box::before{font-size:84px;top:-20px}
+  .report-box::before{width:160px;height:160px;right:-50px;top:-60px}
   .report-box h2{font-size:18.5px}
   .report-box p{font-size:12.5px;line-height:1.62}
   .report-cta{width:100%;min-height:46px;font-size:14px}
