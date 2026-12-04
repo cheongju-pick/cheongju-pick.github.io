@@ -893,6 +893,7 @@
     '이자카야': ['주점', '꼬치', '펍'], '호프': ['맥주', '펍', '주점'], '치킨': ['야식'],
     '카페': ['커피', '디저트'], '커피': ['카페'], '회식': ['고기', '한식', '회식'],
     '버스': ['노선', '급행', '콜버스'], '놀이터': ['공원', '나들이'], '동물원': ['나들이', '아이랑'],
+    '아이스크림·빙수': ['아이스크림', '젤라또', '빙수', '요거트', '설빙', '아이스'],
     '아이스크림': ['젤라또', '빙수', '요거트', '아이스'], '젤라또': ['아이스크림', '빙수'],
     '빙수': ['아이스크림', '젤라또', '설빙'], '빵집': ['베이커리', '제과', '빵', '파리바게뜨', '뚜레쥬르'],
     '베이커리': ['빵집', '제과', '빵'], '빵': ['빵집', '베이커리', '제과'], '케이크': ['빵집', '디저트'],
@@ -985,7 +986,7 @@
         </div>
         ${isOuting ? '' : `<div class="chips kwrow" role="group" aria-label="빠른 검색">
           <span class="quick-label">빠른 검색</span>
-          ${[['🍦', '아이스크림', 'cafe'], ['🍨', '젤라또', 'cafe'], ['🍧', '빙수', 'cafe'], ['🥐', '빵집', 'cafe'], ['🎂', '케이크', 'cafe'], ['🍩', '도넛', 'cafe'], ['🌙', '야간진료', 'medical'], ['💊', '공휴일약국', 'pharmacy'], ['🚑', '응급실', 'medical']].map(([em, kw, cat]) => `<button class="chip kwchip" type="button" data-action="kw" data-kw="${kw}" data-cat="${cat}" aria-pressed="${state.q.trim() === kw}"><span class="c-emoji">${em}</span>${kw}</button>`).join('')}
+          ${[['🍨', '아이스크림·빙수', 'cafe'], ['🥐', '빵집', 'cafe'], ['🎂', '케이크', 'cafe'], ['🍩', '도넛', 'cafe'], ['🌙', '야간진료', 'medical'], ['💊', '공휴일약국', 'pharmacy'], ['🚑', '응급실', 'medical']].map(([em, kw, cat]) => `<button class="chip kwchip" type="button" data-action="kw" data-kw="${kw}" data-cat="${cat}" aria-pressed="${state.q.trim() === kw}"><span class="c-emoji">${em}</span>${kw}</button>`).join('')}
         </div>`}
         <div class="filter-row">
           ${isOuting ? '' : `<button class="fchip" type="button" data-action="toggle-open" aria-pressed="${onlyOpen}">🟢 지금 문 연 곳 <b style="font-weight:850">${counts.all}</b></button>
