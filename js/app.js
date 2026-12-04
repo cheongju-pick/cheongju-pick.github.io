@@ -1189,6 +1189,9 @@
     } else {
       list.sort(compareByRating);
     }
+    if (state.sort === 'pick' && ['아이스크림·빙수', '아이스크림', '젤라또'].includes(q)) {
+      list.sort((a, b) => (b.id === '밀스젤라또-오송점' ? 1 : 0) - (a.id === '밀스젤라또-오송점' ? 1 : 0));
+    }
     return list;
   }
 
