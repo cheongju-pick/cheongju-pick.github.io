@@ -1001,7 +1001,7 @@
           </a>
           <a class="cta ghost gas" href="#/gas">⛽ 최저가 주유소</a>
           <a class="cta ghost" href="#/benefits">🏷️ 할인·이벤트</a>
-          <a class="cta ghost" href="#/news?filter=cheongyak">🏢 청약·분양 일정</a>
+          <a class="cta ghost" href="#/life?cat=medical">🏥 병원·약국 찾기</a>
         </div>
         <span class="hero-date">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
@@ -1011,10 +1011,10 @@
     </section>
 
     <div class="live-strip">
-      <button class="live-stat" type="button" data-action="go" data-tab="life" data-open="1" aria-label="지금 문 연 곳 보기">
-        <span class="ico" aria-hidden="true">🟢</span>
-        <span class="live-text"><span class="num open" id="openCount">${openCount}<small>곳</small></span><span class="lbl">지금 문 연 가게</span></span>
-      </button>
+      <a class="live-stat" href="#/news?filter=cheongyak" aria-label="청약·분양 일정 보기" style="text-decoration:none;color:inherit">
+        <span class="ico" aria-hidden="true">🏢</span>
+        <span class="live-text"><span class="num">${cyCount}<small>건</small></span><span class="lbl">청약·분양</span></span>
+      </a>
       <button class="live-stat" type="button" data-action="go" data-tab="festivals">
         <span class="ico" aria-hidden="true">🎉</span>
         <span class="live-text"><span class="num">${DATA.festivals.items.length}<small>건</small></span><span class="lbl">전국 축제</span></span>
