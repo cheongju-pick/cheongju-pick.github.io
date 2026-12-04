@@ -1,4 +1,4 @@
-/* 청주 톡톡 — vanilla JS, no build step */
+/* 청주픽 — vanilla JS, no build step */
 (() => {
   'use strict';
 
