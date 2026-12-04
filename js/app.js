@@ -705,6 +705,25 @@
   }
 
   /* ── views ── */
+  function placeRatingStats(p) {
+    const vals = [p.rating, p.naverRating, p.googleRating].filter((v) => typeof v === 'number' && v > 0);
+    const avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 0;
+    const cnt = (p.ratingCount || 0) + (p.naverRatingCount || 0) + (p.googleRatingCount || 0);
+    return { avg, cnt, has: vals.length > 0 };
+  }
+
+  function compareByRating(a, b) {
+    const ra = placeRatingStats(a), rb = placeRatingStats(b);
+    if (ra.has !== rb.has) return rb.has ? 1 : -1;
+    if (ra.has && rb.has) {
+      const qa = ra.cnt >= 5 ? 1 : 0, qb = rb.cnt >= 5 ? 1 : 0;
+      if (qa !== qb) return qb - qa;
+      if (Math.abs(rb.avg - ra.avg) >= 0.05) return rb.avg - ra.avg;
+      if (rb.cnt !== ra.cnt) return rb.cnt - ra.cnt;
+    }
+    return (b.pick ? 1 : 0) - (a.pick ? 1 : 0) || a.name.localeCompare(b.name, 'ko');
+  }
+
   function viewHome() {
     const now = nowKST();
     const counts = openCountByCat(now);
@@ -716,7 +735,7 @@
       .sort((a, b) => {
         const ae = EAT_CATS.includes(a.cat) ? 1 : 0, be = EAT_CATS.includes(b.cat) ? 1 : 0;
         if (ae !== be) return be - ae;
-        return (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0);
+        return compareByRating(a, b);
       })
       .slice(0, 8);
     const lateNight = DATA.places.filter((p) => EAT_CATS.includes(p.cat) && isOpenNow(p, now) && (p.always || (closeMinutesOf(p, now) || 0) > 24 * 60)).length;
@@ -919,9 +938,9 @@
     } else if (state.sort === 'open') {
       list.sort((a, b) => (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0));
     } else if (state.openOnly) {
-      list.sort((a, b) => (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0) || (b.pick ? 1 : 0) - (a.pick ? 1 : 0));
+      list.sort((a, b) => compareByRating(a, b) || (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0));
     } else {
-      list.sort((a, b) => (b.pick ? 1 : 0) - (a.pick ? 1 : 0) || a.name.localeCompare(b.name, 'ko'));
+      list.sort(compareByRating);
     }
     return list;
   }
