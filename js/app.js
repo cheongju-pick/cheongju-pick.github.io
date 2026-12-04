@@ -101,6 +101,13 @@
   const FEST_KIND = {
     '빛': '✨', '크리스마스': '🎄', '눈·얼음': '⛄', '해맞이': '🌅', '먹거리': '🍎', '전통': '🥁', '가족': '👨‍👩‍👧', '문화': '🎭'
   };
+  const BENEFIT_CATS = [
+    { key: 'all', label: '전체', emoji: '✨' },
+    { key: 'cheongju', label: '청주전용', emoji: '🏙️' },
+    { key: 'telecom', label: '통신사', emoji: '📱' },
+    { key: 'oliveyoung', label: '올리브영', emoji: '💄' },
+    { key: 'cvs', label: '편의점', emoji: '🏪' }
+  ];
   const CAT_EMOJI = { food: '🍚', cafe: '☕', bar: '🍻', medical: '🏥', pharmacy: '💊', mart: '🛒', outing: '🎡', life: '🏛️' };
   const EAT_CATS = ['food', 'cafe', 'bar'];
   const FAV_KEY = 'cheongju-tongki-favs-v1';
@@ -117,7 +124,7 @@
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
     openOnly: false, favOnly: false, late: false, newsFilter: 'all',
     province: 'all', dealCat: 'all', dealSort: 'discount', busGroup: 'all',
-    festRegion: 'all', festOngoing: false,
+    festRegion: 'all', festOngoing: false, benefitCat: 'all',
     gasProduct: 'gasoline', gasGu: 'all', gasLimit: 40, gasRadius: 0,
     geo: null, geoAsked: false, listLimit: 36
   };
@@ -245,7 +252,7 @@
   }
 
   /* ── data load ── */
-  const FILES = ['places', 'outing', 'deals', 'news', 'meta', 'bus', 'festivals', 'gas'];
+  const FILES = ['places', 'outing', 'deals', 'news', 'meta', 'bus', 'festivals', 'gas', 'benefits'];
   async function load() {
     const out = {};
     await Promise.all(FILES.map(async (k) => {
@@ -269,7 +276,7 @@
     const raw = (location.hash || '#/home').replace(/^#\/?/, '');
     const [tab, qs] = raw.split('?');
     const params = new URLSearchParams(qs || '');
-    const nextTab = ['home', 'deals', 'life', 'news', 'bus', 'festivals', 'gas'].includes(tab) ? tab : 'home';
+    const nextTab = ['home', 'deals', 'life', 'news', 'bus', 'festivals', 'gas', 'benefits'].includes(tab) ? tab : 'home';
     if (nextTab !== state.tab) {
       state.q = '';
       state.region = 'all';
@@ -283,6 +290,7 @@
       state.busGroup = 'all';
       state.festRegion = 'all';
       state.festOngoing = false;
+      state.benefitCat = 'all';
       state.gasProduct = 'gasoline';
       state.gasGu = 'all';
       state.gasLimit = 40;
@@ -291,6 +299,7 @@
     state.tab = nextTab;
     if (params.has('cat')) state.cat = params.get('cat');
     if (params.has('filter')) state.newsFilter = params.get('filter');
+    if (params.has('bcat')) state.benefitCat = params.get('bcat');
     if (params.has('province')) state.province = params.get('province');
     if (params.has('prod') && GAS_PRODUCT[params.get('prod')]) state.gasProduct = params.get('prod');
     if (params.has('gu')) state.gasGu = params.get('gu');
@@ -312,6 +321,7 @@
     if (opts.late) p.set('late', '1');
     if (opts.province) p.set('province', opts.province);
     if (opts.filter) p.set('filter', opts.filter);
+    if (opts.bcat) p.set('bcat', opts.bcat);
     if (opts.prod) p.set('prod', opts.prod);
     if (opts.gu) p.set('gu', opts.gu);
     const qs = p.toString();
@@ -946,7 +956,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </a>
           <a class="cta ghost gas" href="#/gas">⛽ 최저가 주유소</a>
-          <a class="cta ghost" href="#/bus">🚌 버스정보</a>
+          <a class="cta ghost" href="#/benefits">🏷️ 할인·이벤트</a>
           <a class="cta ghost" href="#/news?filter=cheongyak">🏢 청약·분양 일정</a>
         </div>
         <span class="hero-date">
@@ -1457,11 +1467,53 @@
     </section>`;
   }
 
+  /* ── 할인·이벤트 ── */
+  function benefitCatCount(key) {
+    const items = (DATA.benefits && DATA.benefits.items) || [];
+    return key === 'all' ? items.length : items.filter((b) => b.category === key).length;
+  }
+  function benefitCard(b) {
+    const cat = BENEFIT_CATS.find((c) => c.key === b.category) || BENEFIT_CATS[0];
+    return `<article class="benefit-card ${esc(b.category)}">
+      <div class="bcard-top">
+        <span class="bcat-pill ${esc(b.category)}">${cat.emoji} ${esc(cat.label)}</span>
+        <span class="bbrand">${esc(b.brand)}</span>
+        ${b.badge ? `<span class="bbadge">${esc(b.badge)}</span>` : ''}
+      </div>
+      <h3 class="bcard-title">${b.emoji ? `<span aria-hidden="true">${b.emoji}</span> ` : ''}${esc(b.title)}</h3>
+      <p class="bcard-summary">${esc(b.summary)}</p>
+      <dl class="bcard-meta">
+        <div><dt>기간</dt><dd>${esc(b.period)}</dd></div>
+        <div><dt>조건</dt><dd>${esc(b.condition)}</dd></div>
+      </dl>
+      <div class="bcard-foot">
+        <span class="bsrc">${esc(b.source || '')} · ${esc(b.updatedAt || '')} 확인</span>
+        <a class="bcard-link" href="${esc(b.url)}" target="_blank" rel="noopener">공식 안내 보기 ↗</a>
+      </div>
+    </article>`;
+  }
+  function viewBenefits() {
+    const all = (DATA.benefits && DATA.benefits.items) || [];
+    const list = state.benefitCat === 'all' ? all : all.filter((b) => b.category === state.benefitCat);
+    return `
+    <section class="section benefit-page" aria-labelledby="benefitTitle">
+      <div class="section-head">
+        <div class="titles"><span class="eyebrow">BENEFIT · 12월</span><h2 id="benefitTitle">🏷️ 이번 달 할인·이벤트</h2><span class="sub">청주전용 ${benefitCatCount('cheongju')}건 · 통신사 ${benefitCatCount('telecom')}건 · 올리브영 ${benefitCatCount('oliveyoung')}건 · 편의점 ${benefitCatCount('cvs')}건</span></div>
+      </div>
+      <div class="chips benefit-chips" role="group" aria-label="할인·이벤트 분류">
+        ${BENEFIT_CATS.map((c) => `<button class="chip" type="button" data-action="benefit-cat" data-cat="${c.key}" aria-pressed="${state.benefitCat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label} <b>${benefitCatCount(c.key)}</b></button>`).join('')}
+      </div>
+      <p class="benefit-updated">${esc((DATA.benefits && DATA.benefits.updatedLabel) || '12월 5일')} 확인 · ${esc((DATA.benefits && DATA.benefits.sourceNote) || '')}</p>
+      <div class="benefit-grid">${list.map(benefitCard).join('') || '<p class="result-line">이 분류의 혜택이 아직 없어요.</p>'}</div>
+      <p class="disclosure" style="margin-top:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>할인율·기간·대상은 브랜드 사정으로 바뀔 수 있습니다. 결제 전에 공식 안내의 조건과 재고를 한 번 더 확인하세요.</p>
+    </section>`;
+  }
+
   /* ── render ── */
   function render() {
     if (!DATA) return;
     const view = $('#view');
-    const html = { home: viewHome, deals: viewDeals, life: viewLife, news: viewNews, bus: viewBus, festivals: viewFestivals, gas: viewGas }[state.tab]();
+    const html = { home: viewHome, deals: viewDeals, life: viewLife, news: viewNews, bus: viewBus, festivals: viewFestivals, gas: viewGas, benefits: viewBenefits }[state.tab]();
     view.innerHTML = html;
     view.classList.remove('enter');
     void view.offsetWidth;
@@ -1713,6 +1765,9 @@
       render();
     } else if (a === 'fest-region') {
       state.festRegion = el.dataset.region;
+      render();
+    } else if (a === 'benefit-cat') {
+      state.benefitCat = el.dataset.cat;
       render();
     } else if (a === 'gas-prod') {
       state.gasProduct = el.dataset.prod;

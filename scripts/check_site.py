@@ -320,6 +320,9 @@ if os.path.exists(appjs_path):
     for frag in ("cheongyak", "CY_KINDS", "cy-facts", "cy-jump", "news-region", "newsDaysFromToday("):
         if frag not in appjs:
             errors.append(f"js/app.js: 청약·분양 코드 없음 ({frag})")
+    for frag in ("viewBenefits", "benefitCard(", "benefit-cat", "BENEFIT_CATS", 'href="#/benefits"'):
+        if frag not in appjs:
+            errors.append(f"js/app.js: 할인·이벤트 코드 없음 ({frag})")
 
 css_path = os.path.join(BASE, "css", "style.css")
 if os.path.exists(css_path):
@@ -334,6 +337,9 @@ if os.path.exists(css_path):
     for frag in (".fest-grid", ".fest-card", ".fest-state", ".fest-mini", ".ribbon-slot{", "position:sticky"):
         if frag not in css:
             errors.append(f"css/style.css: 축제·고정바 스타일 없음 ({frag})")
+    for frag in (".benefit-grid", ".benefit-card", ".bcat-pill", ".bcard-meta", ".bcard-link"):
+        if frag not in css:
+            errors.append(f"css/style.css: 할인·이벤트 스타일 없음 ({frag})")
 
 # ── 전국 축제 ─────────────────────────────
 fest = load("festivals")
@@ -369,11 +375,39 @@ if len(fest["items"]) < 25:
 if fest.get("count") and fest["count"] != len(fest["items"]):
     warnings.append(f"festivals.count {fest['count']} 와 실제 {len(fest['items'])}건이 다름")
 
-# ── 필수 파일 ─────────────────────────────────
+# ── 할인·이벤트 ─────────────────────────────
+benefits = load("benefits")
+BENEFIT_CATS = ("cheongju", "telecom", "oliveyoung", "cvs")
+for key in ("updated", "updatedLabel", "sourceNote", "categories", "items"):
+    if not benefits.get(key):
+        errors.append(f"benefits.{key} 없음")
+if {c["key"] for c in benefits.get("categories", [])} != set(BENEFIT_CATS):
+    errors.append(f"benefits.categories 키 오류: {[c.get('key') for c in benefits.get('categories', [])]}")
+if len(benefits.get("items", [])) < 12:
+    errors.append(f"할인·이벤트가 {len(benefits.get('items', []))}건 (최소 12건 필요)")
+bid = set()
+for b in benefits["items"]:
+    name = b.get("title", "?")
+    for k in ("id", "category", "brand", "title", "summary", "period", "condition", "url", "updatedAt"):
+        if not b.get(k):
+            errors.append(f"할인·이벤트 {name}: {k} 없음")
+    if b.get("id") in bid:
+        errors.append(f"할인·이벤트 중복 id: {b.get('id')}")
+    bid.add(b.get("id"))
+    if b.get("category") not in BENEFIT_CATS:
+        errors.append(f"할인·이벤트 {name}: 알 수 없는 category {b.get('category')}")
+    if not str(b.get("url", "")).startswith("http"):
+        errors.append(f"할인·이벤트 {name}: 공식 링크 형식 오류")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", b.get("updatedAt", "")):
+        errors.append(f"할인·이벤트 {name}: updatedAt 형식 오류 {b.get('updatedAt')}")
+    if len(b.get("summary", "")) < 25:
+        errors.append(f"할인·이벤트 {name}: 요약이 너무 짧음")
+
+# ── 필수 파일 ──────────────────────────────────
 for f in ("index.html", "css/style.css", "js/app.js", "manifest.json", "assets/hero.jpg",
           "assets/og.jpg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-180.png",
           "data/places.json", "data/outing.json", "data/deals.json", "data/news.json",
-          "data/meta.json", "data/bus.json", "data/festivals.json"):
+          "data/meta.json", "data/bus.json", "data/festivals.json", "data/benefits.json"):
     if not os.path.exists(os.path.join(BASE, f)):
         errors.append(f"필수 파일 없음: {f}")
 
@@ -403,7 +437,7 @@ for f in ("index.html", "js/app.js", "css/style.css", "manifest.json", "data/met
     if "서" + "산" in txt or "seo" + "san" in txt.lower():
         warnings.append(f"{f}: 이전 지역명이 남아 있음")
 
-print(f"장소 {len(places)}곳 · 나들이 {len(outing)}곳 · 특가 {len(deals['items'])}건 · 소식 {len(news['items'])}건(청약 {len(cy_items)}) · 버스 {len(bus.get('items', []))}개 노선")
+print(f"장소 {len(places)}곳 · 나들이 {len(outing)}곳 · 특가 {len(deals['items'])}건 · 소식 {len(news['items'])}건(청약 {len(cy_items)}) · 버스 {len(bus.get('items', []))}개 노선 · 할인·이벤트 {len(benefits['items'])}건")
 for w in warnings:
     print("WARN", w)
 for e in errors:

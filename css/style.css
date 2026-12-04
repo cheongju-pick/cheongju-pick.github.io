@@ -1253,3 +1253,47 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
   .gas-map{font-size:11px}
   .tab{font-size:9.5px}
 }
+
+/* ─────────────────────────────────────────────
+   🏷️ 할인·이벤트
+   ───────────────────────────────────────────── */
+.benefit-chips{margin-top:12px;overflow-x:auto;flex-wrap:nowrap}
+.benefit-updated{margin-top:10px;font-size:11.5px;color:#7C8C9E;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+.benefit-grid{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+.benefit-card{
+  display:flex;flex-direction:column;gap:8px;min-width:0;padding:15px 16px;border-radius:20px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 rgba(30,42,35,.02);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.benefit-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:#D3E2F0}
+.bcard-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.bcat-pill{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:850;letter-spacing:-.01em;white-space:nowrap}
+.bcat-pill.cheongju{background:#E6F0FA;color:#123A5E}
+.bcat-pill.telecom{background:#EDEAF9;color:#4A3A86}
+.bcat-pill.oliveyoung{background:#FCE9EF;color:#9B2C4A}
+.bcat-pill.cvs{background:#FDF0E2;color:#8A4B10}
+.bbrand{font-size:11.5px;font-weight:800;color:#5B6B7C;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bbadge{margin-left:auto;flex:0 0 auto;padding:3px 8px;border-radius:999px;background:var(--gold-soft);color:#B4531A;font-size:10.5px;font-weight:900;white-space:nowrap}
+.bcard-title{font-size:16px;font-weight:850;letter-spacing:-.03em;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.bcard-summary{font-size:12.5px;color:#4D5C6B;line-height:1.62;overflow-wrap:anywhere}
+.bcard-meta{display:flex;flex-direction:column;gap:5px;margin:2px 0 0;padding:9px 11px;border-radius:13px;background:#F6F9FC;border:1px solid #E7EEF6}
+.bcard-meta>div{display:flex;gap:7px;min-width:0}
+.bcard-meta dt{flex:0 0 26px;font-size:10.5px;font-weight:850;color:#7C8C9E;line-height:1.6;padding-top:1px}
+.bcard-meta dd{margin:0;flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:650;color:#35465A;line-height:1.55;overflow-wrap:anywhere}
+.bcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+.bsrc{font-size:10px;color:#8A98A7;font-weight:650;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.bcard-link{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  min-height:34px;padding:7px 12px;border-radius:10px;background:var(--forest);color:#fff;
+  font-size:11.5px;font-weight:850;letter-spacing:-.02em;white-space:nowrap;
+}
+.bcard-link:hover{background:var(--forest-deep)}
+@media (min-width:640px){
+  .benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (max-width:390px){
+  .benefit-card{padding:14px}
+  .bcard-title{font-size:15px}
+  .bcard-foot{align-items:stretch;flex-direction:column}
+  .bcard-link{width:100%}
+}
