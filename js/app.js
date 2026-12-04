@@ -118,7 +118,7 @@
     openOnly: false, favOnly: false, late: false, newsFilter: 'all',
     province: 'all', dealCat: 'all', dealSort: 'discount', busGroup: 'all',
     festRegion: 'all', festOngoing: false,
-    gasProduct: 'gasoline', gasGu: 'all', gasLimit: 40,
+    gasProduct: 'gasoline', gasGu: 'all', gasLimit: 40, gasRadius: 0,
     geo: null, geoAsked: false, listLimit: 36
   };
   const LIST_STEP = 40;
@@ -286,6 +286,7 @@
       state.gasProduct = 'gasoline';
       state.gasGu = 'all';
       state.gasLimit = 40;
+      state.gasRadius = 0;
     }
     state.tab = nextTab;
     if (params.has('cat')) state.cat = params.get('cat');
@@ -720,6 +721,37 @@
   }
 
   /* ── 주유소 최저가 (오피넷) ── */
+  function askGeoForGas() {
+    if (!navigator.geolocation) {
+      state.gasRadius = 0;
+      render();
+      toast('이 브라우저에서는 위치를 쓸 수 없어요.');
+      return;
+    }
+    toast('현재 위치를 확인하는 중…');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        state.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        state.geoAsked = true;
+        render();
+        toast('내 위치에서 가까운 주유소부터 거리를 표시했어요');
+      },
+      (err) => {
+        state.geoAsked = true;
+        state.gasRadius = 0;
+        render();
+        const denied = err && err.code === 1;
+        toast(denied
+          ? '위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용하면 거리순으로 볼 수 있어요.'
+          : '위치를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+    );
+  }
+  function gasDistText(km) {
+    if (km == null || !isFinite(km)) return '';
+    return km < 1 ? Math.round(km * 1000) + 'm' : km.toFixed(1) + 'km';
+  }
   function gasDateText(x) {
     const d = (x.dates && x.dates[state.gasProduct]) || '';
     if (!d) return '신고일 확인';
@@ -747,7 +779,9 @@
     const map = gasMap(x);
     const medal = rank === 1 ? 'r1' : rank === 2 ? 'r2' : rank === 3 ? 'r3' : '';
     const cleanAddr = String(x.addr || '')
-      .replace(/^충청북도\s*/, '').replace(/^충북\s*/, '').replace(/^청주시\s*/, '');
+      .replace(/^충청북도\s*/, '').replace(/^충북\s*/, '').replace(/^청주시\s*/, '')
+      .replace(new RegExp('^' + (x.gu || '\u0000') + '\\s*'), '');
+    const dist = gasDistText(x.dist);
     return `<article class="gas-card ${medal}">
       <div class="gas-rank ${medal}" aria-label="${rank}위"><b>${rank}</b><small>위</small></div>
       <div class="gas-main">
@@ -757,7 +791,7 @@
         </div>
         <div class="gas-price-row">
           <p class="gas-price"><b>${price.toLocaleString('ko-KR')}</b><span>원/L</span></p>
-          <p class="gas-meta">${x.self ? '<span class="gas-self">셀프</span>' : ''}${x.lpgStation ? '<span class="gas-self lpg">LPG겸업</span>' : ''}<span class="gas-date">${esc(gasDateText(x))}</span></p>
+          <p class="gas-meta">${dist ? `<span class="gas-dist">📍 ${esc(dist)}</span>` : ''}${x.self ? '<span class="gas-self">셀프</span>' : ''}${x.lpgStation ? '<span class="gas-self lpg">LPG겸업</span>' : ''}<span class="gas-date">${esc(gasDateText(x))}</span></p>
         </div>
         <p class="gas-addr"><span class="ga-gu">${esc(x.gu || '청주')}</span>${esc(cleanAddr)}</p>
         <div class="gas-actions">
@@ -771,20 +805,6 @@
       </div>
     </article>`;
   }
-  function gasLowTile(key) {
-    const g = DATA.gas;
-    const lo = g.lowest && g.lowest[key];
-    const p = GAS_PRODUCT[key];
-    const on = state.gasProduct === key;
-    if (!lo) {
-      return `<div class="gas-low-tile empty"><span class="gl-label">${p.emoji} ${p.label}</span><b>—</b><small>가격 정보 없음</small></div>`;
-    }
-    return `<button class="gas-low-tile ${on ? 'on' : ''}" type="button" data-action="gas-prod" data-prod="${key}" aria-pressed="${on}">
-      <span class="gl-label">${p.emoji} ${p.label}</span>
-      <b>${lo.price.toLocaleString('ko-KR')}<small>원</small></b>
-      <small class="gl-name">${esc(lo.name)}</small>
-    </button>`;
-  }
   function viewGas() {
     const g = DATA.gas;
     if (!g || !g.items || !g.items.length) {
@@ -792,12 +812,16 @@
         <h3>주유소 가격을 불러오지 못했어요</h3><p>오피넷 공시 자료를 다시 확인해 볼게요.</p></div>`;
     }
     const prod = GAS_PRODUCT[state.gasProduct];
-    const base = g.items.filter((x) => x.prices && x.prices[state.gasProduct]);
-    const list = (state.gasGu === 'all' ? base.slice() : base.filter((x) => x.guKey === state.gasGu))
+    const ge = state.geo;
+    const base = g.items.filter((x) => x.prices && x.prices[state.gasProduct])
+      .map((x) => (ge && x.lat != null && x.lng != null ? Object.assign({}, x, { dist: haversine(ge, { lat: x.lat, lng: x.lng }) }) : Object.assign({}, x, { dist: null })));
+    const inRad = state.gasRadius ? base.filter((x) => x.dist != null && x.dist <= state.gasRadius) : base;
+    const list = (state.gasGu === 'all' ? inRad.slice() : inRad.filter((x) => x.guKey === state.gasGu))
       .sort((a, b) => (a.prices[state.gasProduct] - b.prices[state.gasProduct]) || a.name.localeCompare(b.name, 'ko'));
     const shown = list.slice(0, state.gasLimit);
     const c = g.counts || {};
-    const guCount = (k) => (k === 'all' ? base.length : base.filter((x) => x.guKey === k).length);
+    const guCount = (k) => (k === 'all' ? inRad.length : inRad.filter((x) => x.guKey === k).length);
+    const radCount = (r) => (!r ? base.length : base.filter((x) => x.dist != null && x.dist <= r).length);
     return `
     <section class="section gas-view" aria-labelledby="gasTitle">
       <div class="gas-head">
@@ -806,14 +830,21 @@
         <p class="gas-sub">${esc(g.updatedLabel || '')} 기준 · 주유소 <b>${c.station || 0}</b>곳 · LPG 충전소 <b>${c.lpg || 0}</b>곳 · 가격 낮은 순</p>
       </div>
 
-      <div class="gas-low-grid" role="group" aria-label="유종별 최저가">
-        ${GAS_PRODUCTS.map((p) => gasLowTile(p.key)).join('')}
+      <div class="gas-seg" role="group" aria-label="유종 선택">
+        ${GAS_PRODUCTS.map((p) => {
+          const lo = (g.lowest || {})[p.key];
+          return `<button class="gas-seg-btn" type="button" data-action="gas-prod" data-prod="${p.key}" aria-pressed="${state.gasProduct === p.key}">
+          <span class="gs-top"><span class="gs-emoji" aria-hidden="true">${p.emoji}</span><span class="gs-label">${p.label}</span></span>
+          <span class="gs-low">${lo ? lo.price.toLocaleString('ko-KR') + '<small>원</small>' : '—'}</span>
+          <span class="gs-cnt">${((c.byProduct || {})[p.key] || 0)}곳</span>
+        </button>`;
+        }).join('')}
       </div>
 
-      <div class="gas-seg" role="group" aria-label="유종 선택">
-        ${GAS_PRODUCTS.map((p) => `<button class="gas-seg-btn" type="button" data-action="gas-prod" data-prod="${p.key}" aria-pressed="${state.gasProduct === p.key}">
-          <span class="gs-emoji" aria-hidden="true">${p.emoji}</span><span class="gs-label">${p.label}</span><b>${((g.counts || {}).byProduct || {})[p.key] || 0}</b>
-        </button>`).join('')}
+      <div class="chips gas-rad" role="group" aria-label="내 주변 거리">
+        <span class="gas-rad-label">📍 내 주변</span>
+        ${[0, 2, 5, 10].map((r) => `<button class="chip radar" type="button" data-action="gas-rad" data-rad="${r}" aria-pressed="${state.gasRadius === r}">${r === 0 ? '전체' : ` ${r}km`}<b>${r === 0 ? base.length : (state.geo ? radCount(r) : '')}</b></button>`).join('')}
+        <span class="gas-rad-note">${state.gasRadius ? (state.geo ? '내 위치 기준' : '위치 확인 중') : ''}</span>
       </div>
 
       <div class="chips gas-gu" role="group" aria-label="구별 필터">
@@ -822,12 +853,12 @@
       </div>
 
       <div class="result-line" id="gasLine">
-        <span><b>${list.length}</b>곳 · ${prod.label} 가격 낮은 순${state.gasGu !== 'all' ? ' · ' + ((g.gus || []).find((r) => r.key === state.gasGu) || {}).label : ''}</span>
+        <span><b>${list.length}</b>곳 · ${prod.label} 가격 낮은 순${state.gasRadius ? ` · 내 주변 ${state.gasRadius}km` : ''}${state.gasGu !== 'all' ? ' · ' + ((g.gus || []).find((r) => r.key === state.gasGu) || {}).label : ''}</span>
         <span>${esc(g.updatedLabel || '')} 공시</span>
       </div>
 
       <div class="gas-list">
-        ${shown.map((x, i) => gasCard(x, i + 1)).join('') || '<p class="result-line">이 유종을 파는 곳이 없어요. 다른 유종을 골라 보세요.</p>'}
+        ${shown.map((x, i) => gasCard(x, i + 1)).join('') || `<p class="result-line">${state.gasRadius ? `내 주변 ${state.gasRadius}km 안에 이 유종을 파는 곳이 없어요. 반경을 넓혀 보세요.` : '이 유종을 파는 곳이 없어요. 다른 유종을 골라 보세요.'}</p>`}
       </div>
       ${list.length > state.gasLimit ? `<div class="more-wrap"><button class="cta line" type="button" data-action="gas-more">더 보기 (${list.length - state.gasLimit}곳 남음)</button></div>` : ''}
 
@@ -837,6 +868,7 @@
           <li>가격은 <b>한국석유공사 오피넷</b>에 각 주유소가 마지막으로 신고한 값이고, 신고일을 카드에 적었습니다.</li>
           <li>고급휘발유는 파는 곳만, LPG는 충전소(겸업 주유소 포함)만 나옵니다.</li>
           <li>셀프 주유소는 직접 넣는 만큼 더 싼 경우가 많습니다.</li>
+          <li>거리 필터(2·5·10km)는 휴대폰 위치를 한 번 허용하면 내 주변 주유소만 골라 보여드립니다.</li>
         </ul>
         <p class="gas-src">${esc(g.source || '')} · 오피넷(www.opinet.co.kr)</p>
       </div>
@@ -1689,6 +1721,12 @@
     } else if (a === 'gas-gu') {
       state.gasGu = el.dataset.gu;
       state.gasLimit = 40;
+      render();
+    } else if (a === 'gas-rad') {
+      const r = Number(el.dataset.rad) || 0;
+      state.gasRadius = r;
+      state.gasLimit = 40;
+      if (r && !state.geo) { askGeoForGas(); return; }
       render();
     } else if (a === 'gas-more') {
       state.gasLimit += 40;

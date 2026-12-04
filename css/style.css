@@ -1134,39 +1134,34 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
 .gas-sub{margin-top:5px;font-size:12px;color:var(--muted);font-weight:650;line-height:1.5}
 .gas-sub b{color:var(--ink);font-weight:850}
 
-/* 유종별 최저가 4칸 */
-.gas-low-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:15px}
-.gas-low-tile{
-  display:flex;flex-direction:column;gap:1px;min-width:0;text-align:left;
-  padding:11px 9px;border-radius:15px;background:#fff;border:1px solid var(--line);
-  transition:border-color .15s, background .15s, transform .15s;
-}
-.gas-low-tile .gl-label{font-size:10.5px;font-weight:800;color:#6B7B8C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gas-low-tile b{font-size:17px;font-weight:900;letter-spacing:-.04em;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1.25}
-.gas-low-tile b small{font-size:10px;font-weight:800;color:#6B7B8C;margin-left:1px}
-.gas-low-tile .gl-name{font-size:10px;font-weight:650;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gas-low-tile.on{border-color:var(--forest);background:var(--forest-soft);box-shadow:inset 0 0 0 1px var(--forest)}
-.gas-low-tile.empty{opacity:.6}
-.gas-low-tile.empty b{color:#9AA6B2}
-
-/* 유종 선택 세그먼트 */
-.gas-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px;padding:5px;border-radius:16px;background:#EDF2F8}
+/* 유종 선택 세그먼트 (최저가를 같이 보여준다) */
+.gas-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:15px;padding:5px;border-radius:18px;background:#EDF2F8;max-width:760px}
 .gas-seg-btn{
-  display:flex;flex-direction:column;align-items:center;gap:1px;
-  padding:10px 3px;border-radius:12px;color:#4A5A6B;font-weight:800;
+  display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
+  padding:10px 3px 9px;border-radius:14px;color:#4A5A6B;font-weight:800;
   transition:background .15s, color .15s, box-shadow .15s;
 }
-.gas-seg-btn .gs-emoji{font-size:15px;line-height:1.2}
-.gas-seg-btn .gs-label{font-size:12.5px;letter-spacing:-.03em;white-space:nowrap}
-.gas-seg-btn b{font-size:10px;font-weight:850;color:#8090A0}
+.gas-seg-btn .gs-top{display:flex;align-items:center;gap:3px;max-width:100%}
+.gas-seg-btn .gs-emoji{font-size:13px;line-height:1.2}
+.gas-seg-btn .gs-label{font-size:12px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gas-seg-btn .gs-low{font-size:15.5px;font-weight:900;letter-spacing:-.045em;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.gas-seg-btn .gs-low small{font-size:9.5px;font-weight:800;color:#6B7B8C;margin-left:1px}
+.gas-seg-btn .gs-cnt{font-size:9.5px;font-weight:750;color:#8090A0;line-height:1.1}
 .gas-seg-btn[aria-pressed="true"]{background:#fff;color:var(--forest);box-shadow:0 2px 8px rgba(22,58,95,.16)}
-.gas-seg-btn[aria-pressed="true"] b{color:var(--terra)}
+.gas-seg-btn[aria-pressed="true"] .gs-low{color:var(--terra-deep)}
+.gas-seg-btn[aria-pressed="true"] .gs-cnt{color:var(--terra)}
 
-.chips.gas-gu{margin-top:12px;gap:5px}
+.chips.gas-rad{margin-top:10px;gap:6px;flex-wrap:wrap;overflow:visible;align-items:center}
+.chips.gas-rad .chip{padding:8px 11px;font-size:12px}
+.gas-rad-label{flex:0 0 auto;font-size:11px;font-weight:850;color:#8A96A3;letter-spacing:.01em;margin-right:1px}
+.chips.gas-rad .chip.radar[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+.gas-rad-note{font-size:10.5px;color:#8090A0;font-weight:700}
+.gas-dist{display:inline-flex;align-items:center;gap:1px;padding:2px 6px;border-radius:6px;background:#E6F5EC;color:var(--open);font-size:9.5px;font-weight:850;white-space:nowrap}
+.chips.gas-gu{margin-top:8px;gap:6px;flex-wrap:wrap;overflow:visible}
 .chips.gas-gu .chip{padding:8px 12px;font-size:12px}
 
 /* 주유소 카드 */
-.gas-list{display:grid;gap:9px;margin-top:4px}
+.gas-list{display:grid;gap:9px;margin-top:4px;max-width:1100px}
 .gas-card{display:flex;gap:11px;padding:13px 14px;border-radius:18px;background:#fff;border:1px solid var(--line)}
 .gas-card.r1{background:linear-gradient(180deg,#FFFBF1 0%,#fff 62%);border-color:#F1CE86;box-shadow:0 10px 24px -18px rgba(190,140,30,.75)}
 .gas-card.r2{border-color:#CBD6E2}
@@ -1243,12 +1238,14 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
   .gas-head h1{font-size:29px}
 }
 @media (max-width:420px){
-  .gas-low-grid{grid-template-columns:repeat(2,1fr)}
-  .gas-low-tile b{font-size:16px}
-  .gas-seg{grid-template-columns:repeat(2,1fr)}
-  .gas-seg-btn{flex-direction:row;gap:6px;justify-content:center;padding:9px 4px}
+  .gas-seg{gap:4px}
+  .gas-seg-btn{padding:9px 2px 8px}
+  .gas-seg-btn .gs-label{font-size:11px}
+  .gas-seg-btn .gs-low{font-size:14.5px}
+  .gas-seg-btn .gs-emoji{display:none}
   .gas-price b{font-size:25px}
   .gas-card{padding:12px}
+  .chips.gas-gu .chip{padding:8px 10px;font-size:11.5px}
 }
 @media (max-width:360px){
   .gas-name{font-size:14px}
