@@ -104,6 +104,7 @@
   const CAT_EMOJI = { food: '🍚', cafe: '☕', bar: '🍻', medical: '🏥', pharmacy: '💊', mart: '🛒', outing: '🎡', life: '🏛️' };
   const EAT_CATS = ['food', 'cafe', 'bar'];
   const FAV_KEY = 'cheongju-tongki-favs-v1';
+  const BUS_FAV_KEY = 'cheongju-tongki-bus-favs-v1';
 
   const state = {
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
@@ -118,6 +119,8 @@
   let DATA = null;
   let favs = new Set();
   try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch (e) { favs = new Set(); }
+  let busFavs = new Set();
+  try { busFavs = new Set(JSON.parse(localStorage.getItem(BUS_FAV_KEY) || '[]').map(String)); } catch (e) { busFavs = new Set(); }
 
   /* ── time in KST ── */
   function nowKST() {
@@ -1127,6 +1130,7 @@
     const kakaoBusUrl = isMobileDevice()
       ? `https://m.map.kakao.com/actions/searchView?q=${encodeURIComponent(busQuery)}`
       : (b.links && b.links.kakao ? b.links.kakao : `https://map.kakao.com/?q=${encodeURIComponent(busQuery)}`);
+    const onBusFav = busFavs.has(String(b.no));
     return `<article class="bus-card">
       <div class="bus-head">
         <span class="bus-no${String(b.no).length > 3 ? ' wide' : ''}">${esc(b.no)}</span>
@@ -1134,6 +1138,9 @@
           <strong>${esc(b.name)}</strong>
           <small>${esc(b.type || '')}${b.fare ? ' · ' + esc(b.fare) : ''}</small>
         </div>
+        <button class="fav-btn" type="button" data-action="bus-fav" data-no="${esc(b.no)}" aria-pressed="${onBusFav}" aria-label="${esc(b.name)} 즐겨찾기" title="${onBusFav ? '즐겨찾기 해제' : '상단 고정 즐겨찾기'}" style="margin-left:auto;position:static;flex-shrink:0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 20l1-6L3.3 9.8l6-.9z"/></svg>
+        </button>
       </div>
       <div class="bus-route"><span class="dot from"></span>${esc(b.from)}<span class="arrow">→</span>${esc(b.to)}<span class="dot to"></span></div>
       <div class="bus-via">${(b.via || []).map((v) => `<span>${esc(v)}</span>`).join('')}</div>
@@ -1155,11 +1162,12 @@
 
   function viewBus() {
     const bus = DATA.bus;
+    const favBuses = (bus.items || []).filter((b) => busFavs.has(String(b.no)));
     const groups = (bus.groups || []).filter((g) => state.busGroup === 'all' || g.key === state.busGroup);
     return `
     <section class="section" style="margin-top:14px" aria-labelledby="busTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">CHEONGJU BUS</span><h2 id="busTitle">🚌 청주 버스정보</h2><span class="sub">급행·순환·읍면 콜버스의 첫차·막차와 실시간 조회 링크</span></div>
+        <div class="titles"><span class="eyebrow">CHEONGJU BUS</span><h2 id="busTitle">🚌 청주 버스정보</h2><span class="sub">급행·순환·읍면 콜버스의 첫차·막차와 실시간 조회 링크 · ☆ 누르면 맨 위에 고정돼요</span></div>
       </div>
 
       <div class="bus-quick">
@@ -1170,6 +1178,11 @@
       <div class="chips" role="group" aria-label="노선 구분" style="margin-top:16px">
         ${BUS_GROUPS.map((g) => `<button class="chip" type="button" data-action="bus-group" data-group="${g.key}" aria-pressed="${state.busGroup === g.key}"><span class="c-emoji">${g.emoji}</span>${g.label}</button>`).join('')}
       </div>
+
+      ${favBuses.length ? `<section class="section bus-group bus-fav-group" style="margin-top:20px">
+        <div class="section-head"><div class="titles"><span class="eyebrow">⭐ PINNED</span><h2 style="font-size:19px">내 즐겨찾기 버스 <span style="color:#E87D14;font-weight:750;font-size:14px">${favBuses.length}개 노선</span></h2><span class="sub">별표를 눌러 상단에 고정한 노선이에요</span></div></div>
+        <div class="bus-grid">${favBuses.map(busCard).join('')}</div>
+      </section>` : ''}
 
       ${state.busGroup === 'all' || state.busGroup === 'call' ? `
       <div class="bus-call">
@@ -1342,6 +1355,15 @@
     toast(favs.has(id) ? `${p ? p.name : '이곳'}을(를) 즐겨찾기에 저장했어요` : '즐겨찾기에서 뺐어요');
   }
 
+  function toggleBusFav(no) {
+    const key = String(no);
+    if (busFavs.has(key)) busFavs.delete(key); else busFavs.add(key);
+    try { localStorage.setItem(BUS_FAV_KEY, JSON.stringify(Array.from(busFavs))); } catch (e) {}
+    const b = (DATA && DATA.bus && DATA.bus.items || []).find((it) => String(it.no) === key);
+    render();
+    toast(busFavs.has(key) ? `${b ? b.name : key + '번'}을(를) 버스 탭 상단에 고정했어요` : `${b ? b.name : key + '번'} 고정을 해제했어요`);
+  }
+
   /* ── geolocation ── */
   function askGeo(thenSort = true) {
     if (!navigator.geolocation) {
@@ -1386,6 +1408,9 @@
     } else if (a === 'fav') {
       e.preventDefault();
       toggleFav(el.dataset.id);
+    } else if (a === 'bus-fav') {
+      e.preventDefault();
+      toggleBusFav(el.dataset.no);
     } else if (a === 'open-place') {
       e.preventDefault();
       openSheet(el.dataset.id);
