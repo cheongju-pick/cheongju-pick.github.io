@@ -1234,6 +1234,8 @@
         <div class="chips" role="group" aria-label="분류 선택">
           ${CATS.map((c) => `<button class="chip" type="button" data-action="cat" data-cat="${c.key}" aria-pressed="${state.cat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label}</button>`).join('')}
         </div>
+      </div>
+      <div class="toolbar-sub">
         ${!isOuting && state.cat === 'medical' ? `<div class="chips mchip-row" role="group" aria-label="병의원 조건">
           <button class="chip mchip" type="button" data-action="mfilter" data-m="docdoc" aria-pressed="${state.docdoc}"><span class="c-emoji">🩺</span>똑닥 가능 <b>${mDd}</b></button>
           <button class="chip mchip" type="button" data-action="mfilter" data-m="infant" aria-pressed="${state.infant}"><span class="c-emoji">👶</span>영유아검진 <b>${mInf}</b></button>

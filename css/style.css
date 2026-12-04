@@ -522,10 +522,11 @@ button.live-stat:hover{transform:translateY(-2px)}
 /* ───────────── filter / toolbar ───────────── */
 .toolbar{
   position:sticky;top:64px;z-index:30;
-  margin:8px -4px 0;padding:10px 4px 12px;
-  background:linear-gradient(180deg,rgba(250,246,239,.98) 70%,rgba(250,246,239,.86) 92%,rgba(250,246,239,0));
+  margin:8px -4px 0;padding:10px 4px 8px;
+  background:linear-gradient(180deg,rgba(250,246,239,.98) 76%,rgba(250,246,239,.90) 94%,rgba(250,246,239,0));
   backdrop-filter:blur(8px);
 }
+.toolbar-sub{margin:2px 0 0}
 .search-box{
   position:relative;display:flex;align-items:center;
   background:#fff;border:1px solid var(--line);border-radius:16px;
