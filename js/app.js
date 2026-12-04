@@ -639,7 +639,6 @@
   const NEWS_FILTERS = [
     { key: 'all', label: '전체', emoji: '✨' },
     { key: 'cheongyak', label: '청약·분양', emoji: '🏢' },
-    { key: 'dev', label: '개발 확정·예정', emoji: '🏗' },
     { key: 'confirmed', label: '개발 확정', emoji: '✅' },
     { key: 'planned', label: '개발 예정·추진', emoji: '🕒' },
     { key: 'life', label: '생활·행사', emoji: '🎉' }
@@ -961,6 +960,7 @@
     });
     const news = newsRanked.slice(0, 3);
     const devCount = DATA.news.items.filter((n) => n.dev).length;
+    const devConfirmed = DATA.news.items.filter((n) => n.dev === 'confirmed').length;
     const cyCount = DATA.news.items.filter((n) => !!n.kind).length;
     const cySoon = DATA.news.items.filter((n) => n.kind && newsDaysFromToday(n) >= 0 && newsDaysFromToday(n) <= 7).length;
     const lifeCount = DATA.news.items.filter((n) => !n.dev && !n.kind).length;
@@ -1083,7 +1083,7 @@
       </a>
       <div class="home-news-filter">
         <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="cheongyak">🏢 청약·분양 <b style="font-weight:850">${cyCount}</b></button>
-        <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="dev">🏗 개발 확정·예정 <b style="font-weight:850">${devCount}</b></button>
+        <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="confirmed">🏗 개발 확정 <b style="font-weight:850">${devConfirmed}</b></button>
         <button class="fchip" type="button" data-action="go" data-tab="news" data-filter="life">🎉 생활·행사 <b style="font-weight:850">${lifeCount}</b></button>
       </div>
     </section>
