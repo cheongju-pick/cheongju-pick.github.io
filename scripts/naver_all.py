@@ -80,7 +80,8 @@ def load_targets(retry_errors=False):
         if st and (not retry_errors or st.get("status") != "error"):
             continue
         out.append(p)
-    out.sort(key=lambda p: (p["cat"], -(p.get("ratingCount") or 0), p["name"]))
+    # 카테고리 구분 없이 카카오 후기 수 상위부터 (노출이 큰 가게 먼저)
+    out.sort(key=lambda p: (-(p.get("ratingCount") or 0), p["cat"], p["name"]))
     return out
 
 
