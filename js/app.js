@@ -761,9 +761,9 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-media">
         <picture>
-          <source media="(max-width: 640px)" srcset="assets/hero-mobile.jpg?v=20261205-kids2" type="image/jpeg">
-          <source srcset="assets/hero.jpg?v=20261205-kids2" type="image/jpeg">
-          <img src="assets/hero.jpg?v=20261205-kids2" alt="청주 무심천 벚꽃길 산책로를 걷는 네 가족 수채화 일러스트" fetchpriority="high" width="1600" height="697">
+          <source media="(max-width: 640px)" srcset="assets/hero-mobile.jpg?v=20261205-kids3" type="image/jpeg">
+          <source srcset="assets/hero.jpg?v=20261205-kids3" type="image/jpeg">
+          <img src="assets/hero.jpg?v=20261205-kids3" alt="청주 무심천 벚꽃길 산책로를 걷는 네 가족 수채화 일러스트" fetchpriority="high" width="1600" height="697">
         </picture>
       </div>
       <div class="hero-inner">
