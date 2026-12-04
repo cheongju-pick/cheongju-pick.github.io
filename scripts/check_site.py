@@ -233,7 +233,8 @@ def navi_urls(p):
     lat, lng = p["lat"], p["lng"]
     return {
         "kakao": f"https://map.kakao.com/link/to/{name},{lat},{lng}",
-        "naver": f"https://map.naver.com/p/directions/-/{lng},{lat},{name},,/-/car",
+        "naver": f"https://m.map.naver.com/appLink.naver?elng={lng}&elat={lat}&eText={name}&menu=route&routeType=1&pathType=0&appMenu=route&app=Y&appmarket=N",
+        "naver_pc": f"https://map.naver.com/index.nhn?elng={lng}&elat={lat}&etext={name}&menu=route&pathType=1",
         "tmap": f"tmap://route?goalname={name}&goalx={lng}&goaly={lat}",
     }
 
@@ -247,8 +248,10 @@ for p in places + outing:
     urls = navi_urls(p)
     if not urls["kakao"].startswith("https://map.kakao.com/link/to/") or " " in urls["kakao"]:
         errors.append(f"{p['name']}: 카카오맵 링크 형식 오류")
-    if "/p/directions/-/" not in urls["naver"] or ",,/-/car" not in urls["naver"] or " " in urls["naver"]:
-        errors.append(f"{p['name']}: 네이버지도 링크 형식 오류")
+    if "m.map.naver.com/appLink.naver?" not in urls["naver"] or " " in urls["naver"]:
+        errors.append(f"{p['name']}: 네이버지도 모바일 링크 형식 오류")
+    if "map.naver.com/index.nhn?" not in urls["naver_pc"] or " " in urls["naver_pc"]:
+        errors.append(f"{p['name']}: 네이버지도 PC 링크 형식 오류")
     if ";" in urls["tmap"] or not urls["tmap"].startswith("tmap://route?goalname="):
         errors.append(f"{p['name']}: 티맵 링크 형식 오류")
     if "&" in urls["tmap"].split("goalname=")[1].split("&")[0]:
@@ -257,7 +260,7 @@ for p in places + outing:
 appjs_path = os.path.join(BASE, "js", "app.js")
 if os.path.exists(appjs_path):
     appjs = open(appjs_path, encoding="utf-8").read()
-    for frag in ("map.kakao.com/link/to/", "map.naver.com/p/directions/-/", "tmap://route?goalname=", "naviBlock("):
+    for frag in ("map.kakao.com/link/to/", "m.map.naver.com/appLink.naver?", "map.naver.com/index.nhn?", "tmap://route?goalname=", "naviBlock("):
         if frag not in appjs:
             errors.append(f"js/app.js: 길찾기 코드 없음 ({frag})")
     if "sheet-navi" not in appjs:

@@ -353,8 +353,10 @@
       has: true,
       // 카카오맵: 장소명,위도,경도 (PC·모바일 웹 → 카카오맵/카카오내비 앱 연결)
       kakao: `https://map.kakao.com/link/to/${enc},${lat},${lng}`,
-      // 네이버지도: /p/directions/{출발}/{도착}/{경유지}/{이동수단} — 도착 칸은 경도,위도,이름,,
-      naver: `https://map.naver.com/p/directions/-/${lng},${lat},${enc},,/-/car`,
+      // 네이버지도: 모바일은 appLink.naver(500 lng 오류 방지), PC는 index.nhn 길찾기
+      naver: isMobileDevice()
+        ? `https://m.map.naver.com/appLink.naver?elng=${lng}&elat=${lat}&eText=${enc}&menu=route&routeType=1&pathType=0&appMenu=route&app=Y&appmarket=N`
+        : `https://map.naver.com/index.nhn?elng=${lng}&elat=${lat}&etext=${enc}&menu=route&pathType=1`,
       // 티맵: 모바일 앱 딥링크 (goalx=경도, goaly=위도)
       tmap: `tmap://route?goalname=${enc}&goalx=${lng}&goaly=${lat}`
     };
