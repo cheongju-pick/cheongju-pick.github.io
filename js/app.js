@@ -1121,9 +1121,8 @@
     const rev = b.reverse && (b.reverse.first || b.reverse.last)
       ? `<div class="bus-rev"><span>${esc(b.reverse.from)} → ${esc(b.reverse.to)}</span><b>${esc(b.reverse.first || '—')} ~ ${esc(b.reverse.last || '—')}</b></div>` : '';
     const busQuery = b.group === 'call' ? '청주 콜버스' : `청주 ${b.no}번 버스`;
-    const naverBusUrl = isMobileDevice()
-      ? `https://m.map.naver.com/search?query=${encodeURIComponent(busQuery)}`
-      : `https://map.naver.com/p/search/${encodeURIComponent(busQuery)}`;
+    // 네이버 검색에 노선명을 넣으면 상단에 네이버 버스 실시간 노선/위치 카드가 바로 열립니다.
+    const naverBusUrl = `https://m.search.naver.com/search.naver?query=${encodeURIComponent(busQuery)}`;
     return `<article class="bus-card">
       <div class="bus-head">
         <span class="bus-no${String(b.no).length > 3 ? ' wide' : ''}">${esc(b.no)}</span>
