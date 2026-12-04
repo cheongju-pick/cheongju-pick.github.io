@@ -771,11 +771,12 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   :root{--pad:16px}
   .brand-text small{display:none}
   .ghost-btn{padding:0 11px;font-size:12px}
-  .hero{min-height:445px;border-radius:24px}
+  .hero{min-height:470px;border-radius:24px}
   .hero-media img{object-position:50% 22%}
-  .hero-inner{padding:20px 18px 18px}
-  .hero p{font-size:13.5px}
-  .hero-cta{gap:8px}
+  .hero-inner{padding:18px 18px 16px}
+  .hero h1{margin:10px 0 8px}
+  .hero p{font-size:13px;line-height:1.48}
+  .hero-cta{gap:8px;margin-top:32px}
   .hero-cta .cta{flex:1 1 auto;padding:0 12px;font-size:13.5px;letter-spacing:-.02em}
   .hero-cta .cta.hot{padding:0 14px;font-size:14px}
   .hero-cta .cta svg{width:15px;height:15px}
