@@ -281,18 +281,23 @@ def apply():
     for p in doc["items"]:
         gv = {} if p["id"] in rej_g else (g.get(p["id"]) or {})
         nv = {} if p["id"] in rej_n else (n.get(p["id"]) or {})
-        p["googleRating"] = round(float(gv["rating"]), 1) if gv.get("rating") else None
-        p["googleRatingCount"] = int(gv["ratingCount"]) if gv.get("ratingCount") else None
-        p["naverRating"] = round(float(nv["rating"]), 2) if nv.get("rating") else None
-        p["naverRatingCount"] = int(nv["ratingCount"]) if nv.get("ratingCount") else None
-        if p["googleRating"]:
+        # 확인된 값만 키를 남긴다 (파일 크기를 늘리지 않기 위해 null 키는 삭제)
+        for k in ("googleRating", "googleRatingCount", "naverRating", "naverRatingCount"):
+            p.pop(k, None)
+        if gv.get("rating"):
+            p["googleRating"] = round(float(gv["rating"]), 1)
+            if gv.get("ratingCount") is not None:
+                p["googleRatingCount"] = int(gv["ratingCount"])
             cnt["google"] += 1
-        if p["naverRating"]:
+        if nv.get("rating"):
+            p["naverRating"] = round(float(nv["rating"]), 2)
+            if nv.get("ratingCount") is not None:
+                p["naverRatingCount"] = int(nv["ratingCount"])
             cnt["naver"] += 1
     doc["updated"] = time.strftime("%Y-%m-%d")
+    # 저장소 규약: places.json 은 한 줄 압축 JSON (페이지 로딩 용량 절약)
     with open(os.path.join(BASE, "data", "places.json"), "w", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     print(f"반영: 구글 {cnt['google']}곳, 네이버 {cnt['naver']}곳 / 전체 {len(doc['items'])}곳")
 
 
