@@ -1120,6 +1120,10 @@
     const callBlock = telNo ? `<a class="cta small call wide" href="tel:${esc(telDigits)}" data-action="tel">📞 콜버스 전화 호출 (${esc(telNo)})</a>` : '';
     const rev = b.reverse && (b.reverse.first || b.reverse.last)
       ? `<div class="bus-rev"><span>${esc(b.reverse.from)} → ${esc(b.reverse.to)}</span><b>${esc(b.reverse.first || '—')} ~ ${esc(b.reverse.last || '—')}</b></div>` : '';
+    const busQuery = b.group === 'call' ? '청주 콜버스' : `청주 ${b.no}번 버스`;
+    const naverBusUrl = isMobileDevice()
+      ? `https://m.map.naver.com/search?query=${encodeURIComponent(busQuery)}`
+      : `https://map.naver.com/p/search/${encodeURIComponent(busQuery)}`;
     return `<article class="bus-card">
       <div class="bus-head">
         <span class="bus-no${String(b.no).length > 3 ? ' wide' : ''}">${esc(b.no)}</span>
@@ -1140,7 +1144,7 @@
       <p class="bus-note">${esc(b.note || '')}</p>
       <div class="bus-actions">
         ${callBlock}
-        <a class="cta small${telNo ? ' line' : ''}" href="${esc(b.links && b.links.bis || 'http://dcbis.go.kr')}" target="_blank" rel="noopener">실시간 위치 보기</a>
+        <a class="cta small${telNo ? ' line' : ''}" href="${esc(naverBusUrl)}" target="_blank" rel="noopener">네이버 실시간 노선</a>
         <a class="cta small line" href="${esc(b.links && b.links.kakao || 'https://map.kakao.com')}" target="_blank" rel="noopener">카카오맵 노선</a>
       </div>
     </article>`;
