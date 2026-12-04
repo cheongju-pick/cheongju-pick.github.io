@@ -1121,8 +1121,12 @@
     const rev = b.reverse && (b.reverse.first || b.reverse.last)
       ? `<div class="bus-rev"><span>${esc(b.reverse.from)} → ${esc(b.reverse.to)}</span><b>${esc(b.reverse.first || '—')} ~ ${esc(b.reverse.last || '—')}</b></div>` : '';
     const busQuery = b.group === 'call' ? '청주 콜버스' : `청주 ${b.no}번 버스`;
-    // 네이버 검색에 노선명을 넣으면 상단에 네이버 버스 실시간 노선/위치 카드가 바로 열립니다.
+    // 네이버 모바일 검색: 상단에 네이버 버스 공식 실시간 도착/노선 카드가 바로 열립니다.
     const naverBusUrl = `https://m.search.naver.com/search.naver?query=${encodeURIComponent(busQuery)}`;
+    // 카카오맵 모바일 버스 검색: 모바일에서 앱 또는 카카오맵 모바일 노선 상세로 연결됩니다.
+    const kakaoBusUrl = isMobileDevice()
+      ? `https://m.map.kakao.com/actions/searchView?q=${encodeURIComponent(busQuery)}`
+      : (b.links && b.links.kakao ? b.links.kakao : `https://map.kakao.com/?q=${encodeURIComponent(busQuery)}`);
     return `<article class="bus-card">
       <div class="bus-head">
         <span class="bus-no${String(b.no).length > 3 ? ' wide' : ''}">${esc(b.no)}</span>
@@ -1144,7 +1148,7 @@
       <div class="bus-actions">
         ${callBlock}
         <a class="cta small${telNo ? ' line' : ''}" href="${esc(naverBusUrl)}" target="_blank" rel="noopener">네이버 실시간 노선</a>
-        <a class="cta small line" href="${esc(b.links && b.links.kakao || 'https://map.kakao.com')}" target="_blank" rel="noopener">카카오맵 노선</a>
+        <a class="cta small line" href="${esc(kakaoBusUrl)}" target="_blank" rel="noopener">카카오맵 노선</a>
       </div>
     </article>`;
   }
