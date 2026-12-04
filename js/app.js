@@ -1133,9 +1133,10 @@
     const rev = b.reverse && (b.reverse.first || b.reverse.last)
       ? `<div class="bus-rev"><span>${esc(b.reverse.from)} → ${esc(b.reverse.to)}</span><b>${esc(b.reverse.first || '—')} ~ ${esc(b.reverse.last || '—')}</b></div>` : '';
     const busQuery = b.group === 'call' ? '청주 콜버스' : `청주 ${b.no}번 버스`;
-    const naverQuery = b.group === 'call' ? '청주 콜버스' : `청주 ${b.no}`;
-    const naverFallback = `https://m.map.naver.com/bus/search?query=${encodeURIComponent(naverQuery)}`;
-    const naverBusUrl = naverBusAppHref(naverQuery, naverFallback);
+    // 네이버지도 앱 /search/bus 스킴은 순수 버스 번호만 넣어야 장소(도로명) 검색으로 빠지지 않습니다.
+    const naverAppQuery = b.group === 'call' ? '청주 콜버스' : String(b.no);
+    const naverFallback = `https://m.map.naver.com/bus/search?query=${encodeURIComponent(b.group === 'call' ? '청주 콜버스' : '청주 ' + b.no)}`;
+    const naverBusUrl = b.group === 'call' ? naverFallback : naverBusAppHref(naverAppQuery, naverFallback);
     // 카카오맵 모바일 버스 검색: 모바일에서 앱 또는 카카오맵 모바일 노선 상세로 연결됩니다.
     const kakaoBusUrl = isMobileDevice()
       ? `https://m.map.kakao.com/actions/searchView?q=${encodeURIComponent(busQuery)}`
@@ -1164,7 +1165,7 @@
       <p class="bus-note">${esc(b.note || '')}</p>
       <div class="bus-actions">
         ${callBlock}
-        <a class="cta small naver" href="${esc(naverBusUrl)}"${isAndroidDevice() ? '' : ' target="_blank" rel="noopener"'}>네이버지도 노선</a>
+        <a class="cta small naver" href="${esc(naverBusUrl)}"${b.group !== 'call' && isAndroidDevice() ? '' : ' target="_blank" rel="noopener"'}>네이버지도 노선</a>
         <a class="cta small kakao" href="${esc(kakaoBusUrl)}" target="_blank" rel="noopener">카카오맵 노선</a>
       </div>
     </article>`;
@@ -1183,9 +1184,7 @@
       <div class="bus-quick">
         ${(bus.quickLinks || []).map((l, i) => {
           const tone = l.tone || (i === 0 ? 'primary' : 'line');
-          const href = tone === 'naver' ? naverBusAppHref('청주', l.url) : l.url;
-          const tgt = tone === 'naver' && isAndroidDevice() ? '' : ' target="_blank" rel="noopener"';
-          return `<a class="bus-quick-btn ${esc(tone)}" href="${esc(href)}"${tgt}><strong>${esc(l.label)}</strong><small>${esc(l.sub || '')}</small></a>`;
+          return `<a class="bus-quick-btn ${esc(tone)}" href="${esc(l.url)}" target="_blank" rel="noopener"><strong>${esc(l.label)}</strong><small>${esc(l.sub || '')}</small></a>`;
         }).join('')}
       </div>
 
