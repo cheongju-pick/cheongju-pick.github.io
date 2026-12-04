@@ -123,11 +123,26 @@
     { key: 'lpg', label: 'LPG', emoji: '🟠', short: 'LPG' }
   ];
   const GAS_PRODUCT = Object.fromEntries(GAS_PRODUCTS.map((p) => [p.key, p]));
+  const MED_DEPTS = [
+    { key: 'all', label: '전체 과', emoji: '🏥' },
+    { key: 'peds', label: '소아과', emoji: '👶' },
+    { key: 'internal', label: '내과', emoji: '🩺' },
+    { key: 'ent', label: '이비인후과', emoji: '👂' },
+    { key: 'derm', label: '피부과', emoji: '✨' },
+    { key: 'ortho', label: '정형·재활', emoji: '🦴' },
+    { key: 'dental', label: '치과', emoji: '🦷' },
+    { key: 'hanbang', label: '한의원', emoji: '🌿' },
+    { key: 'eye', label: '안과', emoji: '👁️' },
+    { key: 'obgyn', label: '산부인과', emoji: '🤱' },
+    { key: 'fm_surg', label: '가정의학·외과', emoji: '🩹' },
+    { key: 'general', label: '종합병원', emoji: '🏨' }
+  ];
+  const MED_DEPT = Object.fromEntries(MED_DEPTS.map((d) => [d.key, d.label]));
 
   const state = {
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
     openOnly: false, favOnly: false, late: false, newsFilter: 'all',
-    docdoc: false, infant: false, flu: false,
+    docdoc: false, infant: false, flu: false, medDept: 'all',
     province: 'all', dealCat: 'all', dealSort: 'discount', busGroup: 'all', busQ: '',
     festRegion: 'all', festOngoing: false, benefitCat: 'all',
     gasProduct: 'gasoline', gasGu: 'all', gasLimit: 40, gasRadius: 0,
@@ -293,6 +308,7 @@
       state.docdoc = false;
       state.infant = false;
       state.flu = false;
+      state.medDept = 'all';
       state.newsFilter = 'all';
       state.province = 'all';
       state.busGroup = 'all';
@@ -307,7 +323,8 @@
     }
     state.tab = nextTab;
     if (params.has('cat')) state.cat = params.get('cat');
-    if (state.cat !== 'medical') { state.docdoc = false; state.infant = false; state.flu = false; }
+    if (params.has('dept') && MED_DEPT[params.get('dept')]) state.medDept = params.get('dept');
+    if (state.cat !== 'medical') { state.docdoc = false; state.infant = false; state.flu = false; state.medDept = 'all'; }
     if (params.has('filter')) state.newsFilter = params.get('filter');
     if (params.has('bcat')) state.benefitCat = params.get('bcat');
     if (params.has('province')) state.province = params.get('province');
@@ -1142,6 +1159,7 @@
       if (state.docdoc && !p.ddocdoc) return false;
       if (state.infant && !p.infantCheckup) return false;
       if (state.flu && !p.fluShot) return false;
+      if (state.cat === 'medical' && state.medDept !== 'all' && !(p.depts || []).includes(state.medDept)) return false;
       return true;
     });
     if (q) {
@@ -1220,6 +1238,12 @@
           <button class="chip mchip" type="button" data-action="mfilter" data-m="docdoc" aria-pressed="${state.docdoc}"><span class="c-emoji">🩺</span>똑닥 가능 <b>${mDd}</b></button>
           <button class="chip mchip" type="button" data-action="mfilter" data-m="infant" aria-pressed="${state.infant}"><span class="c-emoji">👶</span>영유아검진 <b>${mInf}</b></button>
           <button class="chip mchip" type="button" data-action="mfilter" data-m="flu" aria-pressed="${state.flu}"><span class="c-emoji">💉</span>독감접종 <b>${mFlu}</b></button>
+        </div>
+        <div class="chips mchip-row" role="group" aria-label="진료과 선택">
+          ${MED_DEPTS.map((d) => {
+            const dc = d.key === 'all' ? mAll.length : mAll.filter((p) => (p.depts || []).includes(d.key)).length;
+            return `<button class="chip mchip" type="button" data-action="mdept" data-dept="${d.key}" aria-pressed="${state.medDept === d.key}"><span class="c-emoji">${d.emoji}</span>${d.label} <b>${dc}</b></button>`;
+          }).join('')}
         </div>` : ''}
         ${isOuting ? '' : `<div class="chips kwrow" role="group" aria-label="빠른 검색">
           <span class="quick-label">빠른 검색</span>
@@ -1256,6 +1280,7 @@
       if (state.cat !== 'all') bits.push(CAT[state.cat].label);
       if (state.openOnly && !state.late) bits.push('지금 영업 중');
       if (state.late) bits.push('새벽까지 영업');
+      if (state.cat === 'medical' && state.medDept !== 'all') bits.push(MED_DEPT[state.medDept]);
       if (state.docdoc) bits.push('똑닥 가능');
       if (state.infant) bits.push('영유아검진');
       if (state.flu) bits.push('독감접종');
@@ -1818,12 +1843,16 @@
     } else if (a === 'cat') {
       state.cat = el.dataset.cat;
       if (state.cat === 'outing') { state.openOnly = false; state.late = false; }
-      if (state.cat !== 'medical') { state.docdoc = false; state.infant = false; state.flu = false; }
+      if (state.cat !== 'medical') { state.docdoc = false; state.infant = false; state.flu = false; state.medDept = 'all'; }
       resetLimit();
       render();
     } else if (a === 'mfilter') {
       const k = el.dataset.m;
       state[k] = !state[k];
+      resetLimit();
+      render();
+    } else if (a === 'mdept') {
+      state.medDept = el.dataset.dept || 'all';
       resetLimit();
       render();
     } else if (a === 'kw') {
