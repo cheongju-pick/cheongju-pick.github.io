@@ -106,6 +106,8 @@
   const BENEFIT_CATS = [
     { key: 'all', label: '전체', emoji: '✨' },
     { key: 'cheongju', label: '청주전용', emoji: '🏙️' },
+    { key: 'delivery', label: '배달앱', emoji: '🛵' },
+    { key: 'franchise', label: '프랜차이즈', emoji: '🍔' },
     { key: 'telecom', label: '통신사', emoji: '📱' },
     { key: 'oliveyoung', label: '올리브영', emoji: '💄' },
     { key: 'cvs', label: '편의점', emoji: '🏪' }
@@ -1547,7 +1549,7 @@
     return `
     <section class="section benefit-page" aria-labelledby="benefitTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">BENEFIT · 12월</span><h2 id="benefitTitle">🏷️ 이번 달 할인·이벤트</h2><span class="sub">청주전용 ${benefitCatCount('cheongju')}건 · 통신사 ${benefitCatCount('telecom')}건 · 올리브영 ${benefitCatCount('oliveyoung')}건 · 편의점 ${benefitCatCount('cvs')}건</span></div>
+        <div class="titles"><span class="eyebrow">BENEFIT · 12월</span><h2 id="benefitTitle">🏷️ 이번 달 할인·이벤트</h2><span class="sub">${BENEFIT_CATS.filter((c) => c.key !== 'all').map((c) => `${c.label} ${benefitCatCount(c.key)}건`).join(' · ')}</span></div>
       </div>
       <div class="chips benefit-chips" role="group" aria-label="할인·이벤트 분류">
         ${BENEFIT_CATS.map((c) => `<button class="chip" type="button" data-action="benefit-cat" data-cat="${c.key}" aria-pressed="${state.benefitCat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label} <b>${benefitCatCount(c.key)}</b></button>`).join('')}

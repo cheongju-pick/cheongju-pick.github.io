@@ -377,7 +377,7 @@ if fest.get("count") and fest["count"] != len(fest["items"]):
 
 # ── 할인·이벤트 ─────────────────────────────
 benefits = load("benefits")
-BENEFIT_CATS = ("cheongju", "telecom", "oliveyoung", "cvs")
+BENEFIT_CATS = ("cheongju", "delivery", "franchise", "telecom", "oliveyoung", "cvs")
 for key in ("updated", "updatedLabel", "sourceNote", "categories", "items"):
     if not benefits.get(key):
         errors.append(f"benefits.{key} 없음")
@@ -385,6 +385,10 @@ if {c["key"] for c in benefits.get("categories", [])} != set(BENEFIT_CATS):
     errors.append(f"benefits.categories 키 오류: {[c.get('key') for c in benefits.get('categories', [])]}")
 if len(benefits.get("items", [])) < 12:
     errors.append(f"할인·이벤트가 {len(benefits.get('items', []))}건 (최소 12건 필요)")
+for cat in ("delivery", "franchise"):
+    n = len([b for b in benefits.get("items", []) if b.get("category") == cat])
+    if n < 5:
+        errors.append(f"할인·이벤트 {cat} 카테고리가 {n}건 (최소 5건 필요)")
 bid = set()
 for b in benefits["items"]:
     name = b.get("title", "?")
