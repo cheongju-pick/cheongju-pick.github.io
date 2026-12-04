@@ -118,7 +118,7 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;st
 .ribbon-slot{
   position:sticky;top:var(--topbar-h,64px);z-index:30;
   margin:2px calc(-1 * var(--pad)) 0;
-  padding:6px var(--pad) 4px;
+  padding:6px var(--pad) 2px;
   background:#FFFDF9;
 }
 body.is-scrolled .ribbon-slot{box-shadow:0 12px 22px -22px rgba(15,42,69,.9)}
@@ -166,7 +166,7 @@ body.is-scrolled .topbar{background:rgba(255,253,249,.985);box-shadow:0 1px 0 rg
 
 /* ───────────── hero ───────────── */
 .hero{
-  position:relative;margin-top:8px;border-radius:28px;overflow:hidden;
+  position:relative;margin-top:6px;border-radius:28px;overflow:hidden;
   min-height:470px;display:flex;align-items:flex-end;
   background:#163A5F;
   box-shadow:var(--shadow-md);
@@ -771,16 +771,16 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   :root{--pad:16px}
   .brand-text small{display:none}
   .ghost-btn{padding:0 11px;font-size:12px}
-  .hero{min-height:500px;border-radius:24px}
+  .hero{min-height:445px;border-radius:24px}
   .hero-media img{object-position:50% 22%}
-  .hero-inner{padding:24px 20px 24px}
+  .hero-inner{padding:20px 18px 18px}
   .hero p{font-size:13.5px}
   .hero-cta{gap:8px}
   .hero-cta .cta{flex:1 1 auto;padding:0 12px;font-size:13.5px;letter-spacing:-.02em}
   .hero-cta .cta.hot{padding:0 14px;font-size:14px}
   .hero-cta .cta svg{width:15px;height:15px}
-  .live-strip{margin:12px 2px 0;gap:8px}
-  .live-stat{padding:10px 9px;gap:7px;border-radius:14px}
+  .live-strip{margin:8px 2px 0;gap:8px}
+  .live-stat{padding:9px 9px;gap:7px;border-radius:14px}
   .live-stat .ico{width:28px;height:28px;border-radius:9px;font-size:14px}
   .live-stat .num{font-size:16px}
   .live-stat .lbl{font-size:9.5px}
