@@ -975,6 +975,9 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line);
   box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:9px;
 }
+.bus-empty{display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;margin-top:26px;padding:26px 18px;border-radius:18px;background:#F7FAFD;border:1px dashed var(--line)}
+.bus-empty strong{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.bus-empty small{font-size:12px;color:var(--muted);font-weight:600}
 .bus-head{display:flex;align-items:center;gap:11px}
 .bus-no{
   flex:0 0 auto;min-width:58px;padding:7px 10px;border-radius:12px;text-align:center;

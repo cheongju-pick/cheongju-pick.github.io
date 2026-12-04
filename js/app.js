@@ -75,10 +75,12 @@
   ];
   const BUS_GROUPS = [
     { key: 'all', label: '전체', emoji: '🚌' },
-    { key: 'express', label: '급행·공항·오송', emoji: '✈️' },
-    { key: 'city', label: '도심 순환', emoji: '🔄' },
-    { key: 'outer', label: '오창·외곽', emoji: '🏭' },
-    { key: 'call', label: '읍면 콜버스', emoji: '📞' }
+    { key: 'express', label: '급행·공항', emoji: '✈️' },
+    { key: 'metro', label: '광역', emoji: '🚄' },
+    { key: 'trunk', label: '간선', emoji: '🚌' },
+    { key: 'branch', label: '지선·읍면', emoji: '🌾' },
+    { key: 'circle', label: '순환', emoji: '🔄' },
+    { key: 'call', label: '콜버스', emoji: '📞' }
   ];
   const FEST_REGIONS = [
     { key: 'all', label: '전체', emoji: '✨' },
@@ -123,7 +125,7 @@
   const state = {
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
     openOnly: false, favOnly: false, late: false, newsFilter: 'all',
-    province: 'all', dealCat: 'all', dealSort: 'discount', busGroup: 'all',
+    province: 'all', dealCat: 'all', dealSort: 'discount', busGroup: 'all', busQ: '',
     festRegion: 'all', festOngoing: false, benefitCat: 'all',
     gasProduct: 'gasoline', gasGu: 'all', gasLimit: 40, gasRadius: 0,
     geo: null, geoAsked: false, listLimit: 36
@@ -288,6 +290,7 @@
       state.newsFilter = 'all';
       state.province = 'all';
       state.busGroup = 'all';
+      state.busQ = '';
       state.festRegion = 'all';
       state.festOngoing = false;
       state.benefitCat = 'all';
@@ -1397,7 +1400,7 @@
         </button>
       </div>
       <div class="bus-route"><span class="dot from"></span>${esc(b.from)}<span class="arrow">→</span>${esc(b.to)}<span class="dot to"></span></div>
-      <div class="bus-via">${(b.via || []).map((v) => `<span>${esc(v)}</span>`).join('')}</div>
+      ${(b.via || []).length ? `<div class="bus-via">${b.via.map((v) => `<span>${esc(v)}</span>`).join('')}</div>` : ''}
       <div class="bus-times">
         <div class="bt"><small>첫차</small>${first}</div>
         <div class="bt"><small>막차</small>${last}</div>
@@ -1405,7 +1408,7 @@
       </div>
       ${rev}
       ${telNo ? `<div class="bus-callno"><span aria-hidden="true">☎</span> 콜센터 <a href="tel:${esc(telDigits)}" data-action="tel">${esc(telNo)}</a></div>` : ''}
-      <p class="bus-note">${esc(b.note || '')}</p>
+      ${b.note ? `<p class="bus-note">${esc(b.note)}</p>` : ''}
       <div class="bus-actions">
         ${callBlock}
         <a class="cta small naver" href="${esc(naverBusUrl)}"${b.group !== 'call' && isAndroidDevice() ? '' : ' target="_blank" rel="noopener"'}>네이버지도 노선</a>
@@ -1414,14 +1417,60 @@
     </article>`;
   }
 
+  /* ── 버스 검색 ── */
+  function busTokens() {
+    return state.busQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function busMatch(b, tokens) {
+    if (!tokens.length) return true;
+    const hay = [b.no, b.name, b.from, b.to, b.type || '', (b.via || []).join(' ')].join(' ').toLowerCase();
+    return tokens.every((t) => hay.includes(t));
+  }
+  function busScore(b, q) {
+    if (!q) return 0;
+    const no = String(b.no).toLowerCase();
+    if (no === q) return 0;
+    if (no.startsWith(q)) return 1;
+    const ends = (String(b.from) + ' ' + String(b.to)).toLowerCase();
+    if (ends.includes(q)) return 2;
+    return 3;
+  }
+  function busGroupCount(key) {
+    const items = (DATA.bus && DATA.bus.items) || [];
+    return key === 'all' ? items.length : items.filter((b) => b.group === key).length;
+  }
+  function busResultsHtml() {
+    const bus = DATA.bus;
+    const tokens = busTokens();
+    const q = state.busQ.trim().toLowerCase();
+    const list = ((bus.items || []).filter((b) => busMatch(b, tokens)))
+      .filter((b) => state.busGroup === 'all' || b.group === state.busGroup);
+    if (!list.length) {
+      return `<div class="bus-empty"><strong>‘${esc(state.busQ.trim())}’에 맞는 노선이 없어요</strong><small>번호(예: 747)나 동네 이름(예: 오창, 문의)으로 다시 찾아보세요.</small></div>`;
+    }
+    const groups = (bus.groups || []).filter((g) => state.busGroup === 'all' || g.key === state.busGroup);
+    return groups.map((g) => {
+      const rows = list.filter((b) => b.group === g.key).sort((a, b2) => busScore(a, q) - busScore(b2, q));
+      if (!rows.length) return '';
+      return `<section class="section bus-group" style="margin-top:26px">
+          <div class="section-head"><div class="titles"><span class="eyebrow">${esc(g.emoji)}</span><h2 style="font-size:19px">${esc(g.label)} <span style="color:#7C8F9F;font-weight:750;font-size:14px">${rows.length}개 노선</span></h2><span class="sub">${esc(g.desc || '')}</span></div></div>
+          <div class="bus-grid">${rows.map(busCard).join('')}</div>
+        </section>`;
+    }).join('');
+  }
+  function refreshBusResults() {
+    const box = $('#busResults');
+    if (box) box.innerHTML = busResultsHtml();
+  }
+
   function viewBus() {
     const bus = DATA.bus;
     const favBuses = (bus.items || []).filter((b) => busFavs.has(String(b.no)));
-    const groups = (bus.groups || []).filter((g) => state.busGroup === 'all' || g.key === state.busGroup);
+    const total = (bus.items || []).length;
     return `
     <section class="section" style="margin-top:14px" aria-labelledby="busTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">CHEONGJU BUS</span><h2 id="busTitle">🚌 청주 버스정보</h2><span class="sub">급행·순환·읍면 콜버스의 첫차·막차와 실시간 조회 링크 · ☆ 누르면 맨 위에 고정돼요</span></div>
+        <div class="titles"><span class="eyebrow">CHEONGJU BUS</span><h2 id="busTitle">🚌 청주 버스정보</h2><span class="sub">청주시 시내버스 ${total}개 노선의 첫차·막차와 실시간 조회 링크 · ☆ 누르면 맨 위에 고정돼요</span></div>
       </div>
 
       <div class="bus-quick">
@@ -1431,8 +1480,15 @@
         }).join('')}
       </div>
 
-      <div class="chips" role="group" aria-label="노선 구분" style="margin-top:16px">
-        ${BUS_GROUPS.map((g) => `<button class="chip" type="button" data-action="bus-group" data-group="${g.key}" aria-pressed="${state.busGroup === g.key}"><span class="c-emoji">${g.emoji}</span>${g.label}</button>`).join('')}
+      <div class="toolbar" style="margin-top:16px">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="busQ" type="search" inputmode="search" placeholder="노선 번호·출발지·경유지 검색 (예: 747, 오창, 문의)" value="${esc(state.busQ)}" aria-label="버스 노선 검색" autocomplete="off">
+          ${state.busQ ? '<button class="clear-btn" type="button" data-action="bus-clear" aria-label="검색어 지우기">✕</button>' : ''}
+        </div>
+        <div class="chips" role="group" aria-label="노선 구분" style="margin-top:12px">
+          ${BUS_GROUPS.map((g) => `<button class="chip" type="button" data-action="bus-group" data-group="${g.key}" aria-pressed="${state.busGroup === g.key}"><span class="c-emoji">${g.emoji}</span>${g.label} <b style="font-weight:850">${busGroupCount(g.key)}</b></button>`).join('')}
+        </div>
       </div>
 
       ${favBuses.length ? `<section class="section bus-group bus-fav-group" style="margin-top:20px">
@@ -1450,14 +1506,7 @@
         <p class="bc-note">${esc(bus.callPhoneNote || '')}</p>
       </div>` : ''}
 
-      ${groups.map((g) => {
-        const items = bus.items.filter((b) => b.group === g.key);
-        if (!items.length) return '';
-        return `<section class="section bus-group" style="margin-top:26px">
-          <div class="section-head"><div class="titles"><span class="eyebrow">${esc(g.emoji)}</span><h2 style="font-size:19px">${esc(g.label)} <span style="color:#7C8F9F;font-weight:750;font-size:14px">${items.length}개 노선</span></h2><span class="sub">${esc(g.desc || '')}</span></div></div>
-          <div class="bus-grid">${items.map(busCard).join('')}</div>
-        </section>`;
-      }).join('')}
+      <div id="busResults">${busResultsHtml()}</div>
 
       <div class="bus-tips">
         <h3>🚏 타기 전에 이것만은</h3>
@@ -1739,7 +1788,8 @@
       render();
     } else if (a === 'bus-group') {
       state.busGroup = el.dataset.group;
-      render();
+      $$('[data-action="bus-group"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.group === state.busGroup)));
+      refreshBusResults();
     } else if (a === 'deal-cat') {
       state.dealCat = el.dataset.cat;
       refreshDeals();
@@ -1789,6 +1839,11 @@
     } else if (a === 'toggle-fest-ongoing') {
       state.festOngoing = !state.festOngoing;
       render();
+    } else if (a === 'bus-clear') {
+      state.busQ = '';
+      render();
+      const bq = $('#busQ');
+      if (bq) bq.focus();
     } else if (a === 'clear-q') {
       state.q = '';
       resetLimit();
@@ -1796,7 +1851,7 @@
       const q = $('#q');
       if (q) q.focus();
     } else if (a === 'reset') {
-      Object.assign(state, { q: '', region: 'all', cat: 'all', sort: 'pick', openOnly: false, favOnly: false, late: false, province: 'all' });
+      Object.assign(state, { q: '', region: 'all', cat: 'all', sort: 'pick', openOnly: false, favOnly: false, late: false, province: 'all', busQ: '', busGroup: 'all' });
       resetLimit();
       render();
     } else if (a === 'install') {
@@ -1815,6 +1870,18 @@
   });
 
   document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'busQ') {
+      state.busQ = e.target.value;
+      const holder = e.target.parentElement;
+      const clear = holder.querySelector('.clear-btn');
+      if (state.busQ && !clear) {
+        holder.insertAdjacentHTML('beforeend', '<button class="clear-btn" type="button" data-action="bus-clear" aria-label="검색어 지우기">✕</button>');
+      } else if (!state.busQ && clear) {
+        clear.remove();
+      }
+      refreshBusResults();
+      return;
+    }
     if (e.target && e.target.id === 'q') {
       state.q = e.target.value;
       const clear = $('.clear-btn');

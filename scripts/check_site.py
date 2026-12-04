@@ -11,7 +11,7 @@ PROVINCES = ("cheongju", "seoul", "gyeonggi", "incheon", "chungbuk", "chungnam",
              "gangwon", "jeonbuk", "jeonnam", "gwangju", "gyeongbuk", "daegu", "gyeongnam", "busan",
              "ulsan", "jeju")
 DEAL_CATS = ("living", "food", "baby", "appliance")
-BUS_GROUPS = ("express", "city", "outer", "call")
+BUS_GROUPS = ("express", "metro", "trunk", "branch", "circle", "call")
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
 
