@@ -5,16 +5,16 @@
  "callPhoneNote": "청주콜버스(수요응답형 DRT) 콜센터. 앱 바로DRT·티머니GO, 정류장 호출벨로도 부를 수 있습니다.",
  "quickLinks": [
   {
-   "label": "네이버에서 청주 버스 실시간 검색",
-   "sub": "노선 번호로 실시간 버스 위치·도착 확인",
-   "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC+%EB%B2%84%EC%8A%A4+%EB%85%B8%EC%84%A0",
-   "tone": "primary"
+   "label": "네이버지도에서 청주 버스 검색",
+   "sub": "노선도·정류장·실시간 도착",
+   "url": "https://m.map.naver.com/bus",
+   "tone": "naver"
   },
   {
    "label": "카카오맵에서 청주 버스 검색",
    "sub": "노선도·정류장·실시간 도착",
    "url": "https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%20%EB%B2%84%EC%8A%A4",
-   "tone": "line"
+   "tone": "kakao"
   },
   {
    "label": "네이버지도 길찾기(대중교통)",

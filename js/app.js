@@ -338,6 +338,15 @@
   function isMobileDevice() {
     return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
   }
+  function isAndroidDevice() {
+    return /Android/i.test(navigator.userAgent || '');
+  }
+  function naverBusAppHref(query, fallbackUrl) {
+    if (isAndroidDevice()) {
+      return `intent://search/bus?query=${encodeURIComponent(query)}&appname=${encodeURIComponent('https://cheongju-pick.github.io')}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
+    }
+    return fallbackUrl;
+  }
   function naviLinks(p) {
     const name = String(p.name || '').trim();
     const enc = encodeURIComponent(name);
@@ -1124,8 +1133,9 @@
     const rev = b.reverse && (b.reverse.first || b.reverse.last)
       ? `<div class="bus-rev"><span>${esc(b.reverse.from)} → ${esc(b.reverse.to)}</span><b>${esc(b.reverse.first || '—')} ~ ${esc(b.reverse.last || '—')}</b></div>` : '';
     const busQuery = b.group === 'call' ? '청주 콜버스' : `청주 ${b.no}번 버스`;
-    // 네이버 모바일 검색: 상단에 네이버 버스 공식 실시간 도착/노선 카드가 바로 열립니다.
-    const naverBusUrl = `https://m.search.naver.com/search.naver?query=${encodeURIComponent(busQuery)}`;
+    const naverQuery = b.group === 'call' ? '청주 콜버스' : `청주 ${b.no}`;
+    const naverFallback = `https://m.map.naver.com/bus/search?query=${encodeURIComponent(naverQuery)}`;
+    const naverBusUrl = naverBusAppHref(naverQuery, naverFallback);
     // 카카오맵 모바일 버스 검색: 모바일에서 앱 또는 카카오맵 모바일 노선 상세로 연결됩니다.
     const kakaoBusUrl = isMobileDevice()
       ? `https://m.map.kakao.com/actions/searchView?q=${encodeURIComponent(busQuery)}`
@@ -1154,8 +1164,8 @@
       <p class="bus-note">${esc(b.note || '')}</p>
       <div class="bus-actions">
         ${callBlock}
-        <a class="cta small${telNo ? ' line' : ''}" href="${esc(naverBusUrl)}" target="_blank" rel="noopener">네이버 실시간 노선</a>
-        <a class="cta small line" href="${esc(kakaoBusUrl)}" target="_blank" rel="noopener">카카오맵 노선</a>
+        <a class="cta small naver" href="${esc(naverBusUrl)}"${isAndroidDevice() ? '' : ' target="_blank" rel="noopener"'}>네이버지도 노선</a>
+        <a class="cta small kakao" href="${esc(kakaoBusUrl)}" target="_blank" rel="noopener">카카오맵 노선</a>
       </div>
     </article>`;
   }
@@ -1171,8 +1181,12 @@
       </div>
 
       <div class="bus-quick">
-        ${(bus.quickLinks || []).map((l, i) => `<a class="bus-quick-btn ${i === 0 ? 'primary' : 'line'}" href="${esc(l.url)}" target="_blank" rel="noopener">
-          <strong>${esc(l.label)}</strong><small>${esc(l.sub || '')}</small></a>`).join('')}
+        ${(bus.quickLinks || []).map((l, i) => {
+          const tone = l.tone || (i === 0 ? 'primary' : 'line');
+          const href = tone === 'naver' ? naverBusAppHref('청주', l.url) : l.url;
+          const tgt = tone === 'naver' && isAndroidDevice() ? '' : ' target="_blank" rel="noopener"';
+          return `<a class="bus-quick-btn ${esc(tone)}" href="${esc(href)}"${tgt}><strong>${esc(l.label)}</strong><small>${esc(l.sub || '')}</small></a>`;
+        }).join('')}
       </div>
 
       <div class="chips" role="group" aria-label="노선 구분" style="margin-top:16px">

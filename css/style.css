@@ -905,6 +905,12 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
 .bus-quick-btn small{font-size:11.5px;color:var(--muted);font-weight:600}
 .bus-quick-btn.primary{background:linear-gradient(140deg,#163A5F,#1E4B77);border-color:#163A5F;color:#FFF9EE}
 .bus-quick-btn.primary small{color:#C9DCEE}
+.bus-quick-btn.naver{background:#03C75A;border-color:#03C75A;color:#fff}
+.bus-quick-btn.naver small{color:rgba(255,255,255,.9)}
+.bus-quick-btn.kakao{background:#FEE500;border-color:#F2D800;color:#191919}
+.bus-quick-btn.kakao small{color:#4B3E00}
+.cta.naver{background:#03C75A;border-color:#03C75A;color:#fff}
+.cta.kakao{background:#FEE500;border-color:#F2D800;color:#191919}
 .bus-grid{display:grid;grid-template-columns:1fr;gap:12px}
 .bus-card{
   padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line);
