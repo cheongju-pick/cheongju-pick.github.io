@@ -869,7 +869,7 @@
       const low = isEv
         ? (evc.fast ? evc.fast.toLocaleString('ko-KR') + '<small>기</small>' : '—')
         : (lo ? lo.price.toLocaleString('ko-KR') + '<small>원</small>' : '—');
-      const cnt = isEv ? (evc.total || 0) : ((c.byProduct || {})[p.key] || 0);
+      const cnt = isEv ? (evc.total || 0).toLocaleString('ko-KR') : ((c.byProduct || {})[p.key] || 0);
       return `<button class="gas-seg-btn${isEv ? ' ev' : ''}" type="button" data-action="gas-prod" data-prod="${p.key}" aria-pressed="${state.gasProduct === p.key}">
           <span class="gs-top"><span class="gs-emoji" aria-hidden="true">${p.emoji}</span><span class="gs-label">${p.label}</span></span>
           <span class="gs-low">${low}</span>
@@ -944,7 +944,7 @@
       <div class="gas-head">
         <span class="eyebrow">EV · 카카오맵·환경공단</span>
         <h1 id="gasTitle">⚡ 청주 전기차 충전소</h1>
-        <p class="gas-sub">${esc(e.updatedLabel || '')} 기준 · 충전소 <b>${c.total || 0}</b>곳 · 충전기 <b>${c.chargers || 0}</b>기(급속 ${c.fast || 0} · 완속 ${c.slow || 0}) · 급속 많은 순</p>
+        <p class="gas-sub">${esc(e.updatedLabel || '')} 기준 · 충전소 <b>${(c.total || 0).toLocaleString('ko-KR')}</b>곳 · 충전기 <b>${(c.chargers || 0).toLocaleString('ko-KR')}</b>기(급속 ${(c.fast || 0).toLocaleString('ko-KR')} · 완속 ${(c.slow || 0).toLocaleString('ko-KR')}) · 급속 많은 순</p>
       </div>
 
       <div class="gas-seg" role="group" aria-label="충전 종류 선택">${gasSegHtml()}</div>
@@ -961,7 +961,7 @@
       </div>
 
       <div class="result-line" id="gasLine">
-        <span><b>${list.length}</b>곳 · 급속 많은 순${state.gasRadius ? ` · 내 주변 ${state.gasRadius}km` : ''}${state.gasGu !== 'all' ? ' · ' + ((e.gus || []).find((r) => r.key === state.gasGu) || {}).label : ''}</span>
+        <span><b>${list.length.toLocaleString('ko-KR')}</b>곳 · 급속 많은 순${state.gasRadius ? ` · 내 주변 ${state.gasRadius}km` : ''}${state.gasGu !== 'all' ? ' · ' + ((e.gus || []).find((r) => r.key === state.gasGu) || {}).label : ''}</span>
         <span>${esc(e.updatedLabel || '')} 확인</span>
       </div>
 
