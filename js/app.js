@@ -492,7 +492,7 @@
   function ratingsInline(p) {
     const items = ratingItems(p);
     if (!items.length) return '';
-    const body = items.map((it) => `<span class="rt rt-${it.k}" title="${it.label} 별점 ${it.v}${it.c ? ' · 후기 ' + cntText(it.c) + '건' : ''}">${RATING_EMBLEM[it.k]}<b>${it.v}</b>${it.k === 'kakao' && it.c ? `<i>(${cntText(it.c)})</i>` : ''}</span>`).join('<span class="rt-sep" aria-hidden="true">·</span>');
+    const body = items.map((it) => `<span class="rt rt-${it.k}" title="${it.label} 별점 ${it.v}${it.c ? ' · 후기 ' + cntText(it.c) + '건' : ''}">${RATING_EMBLEM[it.k]}<b>${it.v}</b>${it.c ? `<i>(${cntText(it.c)})</i>` : ''}</span>`).join('<span class="rt-sep" aria-hidden="true">·</span>');
     return `<span class="ratings">${body}</span>`;
   }
   function ratingsSheet(p) {
