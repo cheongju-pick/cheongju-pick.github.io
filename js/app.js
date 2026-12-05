@@ -1961,7 +1961,7 @@
     } else if (a === 'close-modal') {
       closeModal();
     } else if (a === 'copy-url') {
-      const url = 'https://cheongju-pick.github.io/';
+      const url = 'https://cheongju-pick.github.io/?v=2';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => {
           toast('청주픽 주소를 복사했어요! 브라우저에 붙여넣어 주세요.');
