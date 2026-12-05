@@ -678,6 +678,17 @@ button.live-stat:hover{transform:translateY(-2px)}
   background:var(--terra);color:#fff;font-size:10.5px;font-weight:900;line-height:1;
 }
 .install-inapp b{color:#B34A1E;font-weight:800}
+.install-copy{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 10px;
+  border-radius:12px;background:#F4F6F9;border:1px solid var(--line);
+}
+.install-copy .ic-url{
+  font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.install-copy .ic-btn{
+  flex:0 0 auto;padding:6px 10px;border-radius:9px;background:var(--navy,#163A5F);color:#fff;
+  font-size:11.5px;font-weight:750;white-space:nowrap;
+}
 .install-steps{display:grid;gap:7px;margin:13px 0 16px}
 .install-step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
 .install-step .os{font-size:10.5px;font-weight:850;color:var(--terra);letter-spacing:.05em}

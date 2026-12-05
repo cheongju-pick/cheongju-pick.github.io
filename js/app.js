@@ -1960,6 +1960,33 @@
       closeSheet();
     } else if (a === 'close-modal') {
       closeModal();
+    } else if (a === 'copy-url') {
+      const url = 'https://cheongju-pick.github.io/';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          toast('청주픽 주소를 복사했어요! 브라우저에 붙여넣어 주세요.');
+        }).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          toast('청주픽 주소를 복사했어요! 브라우저에 붙여넣어 주세요.');
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        toast('청주픽 주소를 복사했어요! 브라우저에 붙여넣어 주세요.');
+      }
     } else if (a === 'more') {
       e.preventDefault();
       morePlaces();
