@@ -23,8 +23,9 @@ from datetime import datetime, timedelta, timezone
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "data", "ev.json")
-CACHE = os.path.join(BASE, ".tmpserve", "ev-cache")
 KST = timezone(timedelta(hours=9))
+# 캐시는 날짜별로 따로 둔다 — 다음 날 다시 돌리면 그날 자료를 새로 받는다.
+CACHE = os.path.join(BASE, ".tmpserve", "ev-cache", datetime.now(KST).strftime("%Y-%m-%d"))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
