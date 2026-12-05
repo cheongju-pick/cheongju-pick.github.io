@@ -120,7 +120,8 @@
     { key: 'gasoline', label: '휘발유', emoji: '⛽', short: '휘발유' },
     { key: 'diesel', label: '경유', emoji: '🚚', short: '경유' },
     { key: 'premium', label: '고급휘발유', emoji: '💎', short: '고급' },
-    { key: 'lpg', label: 'LPG', emoji: '🟠', short: 'LPG' }
+    { key: 'lpg', label: 'LPG', emoji: '🟠', short: 'LPG' },
+    { key: 'ev', label: '전기차', emoji: '⚡', short: '전기차', ev: true }
   ];
   const GAS_PRODUCT = Object.fromEntries(GAS_PRODUCTS.map((p) => [p.key, p]));
   const MED_DEPTS = [
@@ -272,7 +273,7 @@
   }
 
   /* ── data load ── */
-  const FILES = ['places', 'outing', 'deals', 'news', 'meta', 'bus', 'festivals', 'gas', 'benefits'];
+  const FILES = ['places', 'outing', 'deals', 'news', 'meta', 'bus', 'festivals', 'gas', 'ev', 'benefits'];
   async function load() {
     const out = {};
     await Promise.all(FILES.map(async (k) => {
@@ -858,7 +859,133 @@
       </div>
     </article>`;
   }
+  function gasSegHtml() {
+    const g = DATA.gas || {};
+    const c = g.counts || {};
+    const evc = (DATA.ev && DATA.ev.counts) || {};
+    return GAS_PRODUCTS.map((p) => {
+      const isEv = p.key === 'ev';
+      const lo = (g.lowest || {})[p.key];
+      const low = isEv
+        ? (evc.fast ? evc.fast.toLocaleString('ko-KR') + '<small>기</small>' : '—')
+        : (lo ? lo.price.toLocaleString('ko-KR') + '<small>원</small>' : '—');
+      const cnt = isEv ? (evc.total || 0) : ((c.byProduct || {})[p.key] || 0);
+      return `<button class="gas-seg-btn${isEv ? ' ev' : ''}" type="button" data-action="gas-prod" data-prod="${p.key}" aria-pressed="${state.gasProduct === p.key}">
+          <span class="gs-top"><span class="gs-emoji" aria-hidden="true">${p.emoji}</span><span class="gs-label">${p.label}</span></span>
+          <span class="gs-low">${low}</span>
+          <span class="gs-cnt">${cnt}곳</span>
+        </button>`;
+    }).join('');
+  }
+
+  function evTypeLabel(code) {
+    const t = ((DATA.ev && DATA.ev.types) || []).find((x) => x.code === code);
+    return t ? t.label : '기타';
+  }
+
+  function evCard(x, rank) {
+    const map = gasMap(x);
+    const medal = rank === 1 ? 'r1' : rank === 2 ? 'r2' : rank === 3 ? 'r3' : '';
+    const cleanAddr = String(x.addr || '')
+      .replace(/^충청북도\s*/, '').replace(/^충북\s*/, '').replace(/^청주시\s*/, '')
+      .replace(new RegExp('^' + (x.gu || '\u0000') + '\\s*'), '');
+    const dist = gasDistText(x.dist);
+    const chips = Object.keys(x.types || {}).sort()
+      .map((code) => `<span class="ev-type${(DATA.ev.types || []).find((t) => t.code === code && t.speed === 'fast') ? ' fast' : ''}">${esc(evTypeLabel(code))} <b>${x.types[code]}</b></span>`)
+      .join('');
+    return `<article class="gas-card ev-card ${medal}">
+      <div class="gas-rank ${medal}" aria-label="${rank}위"><b>${rank}</b><small>위</small></div>
+      <div class="gas-main">
+        <div class="gas-top">
+          <h3 class="gas-name">${esc(x.name)}</h3>
+          <span class="ev-badge">⚡ 전기차</span>
+        </div>
+        <div class="gas-price-row">
+          <p class="ev-counts">
+            ${x.fast ? `<span class="ev-f"><b>${x.fast}</b>급속</span>` : '<span class="ev-none">급속 없음</span>'}
+            ${x.slow ? `<span class="ev-s"><b>${x.slow}</b>완속</span>` : ''}
+            ${x.other ? `<span class="ev-o"><b>${x.other}</b>기타</span>` : ''}
+          </p>
+          <p class="gas-meta">${dist ? `<span class="gas-dist">📍 ${esc(dist)}</span>` : ''}<span class="gas-date">충전기 ${x.n}기</span></p>
+        </div>
+        <div class="ev-types">${chips}</div>
+        <p class="gas-addr"><span class="ga-gu">${esc(x.gu || '청주')}</span>${esc(cleanAddr)}</p>
+        <div class="gas-actions">
+          <a class="gas-map naver" href="${esc(map.naver)}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>네이버지도
+          </a>
+          <a class="gas-map kakao" href="${esc(map.kakao)}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>카카오맵
+          </a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function viewGasEv() {
+    const e = DATA.ev;
+    if (!e || !e.items || !e.items.length) {
+      return `<div class="empty" style="margin-top:24px"><div class="e-emoji">⚡</div>
+        <h3>전기차 충전소 정보를 불러오지 못했어요</h3><p>잠시 후 다시 열어 볼게요.</p></div>`;
+    }
+    const c = e.counts || {};
+    const ge = state.geo;
+    const base = e.items.map((x) => Object.assign({}, x, {
+      dist: ge && x.lat != null && x.lng != null ? haversine(ge, { lat: x.lat, lng: x.lng }) : null
+    }));
+    const inRad = state.gasRadius ? base.filter((x) => x.dist != null && x.dist <= state.gasRadius) : base;
+    const list = (state.gasGu === 'all' ? inRad.slice() : inRad.filter((x) => x.guKey === state.gasGu))
+      .sort((a, b) => (b.fast - a.fast) || (b.n - a.n) || a.name.localeCompare(b.name, 'ko'));
+    const shown = list.slice(0, state.gasLimit);
+    const guCount = (k) => (k === 'all' ? inRad.length : inRad.filter((x) => x.guKey === k).length);
+    const radCount = (r) => (!r ? base.length : base.filter((x) => x.dist != null && x.dist <= r).length);
+    return `
+    <section class="section gas-view" aria-labelledby="gasTitle">
+      <div class="gas-head">
+        <span class="eyebrow">EV · 카카오맵·환경공단</span>
+        <h1 id="gasTitle">⚡ 청주 전기차 충전소</h1>
+        <p class="gas-sub">${esc(e.updatedLabel || '')} 기준 · 충전소 <b>${c.total || 0}</b>곳 · 충전기 <b>${c.chargers || 0}</b>기(급속 ${c.fast || 0} · 완속 ${c.slow || 0}) · 급속 많은 순</p>
+      </div>
+
+      <div class="gas-seg" role="group" aria-label="충전 종류 선택">${gasSegHtml()}</div>
+
+      <div class="chips gas-rad" role="group" aria-label="내 주변 거리">
+        <span class="gas-rad-label">📍 내 주변</span>
+        ${[0, 2, 5, 10].map((r) => `<button class="chip radar" type="button" data-action="gas-rad" data-rad="${r}" aria-pressed="${state.gasRadius === r}">${r === 0 ? '전체' : ` ${r}km`}<b>${r === 0 ? base.length : (state.geo ? radCount(r) : '')}</b></button>`).join('')}
+        <span class="gas-rad-note">${state.gasRadius ? (state.geo ? '내 위치 기준' : '위치 확인 중') : ''}</span>
+      </div>
+
+      <div class="chips gas-gu" role="group" aria-label="구별 필터">
+        <button class="chip" type="button" data-action="gas-gu" data-gu="all" aria-pressed="${state.gasGu === 'all'}">전체 <b>${guCount('all')}</b></button>
+        ${(e.gus || []).map((r) => `<button class="chip" type="button" data-action="gas-gu" data-gu="${r.key}" aria-pressed="${state.gasGu === r.key}">${r.label} <b>${guCount(r.key)}</b></button>`).join('')}
+      </div>
+
+      <div class="result-line" id="gasLine">
+        <span><b>${list.length}</b>곳 · 급속 많은 순${state.gasRadius ? ` · 내 주변 ${state.gasRadius}km` : ''}${state.gasGu !== 'all' ? ' · ' + ((e.gus || []).find((r) => r.key === state.gasGu) || {}).label : ''}</span>
+        <span>${esc(e.updatedLabel || '')} 확인</span>
+      </div>
+
+      <div class="gas-list">
+        ${shown.map((x, i) => evCard(x, i + 1)).join('') || `<p class="result-line">${state.gasRadius ? `내 주변 ${state.gasRadius}km 안에 충전소가 없어요. 반경을 넓혀 보세요.` : '조건에 맞는 충전소가 없어요. 다른 구를 골라 보세요.'}</p>`}
+      </div>
+      ${list.length > state.gasLimit ? `<div class="more-wrap"><button class="cta line" type="button" data-action="gas-more">더 보기 (${list.length - state.gasLimit}곳 남음)</button></div>` : ''}
+
+      <div class="gas-tip">
+        <h3>⚡ 확인해 두세요</h3>
+        <ul>
+          <li>충전소·충전기 정보는 <b>카카오맵에 등록된 환경부·한국환경공단 자료</b>를 ${esc(e.updatedLabel || '')}에 받은 값입니다.</li>
+          <li>급속·완속은 충전기 타입 기준입니다. AC완속은 완속, DC콤보·DC차데모·NACS는 급속으로 나눴습니다.</li>
+          <li>요금·실시간 빈자리·회원 전용 여부는 이 자료에 없어 표시하지 않았습니다. 방문 전 카카오맵이나 <b>무공해차 통합누리집(ev.or.kr)</b>에서 확인하세요.</li>
+          <li>아파트·회사 충전기는 입주민·직원 전용일 수 있으니, 급한 충전은 급속 충전소를 먼저 보세요.</li>
+          <li>거리 필터(2·5·10km)는 휴대폰 위치를 한 번 허용하면 내 주변 충전소만 골라 보여줍니다.</li>
+        </ul>
+        <p class="gas-src">${esc(e.source || '')} · 카카오맵(map.kakao.com)</p>
+      </div>
+    </section>`;
+  }
+
   function viewGas() {
+    if (state.gasProduct === 'ev') return viewGasEv();
     const g = DATA.gas;
     if (!g || !g.items || !g.items.length) {
       return `<div class="empty" style="margin-top:24px"><div class="e-emoji">⛽</div>
@@ -883,16 +1010,7 @@
         <p class="gas-sub">${esc(g.updatedLabel || '')} 기준 · 주유소 <b>${c.station || 0}</b>곳 · LPG 충전소 <b>${c.lpg || 0}</b>곳 · 가격 낮은 순</p>
       </div>
 
-      <div class="gas-seg" role="group" aria-label="유종 선택">
-        ${GAS_PRODUCTS.map((p) => {
-          const lo = (g.lowest || {})[p.key];
-          return `<button class="gas-seg-btn" type="button" data-action="gas-prod" data-prod="${p.key}" aria-pressed="${state.gasProduct === p.key}">
-          <span class="gs-top"><span class="gs-emoji" aria-hidden="true">${p.emoji}</span><span class="gs-label">${p.label}</span></span>
-          <span class="gs-low">${lo ? lo.price.toLocaleString('ko-KR') + '<small>원</small>' : '—'}</span>
-          <span class="gs-cnt">${((c.byProduct || {})[p.key] || 0)}곳</span>
-        </button>`;
-        }).join('')}
-      </div>
+      <div class="gas-seg" role="group" aria-label="유종 선택">${gasSegHtml()}</div>
 
       <div class="chips gas-rad" role="group" aria-label="내 주변 거리">
         <span class="gas-rad-label">📍 내 주변</span>
@@ -1063,11 +1181,11 @@
 
     <section class="section" aria-labelledby="gasHomeTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">GAS · 오피넷</span><h2 id="gasHomeTitle">⛽ 오늘의 청주 최저가</h2><span class="sub">${esc((DATA.gas && DATA.gas.updatedLabel) || '')} 공시 · 휘발유·경유·고급휘발유·LPG</span></div>
-        <a class="more" href="#/gas">전체 ${(DATA.gas && DATA.gas.counts && DATA.gas.counts.total) || 0}곳 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <div class="titles"><span class="eyebrow">GAS · EV</span><h2 id="gasHomeTitle">⛽ 오늘의 청주 최저가 + ⚡ 충전소</h2><span class="sub">${esc((DATA.gas && DATA.gas.updatedLabel) || '')} 공시 · 휘발유·경유·고급휘발유·LPG · 전기차 충전소 ${((DATA.ev && DATA.ev.counts && DATA.ev.counts.total) || 0).toLocaleString('ko-KR')}곳</span></div>
+        <a class="more" href="#/gas">주유소 ${(DATA.gas && DATA.gas.counts && DATA.gas.counts.total) || 0} · 충전소 ${((DATA.ev && DATA.ev.counts && DATA.ev.counts.total) || 0).toLocaleString('ko-KR')} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       </div>
       <div class="gas-home-grid">
-        ${GAS_PRODUCTS.map((p) => {
+        ${GAS_PRODUCTS.filter((p) => p.key !== 'ev').map((p) => {
           const lo = DATA.gas && DATA.gas.lowest && DATA.gas.lowest[p.key];
           return `<a class="gas-home-tile" href="#/gas?prod=${p.key}">
             <span class="ght-label">${p.emoji} ${p.label}</span>
@@ -1075,6 +1193,14 @@
             <span class="ght-name">${esc(lo ? lo.name : '가격 정보 없음')}</span>
           </a>`;
         }).join('')}
+        ${(() => {
+          const evc = (DATA.ev && DATA.ev.counts) || {};
+          return `<a class="gas-home-tile ev" href="#/gas?prod=ev">
+            <span class="ght-label">⚡ 전기차 충전소</span>
+            <span class="ght-price">${(evc.total || 0).toLocaleString('ko-KR')}<small>곳</small></span>
+            <span class="ght-name">급속 ${(evc.fast || 0).toLocaleString('ko-KR')}기 · 완속 ${(evc.slow || 0).toLocaleString('ko-KR')}기</span>
+          </a>`;
+        })()}
       </div>
     </section>
 

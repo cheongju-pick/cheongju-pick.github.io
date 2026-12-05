@@ -221,6 +221,53 @@ else:
     if gas.get("counts", {}).get("total") != len(gas.get("items", [])):
         errors.append("gas.counts.total 과 items 수가 다름")
 
+# ── 전기차 충전소 (카카오맵·환경공단) ──────────
+ev_path = os.path.join(BASE, "data", "ev.json")
+if not os.path.exists(ev_path):
+    errors.append("data/ev.json 없음 (scripts/fetch_ev.py 실행)")
+else:
+    ev = load("ev")
+    for key in ("updated", "updatedLabel", "source", "gus", "types", "counts", "items"):
+        if not ev.get(key):
+            errors.append(f"ev.{key} 없음")
+    ev_gu_keys = {g["key"] for g in ev.get("gus", [])}
+    if ev_gu_keys != {"sangdang", "seowon", "heungdeok", "cheongwon"}:
+        errors.append(f"ev.gus 구 키 오류: {sorted(ev_gu_keys)}")
+    type_codes = {t["code"] for t in ev.get("types", [])}
+    eids = set()
+    for e in ev.get("items", []):
+        name = e.get("name", "?")
+        for k in ("id", "name", "addr", "gu", "guKey", "lat", "lng"):
+            if not e.get(k):
+                errors.append(f"충전소 {name}: {k} 없음")
+        if e.get("id") in eids:
+            errors.append(f"충전소 id 중복: {e.get('id')}")
+        eids.add(e.get("id"))
+        if e.get("guKey") not in ev_gu_keys:
+            errors.append(f"충전소 {name}: guKey {e.get('guKey')} 오류")
+        lat, lng = e.get("lat"), e.get("lng")
+        if not (lat and lng):
+            errors.append(f"충전소 {name}: 좌표 없음")
+        elif not (36.0 <= lat <= 37.1 and 127.1 <= lng <= 127.9):
+            errors.append(f"충전소 {name}: 좌표가 청주 밖({lat}, {lng})")
+        if not isinstance(e.get("n"), int) or e.get("n", 0) < 1:
+            errors.append(f"충전소 {name}: 충전기 수 오류 {e.get('n')}")
+        types = e.get("types") or {}
+        if not types:
+            errors.append(f"충전소 {name}: 충전기 타입 없음")
+        if sum(types.values()) != e.get("n"):
+            errors.append(f"충전소 {name}: 타입 합계와 n 이 다름")
+        for code in types:
+            if code not in type_codes:
+                warnings.append(f"충전소 {name}: ev.types 에 없는 코드 {code}")
+    cnt = ev.get("counts", {})
+    if cnt.get("total") != len(ev.get("items", [])):
+        errors.append("ev.counts.total 과 items 수가 다름")
+    if sum((cnt.get("byGu") or {}).values()) != cnt.get("total"):
+        errors.append("ev.counts.byGu 합계와 total 이 다름")
+    if len(ev.get("items", [])) < 300:
+        errors.append(f"충전소가 {len(ev.get('items', []))}곳 (최소 300곳 필요)")
+
 # ── 버스 ──────────────────────────────────────
 for key in ("updated", "quickLinks", "groups", "items"):
     if not bus.get(key):
@@ -323,6 +370,9 @@ if os.path.exists(appjs_path):
     for frag in ("viewBenefits", "benefitCard(", "benefit-cat", "BENEFIT_CATS", 'href="#/benefits"'):
         if frag not in appjs:
             errors.append(f"js/app.js: 할인·이벤트 코드 없음 ({frag})")
+    for frag in ("viewGasEv", "evCard(", "gasSegHtml", "DATA.ev", "prod=ev"):
+        if frag not in appjs:
+            errors.append(f"js/app.js: 전기차 충전소 코드 없음 ({frag})")
 
 css_path = os.path.join(BASE, "css", "style.css")
 if os.path.exists(css_path):
@@ -340,6 +390,9 @@ if os.path.exists(css_path):
     for frag in (".benefit-grid", ".benefit-card", ".bcat-pill", ".bcard-meta", ".bcard-link"):
         if frag not in css:
             errors.append(f"css/style.css: 할인·이벤트 스타일 없음 ({frag})")
+    for frag in (".ev-badge", ".ev-counts", ".ev-type", ".gas-home-tile.ev"):
+        if frag not in css:
+            errors.append(f"css/style.css: 전기차 충전소 스타일 없음 ({frag})")
 
 # ── 전국 축제 ─────────────────────────────
 fest = load("festivals")
@@ -411,7 +464,7 @@ for b in benefits["items"]:
 for f in ("index.html", "css/style.css", "js/app.js", "manifest.json", "assets/hero.jpg",
           "assets/og.jpg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-180.png",
           "data/places.json", "data/outing.json", "data/deals.json", "data/news.json",
-          "data/meta.json", "data/bus.json", "data/festivals.json", "data/benefits.json"):
+          "data/meta.json", "data/bus.json", "data/festivals.json", "data/benefits.json", "data/ev.json"):
     if not os.path.exists(os.path.join(BASE, f)):
         errors.append(f"필수 파일 없음: {f}")
 

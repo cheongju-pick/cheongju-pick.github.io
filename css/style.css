@@ -1166,7 +1166,7 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
 .gas-sub b{color:var(--ink);font-weight:850}
 
 /* 유종 선택 세그먼트 (최저가를 같이 보여준다) */
-.gas-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:15px;padding:5px;border-radius:18px;background:#EDF2F8;max-width:760px}
+.gas-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:15px;padding:5px;border-radius:18px;background:#EDF2F8;max-width:860px}
 .gas-seg-btn{
   display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
   padding:10px 3px 9px;border-radius:14px;color:#4A5A6B;font-weight:800;
@@ -1250,6 +1250,26 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
 .gas-tip li{font-size:12px;color:var(--ink-soft);line-height:1.55}
 .gas-src{margin-top:10px;font-size:10.5px;color:#8090A0;line-height:1.5}
 
+/* ⚡ 전기차 충전소 */
+.gas-seg-btn.ev .gs-low{color:#0E7A5F}
+.gas-seg-btn.ev[aria-pressed="true"] .gs-low{color:#0E7A5F}
+.ev-badge{flex:0 0 auto;padding:2px 7px;border-radius:7px;background:#E4F7EF;color:#0E7A5F;font-size:9.5px;font-weight:850;white-space:nowrap}
+.ev-counts{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.ev-counts span{display:inline-flex;align-items:baseline;gap:2px;font-size:11px;font-weight:800;color:#6B7B8C;font-variant-numeric:tabular-nums}
+.ev-counts b{font-size:24px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.ev-counts .ev-f b{color:#0E7A5F}
+.ev-counts .ev-f{color:#0E7A5F}
+.ev-counts .ev-s b{color:#184E7A}
+.ev-counts .ev-o b{color:#8A6A2B}
+.ev-counts .ev-none{font-size:11px;font-weight:750;color:#98A4B0}
+.ev-types{display:flex;flex-wrap:wrap;gap:4px}
+.ev-type{display:inline-flex;align-items:baseline;gap:2px;padding:2px 7px;border-radius:7px;background:#F1F4F8;color:#5A6B7D;font-size:10px;font-weight:750;white-space:nowrap}
+.ev-type b{font-weight:900;color:#3A4B5D}
+.ev-type.fast{background:#E4F7EF;color:#0E7A5F}
+.ev-type.fast b{color:#0E7A5F}
+.gas-home-tile.ev{background:linear-gradient(180deg,#F1FBF6 0%,#fff 70%);border-color:#C9EBDC}
+.gas-home-tile.ev .ght-price{color:#0E7A5F}
+
 /* 홈 오늘의 최저가 */
 .gas-home-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
 .gas-home-tile{
@@ -1265,7 +1285,7 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
 
 @media (min-width:640px){
   .gas-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .gas-home-grid{grid-template-columns:repeat(4,1fr)}
+  .gas-home-grid{grid-template-columns:repeat(5,1fr)}
   .gas-head h1{font-size:29px}
 }
 @media (max-width:420px){
