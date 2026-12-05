@@ -268,6 +268,56 @@ else:
     if len(ev.get("items", [])) < 300:
         errors.append(f"충전소가 {len(ev.get('items', []))}곳 (최소 300곳 필요)")
 
+# ── 수소충전소 (한국석유관리원 수소유통정보시스템) ──
+h2_path = os.path.join(BASE, "data", "h2.json")
+if not os.path.exists(h2_path):
+    errors.append("data/h2.json 없음 (scripts/fetch_h2.py 실행)")
+else:
+    h2 = load("h2")
+    for key in ("updated", "updatedLabel", "source", "gus", "counts", "lowest", "items"):
+        if not h2.get(key):
+            errors.append(f"h2.{key} 없음")
+    h2_gu_keys = {g["key"] for g in h2.get("gus", [])}
+    if h2_gu_keys != {"sangdang", "seowon", "heungdeok", "cheongwon"}:
+        errors.append(f"h2.gus 구 키 오류: {sorted(h2_gu_keys)}")
+    hids = set()
+    for s in h2.get("items", []):
+        name = s.get("name", "?")
+        for k in ("id", "name", "addr", "gu", "guKey", "lat", "lng"):
+            if not s.get(k):
+                errors.append(f"수소충전소 {name}: {k} 없음")
+        if s.get("id") in hids:
+            errors.append(f"수소충전소 id 중복: {s.get('id')}")
+        hids.add(s.get("id"))
+        if s.get("guKey") not in h2_gu_keys:
+            errors.append(f"수소충전소 {name}: guKey {s.get('guKey')} 오류")
+        lat, lng = s.get("lat"), s.get("lng")
+        if isinstance(lat, (int, float)) and isinstance(lng, (int, float)):
+            if not (36.0 <= lat <= 37.1 and 127.1 <= lng <= 127.9):
+                errors.append(f"수소충전소 {name}: 좌표가 청주 밖({lat}, {lng})")
+        price = s.get("price")
+        if price is None:
+            warnings.append(f"수소충전소 {name}: 판매가 없음")
+        elif not isinstance(price, int) or not (1000 <= price <= 20000):
+            errors.append(f"수소충전소 {name}: 판매가 이상 {price}")
+        if not s.get("hoursText"):
+            warnings.append(f"수소충전소 {name}: 운영시간 없음")
+        if not s.get("type"):
+            errors.append(f"수소충전소 {name}: 유형(단독/복합) 없음")
+    cnt = h2.get("counts", {})
+    if cnt.get("total") != len(h2.get("items", [])):
+        errors.append("h2.counts.total 과 items 수가 다름")
+    if sum((cnt.get("byGu") or {}).values()) != cnt.get("total"):
+        errors.append("h2.counts.byGu 합계와 total 이 다름")
+    priced = [s["price"] for s in h2.get("items", []) if s.get("price")]
+    lo = h2.get("lowest") or {}
+    if priced and lo.get("price") != min(priced):
+        errors.append("h2.lowest.price 가 실제 최저가와 다름")
+    if len(h2.get("items", [])) < 5:
+        errors.append(f"수소충전소가 {len(h2.get('items', []))}곳 (최소 5곳 필요)")
+    elif len(h2.get("items", [])) < 8:
+        warnings.append(f"수소충전소가 {len(h2.get('items', []))}곳 (2026-12 기준 8곳)")
+
 # ── 버스 ──────────────────────────────────────
 for key in ("updated", "quickLinks", "groups", "items"):
     if not bus.get(key):
@@ -373,6 +423,9 @@ if os.path.exists(appjs_path):
     for frag in ("viewGasEv", "evCard(", "gasSegHtml", "DATA.ev", "prod=ev"):
         if frag not in appjs:
             errors.append(f"js/app.js: 전기차 충전소 코드 없음 ({frag})")
+    for frag in ("viewGasH2", "h2Card(", "DATA.h2", "prod=h2", "수소 가격 낮은 순"):
+        if frag not in appjs:
+            errors.append(f"js/app.js: 수소충전소 코드 없음 ({frag})")
 
 css_path = os.path.join(BASE, "css", "style.css")
 if os.path.exists(css_path):
@@ -393,6 +446,12 @@ if os.path.exists(css_path):
     for frag in (".ev-badge", ".ev-counts", ".ev-type", ".gas-home-tile.ev"):
         if frag not in css:
             errors.append(f"css/style.css: 전기차 충전소 스타일 없음 ({frag})")
+    for frag in (".h2-badge", ".h2-facts", ".h2-fact", ".h2-note", ".gas-home-tile.h2",
+                 "grid-template-columns:repeat(6,1fr)"):
+        if frag not in css:
+            errors.append(f"css/style.css: 수소충전소 스타일 없음 ({frag})")
+    if "repeat(3,1fr)" not in css:
+        errors.append("css/style.css: 모바일 연료 버튼 3열 배치 없음")
 
 # ── 전국 축제 ─────────────────────────────
 fest = load("festivals")
@@ -464,7 +523,7 @@ for b in benefits["items"]:
 for f in ("index.html", "css/style.css", "js/app.js", "manifest.json", "assets/hero.jpg",
           "assets/og.jpg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-180.png",
           "data/places.json", "data/outing.json", "data/deals.json", "data/news.json",
-          "data/meta.json", "data/bus.json", "data/festivals.json", "data/benefits.json", "data/ev.json"):
+          "data/meta.json", "data/bus.json", "data/festivals.json", "data/benefits.json", "data/ev.json", "data/h2.json"):
     if not os.path.exists(os.path.join(BASE, f)):
         errors.append(f"필수 파일 없음: {f}")
 

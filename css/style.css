@@ -1177,7 +1177,7 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
 .gas-sub b{color:var(--ink);font-weight:850}
 
 /* 유종 선택 세그먼트 (최저가를 같이 보여준다) */
-.gas-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:15px;padding:5px;border-radius:18px;background:#EDF2F8;max-width:860px}
+.gas-seg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:15px;padding:5px;border-radius:18px;background:#EDF2F8;max-width:860px}
 .gas-seg-btn{
   display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
   padding:10px 3px 9px;border-radius:14px;color:#4A5A6B;font-weight:800;
@@ -1264,6 +1264,23 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
 /* ⚡ 전기차 충전소 */
 .gas-seg-btn.ev .gs-low{color:#0E7A5F}
 .gas-seg-btn.ev[aria-pressed="true"] .gs-low{color:#0E7A5F}
+
+/* 💧 수소충전소 */
+.gas-seg-btn.h2 .gs-low{color:#1B6CB5}
+.gas-seg-btn.h2[aria-pressed="true"] .gs-low{color:#1B6CB5}
+.h2-badge{flex:0 0 auto;padding:2px 7px;border-radius:7px;background:#E4F0FB;color:#1B6CB5;font-size:9.5px;font-weight:850;white-space:nowrap}
+.h2-badge.combined{background:#EFF2F5;color:#54657A}
+.h2-facts{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.h2-fact{display:inline-flex;align-items:center;gap:3px;flex:0 1 auto;min-width:0;padding:3px 7px;border-radius:7px;background:#F1F6FC;color:#3F5872;font-size:10.5px;font-weight:750;line-height:1.35}
+.h2-fact.tel{background:#EAF3FF;color:#1B6CB5;white-space:nowrap;text-decoration:none}
+.h2-fact.brk{background:#FDF3D7;color:#8A6410;white-space:nowrap}
+.h2-status{padding:2px 6px;border-radius:6px;background:#FDECEC;color:#B3261E;font-size:9.5px;font-weight:850;white-space:nowrap}
+.h2-note{margin:0;font-size:11px;color:#6B7B8C;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.h2-road{color:#8A96A3;font-size:10.5px;font-weight:650}
+.gas-price.h2-noprice b{font-size:15px;color:#98A4B0}
+.gas-price.h2-noprice span{font-size:10.5px}
+.gas-home-tile.h2{background:linear-gradient(180deg,#F1F7FE 0%,#fff 70%);border-color:#C7DEF6}
+.gas-home-tile.h2 .ght-price{color:#1B6CB5}
 .ev-badge{flex:0 0 auto;padding:2px 7px;border-radius:7px;background:#E4F7EF;color:#0E7A5F;font-size:9.5px;font-weight:850;white-space:nowrap}
 .ev-counts{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .ev-counts span{display:inline-flex;align-items:baseline;gap:2px;font-size:11px;font-weight:800;color:#6B7B8C;font-variant-numeric:tabular-nums}
@@ -1296,8 +1313,11 @@ button.fest-sum-item:hover{transform:translateY(-1px)}
 
 @media (min-width:640px){
   .gas-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .gas-home-grid{grid-template-columns:repeat(5,1fr)}
+  .gas-home-grid{grid-template-columns:repeat(3,1fr)}
   .gas-head h1{font-size:29px}
+}
+@media (max-width:640px){
+  .gas-seg{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:420px){
   .gas-seg{gap:4px}
