@@ -85,13 +85,19 @@ def load_targets(retry_errors=False):
     return out
 
 
-HOSTS = ("pcmap.place.naver.com", "m.place.naver.com")
+HOSTS = ["pcmap.place.naver.com", "m.place.naver.com"]
+
+
+def host_order():
+    """마지막으로 성공한 호스트를 먼저 시도한다(429 차단 회피)."""
+    return list(HOSTS)
 
 
 def fetch_places(p):
     q = urllib.parse.quote(p["name"])
+    order = host_order()
     for attempt in range(3):
-        host = HOSTS[attempt % len(HOSTS)]
+        host = order[attempt % len(order)]
         url = (f"https://{host}/place/list?query={q}"
                f"&x={p['lng']}&y={p['lat']}")
         try:
@@ -107,6 +113,9 @@ def fetch_places(p):
             if not m:
                 time.sleep(1.2 * (attempt + 1))
                 continue
+            if HOSTS and HOSTS[0] != host:
+                HOSTS.remove(host)
+                HOSTS.insert(0, host)
             return json.loads(m.group(1)), body
         except Exception:
             time.sleep(1.2 * (attempt + 1))
