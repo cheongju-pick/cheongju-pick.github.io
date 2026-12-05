@@ -788,7 +788,7 @@
         state.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         state.geoAsked = true;
         render();
-        toast('내 위치에서 가까운 주유소부터 거리를 표시했어요');
+        toast('내 위치에서 가까운 곳부터 거리를 표시했어요');
       },
       (err) => {
         state.geoAsked = true;
@@ -1117,7 +1117,7 @@
           <a class="cta hot" href="#/life?open=1">🔥 지금 문 연 가게 보기
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="cta ghost gas" href="#/gas">⛽ 최저가 주유소</a>
+          <a class="cta ghost gas" href="#/gas">⛽ 주유소·충전소</a>
           <a class="cta ghost" href="#/benefits">🏷️ 할인·이벤트</a>
           <a class="cta ghost" href="#/life?cat=medical">🏥 병원·약국 찾기</a>
         </div>
