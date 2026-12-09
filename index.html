@@ -9,6 +9,9 @@
 <meta name="keywords" content="청주픽, 청주 픽, 청주맛집, 청주 맛집, 청주갈곳, 청주 갈곳, 청주아이랑, 청주 아이랑, 청주가볼만한곳, 청주 가볼만한곳, 청주카페, 청주 카페, 청주주유소, 청주 주유소, 청주수소충전소, 청주 수소충전소, 청주수소충전, 청주 수소, 수소충전소, 청주전기차충전소, 청주 전기차 충전소, 청주충전소, 청주 급속충전소, 청주병원, 청주 병원, 청주버스, 청주 버스, 청주할인, 청주 할인, 청주청약, 청주 청약">
 <meta name="application-name" content="청주픽">
 <meta name="apple-mobile-web-app-title" content="청주픽">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#163A5F">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -20,12 +23,12 @@
 <link rel="canonical" href="https://cheongju-pick.github.io/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.json?v=20261205-ev3">
-<link rel="icon" href="assets/icon-192.png?v=20261205-exact" sizes="192x192">
-<link rel="apple-touch-icon" href="assets/icon-180.png?v=20261205-exact">
+<link rel="manifest" href="manifest.json?v=20261209-install">
+<link rel="icon" href="assets/icon-192.png?v=20261209-install" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=20261209-install">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261205-emblem">
+<link rel="stylesheet" href="css/style.css?v=20261209-install">
 </head>
 <body>
 <a class="skip-link" href="#view">본문으로 바로가기</a>
@@ -147,6 +150,13 @@
     <button class="modal-x" type="button" data-action="close-modal" aria-label="닫기">✕</button>
     <h2 id="modalTitle">홈 화면에 추가</h2>
     <p class="modal-lead">매일 아침 청주 소식과 특가를 한 번에 열어 보세요. 앱처럼 전체 화면으로 열립니다.</p>
+    <button class="install-now" id="installNow" type="button" hidden>
+      <span class="in-ico" aria-hidden="true">⚡</span>
+      <span class="in-copy">
+        <b id="installNowLabel">앱으로 설치하기</b>
+        <small id="installNowSub">한 번만 누르면 홈 화면에 추가돼요</small>
+      </span>
+    </button>
     <p class="install-inapp">
       <span class="ii-mark" aria-hidden="true">!</span>
       <span><b>카카오톡·앱 안에서 열렸다면</b> 먼저 브라우저(크롬·네이버·사파리)로 열어 주세요.</span>
@@ -155,24 +165,24 @@
       <span class="ic-url">https://cheongju-pick.github.io/?v=2</span>
       <button class="ic-btn" type="button" data-action="copy-url">📋 주소 복사</button>
     </div>
-    <div class="install-steps">
-      <div class="install-step">
+    <div class="install-steps" id="installSteps">
+      <div class="install-step" data-env="naver">
         <span class="os">Android · 네이버 앱</span>
         <p>오른쪽 아래 <b>=</b> 메뉴 → <b>홈 화면에 추가</b>를 누르세요.</p>
       </div>
-      <div class="install-step">
+      <div class="install-step" data-env="samsung">
         <span class="os">Android · 삼성 인터넷</span>
         <p>오른쪽 아래 <b>≡</b> 메뉴 → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르세요.</p>
       </div>
-      <div class="install-step">
+      <div class="install-step" data-env="chrome inapp">
         <span class="os">Android · Chrome</span>
         <p>오른쪽 위 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b> (또는 '앱 설치')를 누르세요.</p>
       </div>
-      <div class="install-step">
+      <div class="install-step" data-env="ios">
         <span class="os">iPhone · Safari</span>
         <p>아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르세요.</p>
       </div>
-      <div class="install-step">
+      <div class="install-step" data-env="pc">
         <span class="os">PC · Chrome / Edge</span>
         <p>주소창 오른쪽의 <b>설치</b> 아이콘을 누르면 앱 창으로 열립니다.</p>
       </div>
@@ -183,6 +193,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/app.js?v=20261206-rcnt"></script>
+<script src="js/app.js?v=20261209-install"></script>
 </body>
 </html>
