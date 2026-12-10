@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-07",
-  "updatedLabel": "12월 7일",
-  "sourceNote": "청주시청 보도자료·시설 홈페이지, 각 배달앱·프랜차이즈·편의점·마트 공식 공지와 보도자료를 2026년 12월 5일과 12월 7일에 확인한 내용만 담았습니다.",
+  "updated": "2026-12-10",
+  "updatedLabel": "12월 10일",
+  "sourceNote": "청주시청 보도자료·시설 홈페이지, 각 배달앱·프랜차이즈·편의점·마트 공식 공지와 보도자료를 2026년 12월 5일·7일·10일에 확인한 내용만 담았습니다.",
   "categories": [
     {
       "key": "cheongju",
@@ -372,20 +372,6 @@
       "updatedAt": "2026-12-05"
     },
     {
-      "id": "kfc-doom",
-      "category": "franchise",
-      "brand": "KFC",
-      "emoji": "🍗",
-      "badge": "27% 할인",
-      "title": "둠스데이 상영회 추첨팩 1만5천원",
-      "summary": "둠징거와 둠에그타르트, 트위스터, 텐더 2조각, 콜라를 묶은 한정팩을 정가 20,500원에서 15,000원에 판매합니다. 구매 후 응모하면 12월 19일 CGV 용산 아이파크몰 스크린X 특별 상영회 관람권 2매를 추첨으로 줍니다(50명).",
-      "period": "2026년 12월 1일 ~ 12월 7일",
-      "condition": "KFC 앱에서 전용 쿠폰을 받아 매장에서 사용해야 합니다. 응모는 결제 후 앱 푸시로 받은 양식으로 하고, 당첨자는 프로모션 종료 후 3일 안에 개별 안내됩니다.",
-      "url": "https://www.newstap.co.kr/news/articleView.html?idxno=338816",
-      "source": "KFC 보도자료",
-      "updatedAt": "2026-12-05"
-    },
-    {
       "id": "moms-bluearchive",
       "category": "franchise",
       "brand": "맘스터치",
@@ -481,20 +467,6 @@
       "condition": "피자헛 홈페이지·앱과 배민·쿠팡이츠·요기요에서 판매합니다. 다른 할인·프로모션과 중복되지 않고, 전용 박스나 지류 쿠폰이 소진되면 조기 종료됩니다.",
       "url": "http://www.newslock.co.kr/news/articleView.html?idxno=141554",
       "source": "피자헛 보도자료",
-      "updatedAt": "2026-12-05"
-    },
-    {
-      "id": "papajohns-papasday",
-      "category": "franchise",
-      "brand": "파파존스",
-      "emoji": "🍕",
-      "badge": "30% 할인",
-      "title": "12월 8일 파파스데이 30%",
-      "summary": "12월 8일 하루, 라지 사이즈 이상 피자를 온라인으로 주문하면 30% 할인 쿠폰을 쓸 수 있습니다.",
-      "period": "2026년 11월 29일 ~ 12월 8일 (할인 사용은 12월 8일)",
-      "condition": "파파존스 홈페이지·앱에 로그인해 온라인으로 주문하고 라지(L) 이상 피자를 골라야 합니다. 주문 화면 쿠폰 선택에서 'Papa's Day 30% 할인'을 적용하세요.",
-      "url": "https://pji.co.kr/event/ongoing/9647",
-      "source": "파파존스 공식",
       "updatedAt": "2026-12-05"
     },
     {
@@ -890,20 +862,6 @@
       "updatedAt": "2026-12-05"
     },
     {
-      "id": "mega-11st",
-      "category": "franchise",
-      "brand": "메가MGC커피",
-      "emoji": "☕",
-      "badge": "20%",
-      "title": "11번가 메가커피 20% 쿠폰 · 금액권 10%",
-      "summary": "11번가에서 메가커피 아이스아메리카노 등 인기 메뉴를 20% 할인한 모바일 쿠폰과 10% 할인 금액권을 판매합니다.",
-      "period": "2026년 12월 5일 ~ 12월 9일",
-      "condition": "11번가에서 사서 메가커피 매장에서 쓰는 모바일 교환권이고, 판매 수량이 소진되면 끝납니다.",
-      "url": "https://hotdealmoeum.com/deal/79730",
-      "source": "11번가 핫딜",
-      "updatedAt": "2026-12-05"
-    },
-    {
       "id": "starbucks-candle",
       "category": "franchise",
       "brand": "스타벅스",
@@ -915,20 +873,6 @@
       "condition": "사이렌 오더 예약 주문만 대상이고, 캔들은 매장 준비 수량이 소진되면 끝납니다. 예약 가능한 케이크와 매장은 앱에서 확인하세요.",
       "url": "https://www.starbucks.co.kr/",
       "source": "스타벅스 사이렌오더",
-      "updatedAt": "2026-12-05"
-    },
-    {
-      "id": "goobne-tteok",
-      "category": "franchise",
-      "brand": "굽네치킨",
-      "emoji": "🍗",
-      "badge": "한정판",
-      "title": "서울엄마 파기름떡볶이 치킨 · 12월 9일까지",
-      "summary": "우정욱 셰프와 협업한 서울엄마 파기름떡볶이 치킨을 12월 9일까지 한정 판매합니다. 출시 두 달 만에 30만개가 팔린 메뉴입니다.",
-      "period": "~2026년 12월 9일",
-      "condition": "쿠팡이츠와 굽네 앱, 오프라인 매장에서만 살 수 있고 준비 수량이 소진되면 끝납니다.",
-      "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5090564",
-      "source": "굽네 보도자료",
       "updatedAt": "2026-12-05"
     },
     {
@@ -1072,20 +1016,6 @@
       "updatedAt": "2026-12-05"
     },
     {
-      "id": "dominos-day",
-      "category": "franchise",
-      "brand": "도미노피자",
-      "emoji": "🍕",
-      "badge": "40%",
-      "title": "12월 8일 도미노스데이 · 포장 40%",
-      "summary": "도미노스데이에 앱·홈페이지 포장 주문으로 피자 M·L를 40% 할인합니다.",
-      "period": "2026년 12월 8일",
-      "condition": "포장 주문에만 적용되고 매장 식사·배달 주문은 해당되지 않습니다. 참여 매장과 제외 품목은 주문 화면에서 확인하세요.",
-      "url": "https://web.dominos.co.kr/event",
-      "source": "도미노피자 공식",
-      "updatedAt": "2026-12-05"
-    },
-    {
       "id": "ashley-steak",
       "category": "franchise",
       "brand": "애슐리퀸즈",
@@ -1139,20 +1069,6 @@
       "condition": "현대백화점 또는 H.POINT 앱 설치 고객이 스탬프 이벤트에 참여할 수 있고, 체험전은 7층 문화홀에서 운영합니다. 지점별 일정이 다릅니다.",
       "url": "https://www.travie.com/news/articleView.html?idxno=56227",
       "source": "현대백화점",
-      "updatedAt": "2026-12-05"
-    },
-    {
-      "id": "homeplus-berry",
-      "category": "franchise",
-      "brand": "홈플러스",
-      "emoji": "🍓",
-      "badge": "딸기 9,900원",
-      "title": "베리베리 맛잇쇼 · 딸기·한우·연어 할인",
-      "summary": "12월 9일까지 베리베리 맛잇쇼로 국산 딸기 500g을 9,900원, 한우 등심 300g과 노르웨이 생연어 400g을 각각 50% 할인합니다. 피자·치킨 8종과 치즈 13종 등은 1+1입니다.",
-      "period": "2026년 12월 4일 ~ 12월 9일 · 케이크 예약은 12월 6일까지",
-      "condition": "딸기는 KB국민·삼성·BC·롯데카드로 결제하면 2,000원 할인이고, 1만5,000원 이상 사면 2,000원을 더 깎아 줍니다. 신라명과 케이크는 1만9,900원 예약 후 24일 수령입니다.",
-      "url": "https://zdnet.co.kr/view/?no=20261204201417",
-      "source": "홈플러스 익스프레스 보도자료",
       "updatedAt": "2026-12-05"
     },
     {
@@ -1392,6 +1308,20 @@
       "url": "https://vyomakesa.com/emart24-convenience-store-event/",
       "source": "이마트24 이벤트",
       "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "cu-icecream",
+      "category": "cvs",
+      "brand": "CU",
+      "emoji": "🍦",
+      "badge": "12월 기획전",
+      "title": "CU 12월 아이스크림 200여 종 할인·증정 — 12월 31일까지",
+      "summary": "CU가 12월 한 달 동안 매장 아이스크림 200여 종을 대상으로 1+1 40여 종, 2+1 130여 종 행사를 연다. 콘·모나카류 8종은 5개 이상 사면 50% 이상 깎아 주고, 12월 17일에는 일본 모리나가 '파리파리 샌드'를, 19일부터는 아이스 모찌 3종을 한정 수량으로 선보인다.",
+      "period": "2026년 12월 1일 ~ 12월 31일 · 신상품 파리파리 샌드 12월 17일, 아이스 모찌 12월 19일부터",
+      "condition": "CU 매장·포켓CU 앱. 행사 상품과 5개 이상 구매 할인 대상은 매장 진열·앱 행사 페이지에서 확인해야 하며 일부 점포는 제외될 수 있습니다.",
+      "url": "https://www.smedaily.co.kr/news/articleView.html?idxno=367196",
+      "source": "중소기업신문(2026.12.8) · BGF리테일 발표",
+      "updatedAt": "2026-12-10"
     }
   ]
 }
