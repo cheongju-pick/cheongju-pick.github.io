@@ -1,9 +1,609 @@
 {
  "updated": "2026-12-10",
- "updatedLabel": "2026년 12월 10일 오전",
+ "updatedLabel": "2026년 12월 10일 저녁",
  "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
- "priceNote": "2026년 12월 10일 오전 쿠팡 화면에서 확인한 값입니다. 할인은 수량 소진·시간 경과에 따라 바뀔 수 있으니 결제 화면에서 최종 금액을 확인하세요.",
+ "priceNote": "2026년 12월 10일 저녁 쿠팡 화면에서 확인한 값입니다. 할인은 수량 소진·시간 경과에 따라 바뀔 수 있으니 결제 화면에서 최종 금액을 확인하세요.",
  "items": [
+  {
+   "id": "d-1210-pm-01",
+   "date": "2026-12-10",
+   "rank": 1,
+   "cat": "living",
+   "name": "헤인느 먼지없는 프리미엄 호텔 수건, 10개, 다크그레이",
+   "price": 29800,
+   "original": 220000,
+   "discount": 86,
+   "ratingCount": 8337,
+   "emoji": "🛁",
+   "features": [
+    "10장 1세트",
+    "상품평 8,337",
+    "1장당 2,980원"
+   ],
+   "oneline": "먼지 날림이 적은 프리미엄 호텔 타월 10장 세트, 욕실 기본 수건으로 넉넉하게 두기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQHrbLHVs",
+   "productId": 9037653959,
+   "itemId": 26554733475,
+   "vendorItemId": 93489573438,
+   "productUrl": "https://www.coupang.com/vp/products/9037653959?itemId=26554733475&vendorItemId=93489573438",
+   "hot": true
+  },
+  {
+   "id": "d-1210-pm-02",
+   "date": "2026-12-10",
+   "rank": 2,
+   "cat": "living",
+   "name": "아크디 먼지없는 호텔 고급 수건, 10개, 다크그레이",
+   "price": 29800,
+   "original": 102900,
+   "discount": 71,
+   "ratingCount": 15335,
+   "emoji": "🛁",
+   "features": [
+    "10장 1세트",
+    "상품평 15,335",
+    "1장당 2,980원"
+   ],
+   "oneline": "보풀과 먼지가 적은 호텔형 고급 수건 10장, 손님용과 식구용으로 나눠 쓰기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQJ0ZWp5g",
+   "productId": 8295985254,
+   "itemId": 23953116052,
+   "vendorItemId": 92216044259,
+   "productUrl": "https://www.coupang.com/vp/products/8295985254?itemId=23953116052&vendorItemId=92216044259",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-03",
+   "date": "2026-12-10",
+   "rank": 3,
+   "cat": "living",
+   "name": "코멧 홈 차렵이불+패드+베개커버 세트",
+   "price": 20890,
+   "original": 72900,
+   "discount": 71,
+   "ratingCount": 25595,
+   "emoji": "🛏️",
+   "features": [
+    "이불+패드+베개커버 1세트",
+    "상품평 25,595",
+    "먼지 없는 소재"
+   ],
+   "oneline": "이불과 패드, 베개커버까지 한 번에 맞추는 차렵이불 세트, 겨울 이불 교체 때 부담이 적습니다.",
+   "link": "https://link.coupang.com/a/jmQL3yLDOK",
+   "productId": 6375150002,
+   "itemId": 13519738961,
+   "vendorItemId": 80773701883,
+   "productUrl": "https://www.coupang.com/vp/products/6375150002?itemId=13519738961&vendorItemId=80773701883",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-04",
+   "date": "2026-12-10",
+   "rank": 4,
+   "cat": "living",
+   "name": "락앤락 향균 마블 도마, 블랙, 1개",
+   "price": 8700,
+   "original": 29700,
+   "discount": 70,
+   "ratingCount": 6078,
+   "emoji": "🍽️",
+   "features": [
+    "1개",
+    "상품평 6,078",
+    "향균 처리"
+   ],
+   "oneline": "마블 무늬 향균 도마, 칼집과 냄새 걱정을 줄여 생선과 고기 손질에 따로 쓰기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQN3WLoLA",
+   "productId": 1417970198,
+   "itemId": 12464372228,
+   "vendorItemId": 70444385818,
+   "productUrl": "https://www.coupang.com/vp/products/1417970198?itemId=12464372228&vendorItemId=70444385818",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-05",
+   "date": "2026-12-10",
+   "rank": 5,
+   "cat": "living",
+   "name": "코멧 키친 고리형 고무장갑, 그레이, 대(L), 3세트",
+   "price": 6720,
+   "original": 21000,
+   "discount": 68,
+   "ratingCount": 10182,
+   "emoji": "🧤",
+   "features": [
+    "대(L) 3세트",
+    "상품평 10,182",
+    "1세트당 2,240원"
+   ],
+   "oneline": "걸이 구멍이 있어 개수대 옆에 걸어 두는 고무장갑 3세트, 자주 갈아 끼우기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQQtHpMxE",
+   "productId": 7523134156,
+   "itemId": 19735597685,
+   "vendorItemId": 86839418946,
+   "productUrl": "https://www.coupang.com/vp/products/7523134156?itemId=19735597685&vendorItemId=86839418946",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-06",
+   "date": "2026-12-10",
+   "rank": 6,
+   "cat": "living",
+   "name": "해피바스 오리지널 컬렉션 비누 체리블로섬향, 90g, 8개입",
+   "price": 7500,
+   "original": 23800,
+   "discount": 68,
+   "ratingCount": 8227,
+   "emoji": "🧼",
+   "features": [
+    "90g×8개입",
+    "상품평 8,227",
+    "1개당 938원"
+   ],
+   "oneline": "체리블로섬 향이 은은하게 남는 세수비누 8개입, 욕실과 세면대에 나눠 두기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQR7Ujfmm",
+   "productId": 6825378331,
+   "itemId": 18626342192,
+   "vendorItemId": 85761720369,
+   "productUrl": "https://www.coupang.com/vp/products/6825378331?itemId=18626342192&vendorItemId=85761720369",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-07",
+   "date": "2026-12-10",
+   "rank": 7,
+   "cat": "living",
+   "name": "락앤락 하드앤라이트 프라이팬, 28cm, 1개",
+   "price": 23630,
+   "original": 73000,
+   "discount": 67,
+   "ratingCount": 44137,
+   "emoji": "🍳",
+   "features": [
+    "28cm 1개",
+    "상품평 44,137",
+    "하드앤라이트 코팅"
+   ],
+   "oneline": "28cm 넉넉한 크기의 코팅 프라이팬, 볶음과 부침을 한 번에 하기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQTRr0KLQ",
+   "productId": 5428206617,
+   "itemId": 8219121353,
+   "vendorItemId": 3000018278,
+   "productUrl": "https://www.coupang.com/vp/products/5428206617?itemId=8219121353&vendorItemId=3000018278",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-08",
+   "date": "2026-12-10",
+   "rank": 8,
+   "cat": "food",
+   "name": "[당도보장]귤담원 제주 제철 감귤, 13.감귤 10kg 중대과(L/2L), 1박스",
+   "price": 21000,
+   "original": 59900,
+   "discount": 64,
+   "ratingCount": 87193,
+   "emoji": "🍊",
+   "features": [
+    "10kg 1박스",
+    "상품평 87,193",
+    "중대과(L/2L)"
+   ],
+   "oneline": "제철 제주 감귤 10kg 한 박스, 겨울 간식으로 식구들이 꺼내 먹기 좋은 중대과입니다.",
+   "link": "https://link.coupang.com/a/jmQVBO06lU",
+   "productId": 153770361,
+   "itemId": 28432152170,
+   "vendorItemId": 3939959160,
+   "productUrl": "https://www.coupang.com/vp/products/153770361?itemId=28432152170&vendorItemId=3939959160",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-09",
+   "date": "2026-12-10",
+   "rank": 9,
+   "cat": "living",
+   "name": "테팔 인덕션 원픽냄비팬, 22cm, 양송이베이지, 1세트",
+   "price": 28840,
+   "original": 80700,
+   "discount": 64,
+   "ratingCount": 8810,
+   "emoji": "🍲",
+   "features": [
+    "22cm 1세트",
+    "상품평 8,810",
+    "인덕션 사용 가능"
+   ],
+   "oneline": "테팔 인덕션 원픽 냄비팬 22cm, 라면과 찌개를 한 냄비로 끝내기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQXnq5QVE",
+   "productId": 8971282403,
+   "itemId": 15002739401,
+   "vendorItemId": 82225588796,
+   "productUrl": "https://www.coupang.com/vp/products/8971282403?itemId=15002739401&vendorItemId=82225588796",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-10",
+   "date": "2026-12-10",
+   "rank": 10,
+   "cat": "living",
+   "name": "HanilMedical 탄소열선 고급 전기요 HL-D205(25), 북극곰, L (135 x 180 cm)",
+   "price": 28900,
+   "original": 82300,
+   "discount": 64,
+   "ratingCount": 80151,
+   "emoji": "🔥",
+   "features": [
+    "135×180cm",
+    "상품평 80,151",
+    "탄소열선 전기요"
+   ],
+   "oneline": "한일 탄소열선 전기요 L사이즈, 겨울 밤 침대에 깔아 두면 난방을 줄일 수 있습니다.",
+   "link": "https://link.coupang.com/a/jmQZzs2TIa",
+   "productId": 9150828084,
+   "itemId": 29309177007,
+   "vendorItemId": 70964612125,
+   "productUrl": "https://www.coupang.com/vp/products/9150828084?itemId=29309177007&vendorItemId=70964612125",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-11",
+   "date": "2026-12-10",
+   "rank": 11,
+   "cat": "living",
+   "name": "뷰카 퍼펙트 딥클린 세탁 액상세제 본품, 3L, 2개",
+   "price": 9890,
+   "original": 25900,
+   "discount": 61,
+   "ratingCount": 12990,
+   "emoji": "🧴",
+   "features": [
+    "3L×2개",
+    "상품평 12,990",
+    "1개당 4,945원"
+   ],
+   "oneline": "3L 대용량 세탁 액상세제 2개, 한 번 사 두면 두어 달 쓰는 실속 구성입니다.",
+   "link": "https://link.coupang.com/a/jmQ1UzbW6S",
+   "productId": 7776587584,
+   "itemId": 21008064388,
+   "vendorItemId": 88071851352,
+   "productUrl": "https://www.coupang.com/vp/products/7776587584?itemId=21008064388&vendorItemId=88071851352",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-12",
+   "date": "2026-12-10",
+   "rank": 12,
+   "cat": "living",
+   "name": "테팔 티타늄 1X 액티쿡 프라이팬, 28cm, 1개",
+   "price": 29900,
+   "original": 77300,
+   "discount": 61,
+   "ratingCount": 16403,
+   "emoji": "🍳",
+   "features": [
+    "28cm 1개",
+    "상품평 16,403",
+    "티타늄 코팅"
+   ],
+   "oneline": "테팔 티타늄 코팅 프라이팬 28cm, 눌어붙음이 적어 매일 요리하기 편합니다.",
+   "link": "https://link.coupang.com/a/jmQ3EN8aZw",
+   "productId": 6976505075,
+   "itemId": 17029162999,
+   "vendorItemId": 84204472485,
+   "productUrl": "https://www.coupang.com/vp/products/6976505075?itemId=17029162999&vendorItemId=84204472485",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-13",
+   "date": "2026-12-10",
+   "rank": 13,
+   "cat": "food",
+   "name": "스팸 싱글 클래식, 80g, 9개",
+   "price": 12120,
+   "original": 29940,
+   "discount": 59,
+   "ratingCount": 9011,
+   "emoji": "🥫",
+   "features": [
+    "80g×9개",
+    "상품평 9,011",
+    "1개당 1,347원"
+   ],
+   "oneline": "한 번에 먹기 좋은 80g 스팸 9개, 김밥과 볶음밥 재료로 쓰기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQ5O1l9hI",
+   "productId": 7757556181,
+   "itemId": 5830181561,
+   "vendorItemId": 91475864475,
+   "productUrl": "https://www.coupang.com/vp/products/7757556181?itemId=5830181561&vendorItemId=91475864475",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-14",
+   "date": "2026-12-10",
+   "rank": 14,
+   "cat": "living",
+   "name": "도브 뷰티 크림바, 90g, 12개입",
+   "price": 13360,
+   "original": 32400,
+   "discount": 58,
+   "ratingCount": 77769,
+   "emoji": "🧼",
+   "features": [
+    "90g×12개입",
+    "상품평 77,769",
+    "1개당 1,113원"
+   ],
+   "oneline": "도브 뷰티 크림바 12개입, 보습감이 있어 겨울 세안과 샤워에 좋습니다.",
+   "link": "https://link.coupang.com/a/jmQ7ND3RjU",
+   "productId": 8059755411,
+   "itemId": 17943310063,
+   "vendorItemId": 95815200303,
+   "productUrl": "https://www.coupang.com/vp/products/8059755411?itemId=17943310063&vendorItemId=95815200303",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-15",
+   "date": "2026-12-10",
+   "rank": 15,
+   "cat": "living",
+   "name": "인덕션 클래식 양수냄비 스테인리스 스텐 양수냄비, 1개, 실버, 20cm",
+   "price": 9900,
+   "original": 23900,
+   "discount": 58,
+   "ratingCount": 1903,
+   "emoji": "🍲",
+   "features": [
+    "20cm 1개",
+    "상품평 1,903",
+    "인덕션 겸용"
+   ],
+   "oneline": "스테인리스 양수냄비 20cm, 국과 라면 끓이기 좋은 기본 사이즈입니다.",
+   "link": "https://link.coupang.com/a/jmQ9GJ5EOW",
+   "productId": 9430463915,
+   "itemId": 28038274032,
+   "vendorItemId": 96256843018,
+   "productUrl": "https://www.coupang.com/vp/products/9430463915?itemId=28038274032&vendorItemId=96256843018",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-16",
+   "date": "2026-12-10",
+   "rank": 16,
+   "cat": "baby",
+   "name": "리벤스 스페셜 민트 유아물티슈 캡형, 40g, 100매, 10세트",
+   "price": 6970,
+   "original": 15900,
+   "discount": 56,
+   "ratingCount": 44264,
+   "emoji": "🧷",
+   "features": [
+    "100매×10개",
+    "상품평 44,264",
+    "1개당 697원"
+   ],
+   "oneline": "민트 향 유아 물티슈 100매 10팩, 아이 손과 얼굴 닦기에 넉넉합니다.",
+   "link": "https://link.coupang.com/a/jmRbvnNKc8",
+   "productId": 8466035436,
+   "itemId": 24495587357,
+   "vendorItemId": 91508759715,
+   "productUrl": "https://www.coupang.com/vp/products/8466035436?itemId=24495587357&vendorItemId=91508759715",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-17",
+   "date": "2026-12-10",
+   "rank": 17,
+   "cat": "living",
+   "name": "도블레 칼집나지 않는 항균도마, 살몬, 1개",
+   "price": 13900,
+   "original": 32000,
+   "discount": 56,
+   "ratingCount": 29553,
+   "emoji": "🌿",
+   "features": [
+    "1개",
+    "상품평 29,553",
+    "칼집 안 남는 소재"
+   ],
+   "oneline": "칼집이 잘 나지 않는 항균 도마, 고기와 채소를 번갈아 손질해도 위생 부담이 적습니다.",
+   "link": "https://link.coupang.com/a/jmRdHwacVw",
+   "productId": 127817014,
+   "itemId": 14731360376,
+   "vendorItemId": 81971937629,
+   "productUrl": "https://www.coupang.com/vp/products/127817014?itemId=14731360376&vendorItemId=81971937629",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-18",
+   "date": "2026-12-10",
+   "rank": 18,
+   "cat": "food",
+   "name": "소문난삼부자 재래 식탁김, 15g, 30개",
+   "price": 26810,
+   "original": 60000,
+   "discount": 55,
+   "ratingCount": 7064,
+   "emoji": "🥬",
+   "features": [
+    "15g×30봉",
+    "상품평 7,064",
+    "1봉당 894원"
+   ],
+   "oneline": "재래 식탁김 30봉, 밥에 싸 먹기 좋은 두툼한 김입니다.",
+   "link": "https://link.coupang.com/a/jmRfGVOhoq",
+   "productId": 8244230296,
+   "itemId": 21192796061,
+   "vendorItemId": 92556485975,
+   "productUrl": "https://www.coupang.com/vp/products/8244230296?itemId=21192796061&vendorItemId=92556485975",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-19",
+   "date": "2026-12-10",
+   "rank": 19,
+   "cat": "living",
+   "name": "비트 때가쏙 진드기 일반 액상세제 리필, 2L, 1개입, 2개",
+   "price": 9800,
+   "original": 21800,
+   "discount": 55,
+   "ratingCount": 89851,
+   "emoji": "🧴",
+   "features": [
+    "2L×2개",
+    "상품평 89,851",
+    "1개당 4,900원"
+   ],
+   "oneline": "진드기와 때를 함께 잡는 액상세제 리필 2L 2개, 겨울 이불 빨래에 좋습니다.",
+   "link": "https://link.coupang.com/a/jmRhLCNdGm",
+   "productId": 2299858861,
+   "itemId": 25200741766,
+   "vendorItemId": 3000332815,
+   "productUrl": "https://www.coupang.com/vp/products/2299858861?itemId=25200741766&vendorItemId=3000332815",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-20",
+   "date": "2026-12-10",
+   "rank": 20,
+   "cat": "food",
+   "name": "오뚜기 발아흑미 즉석잡곡밥, 210g, 12개",
+   "price": 14480,
+   "original": 32160,
+   "discount": 54,
+   "ratingCount": 73478,
+   "emoji": "🍚",
+   "features": [
+    "210g×12개",
+    "상품평 73,478",
+    "1개당 1,207원"
+   ],
+   "oneline": "발아흑미 즉석잡곡밥 12개, 바쁜 아침에 전자레인지로 데워 먹기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmRjKoqkDY",
+   "productId": 7518188257,
+   "itemId": 2247294931,
+   "vendorItemId": 3112209329,
+   "productUrl": "https://www.coupang.com/vp/products/7518188257?itemId=2247294931&vendorItemId=3112209329",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-21",
+   "date": "2026-12-10",
+   "rank": 21,
+   "cat": "living",
+   "name": "2080 퓨어 치약 크리스탈솔트 화이트프레쉬민트향, 150g, 6개",
+   "price": 8460,
+   "original": 18000,
+   "discount": 53,
+   "ratingCount": 38768,
+   "emoji": "🪥",
+   "features": [
+    "150g×6개",
+    "상품평 38,768",
+    "1개당 1,410원"
+   ],
+   "oneline": "크리스탈솔트 향의 2080 치약 6개, 온 가족이 오래 쓰는 구성입니다.",
+   "link": "https://link.coupang.com/a/jmRlQz9x5U",
+   "productId": 215116768,
+   "itemId": 657263481,
+   "vendorItemId": 4703941800,
+   "productUrl": "https://www.coupang.com/vp/products/215116768?itemId=657263481&vendorItemId=4703941800",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-22",
+   "date": "2026-12-10",
+   "rank": 22,
+   "cat": "baby",
+   "name": "코멧 시그니처 아기물티슈 엠보싱 캡형 저자극 더마테스트 시험완료, 55g, 100매, 10개",
+   "price": 11690,
+   "original": 23900,
+   "discount": 51,
+   "ratingCount": 300854,
+   "emoji": "🧷",
+   "features": [
+    "100매×10개",
+    "상품평 300,854",
+    "1개당 1,169원"
+   ],
+   "oneline": "상품평 30만 건이 넘는 코멧 아기물티슈 100매 10팩, 매일 쓰는 소모품입니다.",
+   "link": "https://link.coupang.com/a/jmRnVMb7Cu",
+   "productId": 252301180,
+   "itemId": 795038805,
+   "vendorItemId": 5018255169,
+   "productUrl": "https://www.coupang.com/vp/products/252301180?itemId=795038805&vendorItemId=5018255169",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-23",
+   "date": "2026-12-10",
+   "rank": 23,
+   "cat": "living",
+   "name": "페리오 뉴 후레쉬 알파 치약, 170g, 10개",
+   "price": 9600,
+   "original": 19500,
+   "discount": 50,
+   "ratingCount": 105896,
+   "emoji": "🪥",
+   "features": [
+    "170g×10개",
+    "상품평 105,896",
+    "1개당 960원"
+   ],
+   "oneline": "페리오 후레쉬 알파 치약 10개, 한 번 사 두면 반년 쓰는 대용량입니다.",
+   "link": "https://link.coupang.com/a/jmRpMPLVQW",
+   "productId": 48172,
+   "itemId": 22617234707,
+   "vendorItemId": 89658808626,
+   "productUrl": "https://www.coupang.com/vp/products/48172?itemId=22617234707&vendorItemId=89658808626",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-24",
+   "date": "2026-12-10",
+   "rank": 24,
+   "cat": "living",
+   "name": "난엄마니까 욕실청소 향락스, 2L, 6개",
+   "price": 9200,
+   "original": 16000,
+   "discount": 42,
+   "ratingCount": 11433,
+   "emoji": "🧴",
+   "features": [
+    "2L×6개",
+    "상품평 11,433",
+    "1개당 1,533원"
+   ],
+   "oneline": "욕실 청소용 향락스 2L 6개, 곰팡이와 물때 청소에 넉넉하게 쓰기 좋습니다.",
+   "link": "https://link.coupang.com/a/jmRryvKvSu",
+   "productId": 9606775058,
+   "itemId": 28679731410,
+   "vendorItemId": 85457403379,
+   "productUrl": "https://www.coupang.com/vp/products/9606775058?itemId=28679731410&vendorItemId=85457403379",
+   "hot": false
+  },
+  {
+   "id": "d-1210-pm-25",
+   "date": "2026-12-10",
+   "rank": 25,
+   "cat": "living",
+   "name": "탐사 락스, 2L, 4개",
+   "price": 9660,
+   "original": 15800,
+   "discount": 38,
+   "ratingCount": 115757,
+   "emoji": "🧴",
+   "features": [
+    "2L×4개",
+    "상품평 115,757",
+    "1개당 2,415원"
+   ],
+   "oneline": "탐사 락스 2L 4개, 빨래와 청소에 두루 쓰는 기본품입니다.",
+   "link": "https://link.coupang.com/a/jmRtQlICia",
+   "productId": 315035808,
+   "itemId": 19013352690,
+   "vendorItemId": 86137968952,
+   "productUrl": "https://www.coupang.com/vp/products/315035808?itemId=19013352690&vendorItemId=86137968952",
+   "hot": false
+  },
   {
    "id": "d-1210-am-01",
    "date": "2026-12-10",
@@ -26,7 +626,7 @@
    "itemId": 10658894343,
    "vendorItemId": 3000036300,
    "productUrl": "https://www.coupang.com/vp/products/8788886173?itemId=10658894343&vendorItemId=3000036300",
-   "hot": true
+   "hot": false
   },
   {
    "id": "d-1210-am-02",
@@ -1027,431 +1627,6 @@
     "1개당 1,316원"
    ],
    "link": "https://link.coupang.com/a/jlchVyp0vY",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-01",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "애경바세린 모이스처 버블 핸드워시, 500ml, 3개",
-   "price": 9500,
-   "original": 51300,
-   "discount": 81,
-   "emoji": "🧴",
-   "features": [
-    "500ml × 3개",
-    "상품평 2.5만",
-    "1개당 3,167원"
-   ],
-   "link": "https://link.coupang.com/a/jku6nfJdp6",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-02",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "VERVEO 고밀도 쾌적도 호텔 베개, 흰색, 2개",
-   "price": 12900,
-   "original": 39900,
-   "discount": 67,
-   "emoji": "🛏️",
-   "features": [
-    "2개 세트",
-    "상품평 4,315",
-    "1개당 6,450원"
-   ],
-   "link": "https://link.coupang.com/a/jku80DrVVA",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-03",
-   "date": "2026-12-09",
-   "cat": "appliance",
-   "name": "홈플래닛 리모컨 컨벡션 히터, NDFL1709R",
-   "price": 49990,
-   "original": 150000,
-   "discount": 66,
-   "emoji": "🔥",
-   "features": [
-    "리모컨 · 2단",
-    "상품평 7,637",
-    "가정용 220V"
-   ],
-   "link": "https://link.coupang.com/a/jkvbD4QiNE",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-04",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "퍼실 딥클린 초미세세탁 라벤더젤 겸용 액체세제 리필, 2L, 2개",
-   "price": 15280,
-   "original": 45800,
-   "discount": 66,
-   "emoji": "🧺",
-   "features": [
-    "2L × 2개",
-    "상품평 1.1만",
-    "1L당 3,820원"
-   ],
-   "link": "https://link.coupang.com/a/jkvdJGZYia",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-05",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "르포스 남자 내복 액티브히트 기모 발열내의 세트",
-   "price": 15900,
-   "original": 48000,
-   "discount": 66,
-   "emoji": "👕",
-   "features": [
-    "상하 세트",
-    "상품평 2,423",
-    "기모 융털"
-   ],
-   "link": "https://link.coupang.com/a/jkvfVyjMrZ",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-06",
-   "date": "2026-12-09",
-   "cat": "appliance",
-   "name": "홈플래닛 PTC 타워 리모컨 온풍기, DQ2133R, 화이트",
-   "price": 39990,
-   "original": 111000,
-   "discount": 63,
-   "emoji": "🌬️",
-   "features": [
-    "3초 발열",
-    "상품평 7,152",
-    "리모컨 · 절전"
-   ],
-   "link": "https://link.coupang.com/a/jkvib2UmZM",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-07",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "아브카 퍼퓸 핸드 워시 베이비 파우더, 500ml, 2개",
-   "price": 6930,
-   "original": 17800,
-   "discount": 61,
-   "emoji": "🧴",
-   "features": [
-    "500ml × 2개",
-    "상품평 3.1만",
-    "1개당 3,465원"
-   ],
-   "link": "https://link.coupang.com/a/jkvkcW8S7M",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-08",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "뷰카 퍼펙트 딥클린 세탁 액상세제 본품, 3L, 2개",
-   "price": 9890,
-   "original": 25900,
-   "discount": 61,
-   "emoji": "🧺",
-   "features": [
-    "3L × 2개",
-    "상품평 1.3만",
-    "1L당 1,648원"
-   ],
-   "link": "https://link.coupang.com/a/jkvmvW7zs4",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-09",
-   "date": "2026-12-09",
-   "cat": "appliance",
-   "name": "포첸 2단 쿼츠 히터, LM-FH700, 화이트",
-   "price": 11900,
-   "original": 29800,
-   "discount": 60,
-   "emoji": "🔥",
-   "features": [
-    "2단 쿼츠",
-    "상품평 4,642",
-    "LM-FH700"
-   ],
-   "link": "https://link.coupang.com/a/jkvoGodu1s",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-10",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "나드 포밍 핸드워시 라벤더머스크, 500ml, 2개",
-   "price": 9900,
-   "original": 24000,
-   "discount": 58,
-   "emoji": "🧴",
-   "features": [
-    "500ml × 2개",
-    "상품평 2.2만",
-    "1개당 4,950원"
-   ],
-   "link": "https://link.coupang.com/a/jkvquY70h2",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-11",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "크린랩 이중 지퍼백, 중(M), 20개입, 3개",
-   "price": 5840,
-   "original": 14100,
-   "discount": 58,
-   "emoji": "🥡",
-   "features": [
-    "20매 × 3개",
-    "상품평 1.7만",
-    "1매당 97원"
-   ],
-   "link": "https://link.coupang.com/a/jkvsN8K23w",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-12",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "캐츠랑 전연령 고양이 건식사료, 닭+참치, 5kg, 2개",
-   "price": 28060,
-   "original": 64000,
-   "discount": 56,
-   "emoji": "🐱",
-   "features": [
-    "5kg × 2개",
-    "상품평 16.1만",
-    "1kg당 2,806원"
-   ],
-   "link": "https://link.coupang.com/a/jkvu9YkD1g",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-13",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "액츠 퍼펙트 딥클린 액상세제 리필, 2L, 2개",
-   "price": 9280,
-   "original": 20800,
-   "discount": 55,
-   "emoji": "🧺",
-   "features": [
-    "2L × 2개",
-    "상품평 2.4만",
-    "1L당 2,320원"
-   ],
-   "link": "https://link.coupang.com/a/jkvxfvpsvQ",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-14",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "루아베 마이크로화이버 베개, 차콜그레이, 1개",
-   "price": 9800,
-   "original": 21900,
-   "discount": 55,
-   "emoji": "🛏️",
-   "features": [
-    "1개",
-    "상품평 5,362",
-    "차콜그레이"
-   ],
-   "link": "https://link.coupang.com/a/jkvzFsporI",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-15",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "부케가르니 습기제거제 서랍형 본품, 45g, 20개",
-   "price": 9900,
-   "original": 20000,
-   "discount": 50,
-   "emoji": "💧",
-   "features": [
-    "45g × 20개",
-    "상품평 1.7만",
-    "1개당 495원"
-   ],
-   "link": "https://link.coupang.com/a/jkvBI47tHo",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-16",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "KORELAN 베개 목편한 경추 배게, 그레이, 1개",
-   "price": 12900,
-   "original": 25900,
-   "discount": 50,
-   "emoji": "🛏️",
-   "features": [
-    "1개 + 베갯잇",
-    "상품평 1.2만",
-    "경추 지지"
-   ],
-   "link": "https://link.coupang.com/a/jkvDFfo4IK",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-17",
-   "date": "2026-12-09",
-   "cat": "food",
-   "name": "오복관 케어란 무항생제 특란 계란, 60구",
-   "price": 29900,
-   "original": 59800,
-   "discount": 50,
-   "emoji": "🥚",
-   "features": [
-    "60구 1판",
-    "상품평 1,922",
-    "무항생제"
-   ],
-   "link": "https://link.coupang.com/a/jkvFWC3Qu4",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-18",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "아이깨끗해 항균 폼 핸드솝 순 보송보송 파우더향, 490ml, 3개",
-   "price": 14780,
-   "original": 30000,
-   "discount": 50,
-   "emoji": "🧼",
-   "features": [
-    "490ml × 3개",
-    "상품평 16만",
-    "1개당 4,927원"
-   ],
-   "link": "https://link.coupang.com/a/jkvIkXhsvk",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-19",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "코멧 와이드 습기제거제, 250g, 24개",
-   "price": 18490,
-   "original": 35600,
-   "discount": 48,
-   "emoji": "💧",
-   "features": [
-    "250g × 24개",
-    "상품평 1.2만",
-    "와이드 흡습면"
-   ],
-   "link": "https://link.coupang.com/a/jkvKHYVDFc",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-20",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "스파크 오리지널 분말세제 본품, 5.5kg",
-   "price": 7150,
-   "original": 13600,
-   "discount": 47,
-   "emoji": "🧺",
-   "features": [
-    "5.5kg",
-    "상품평 4.3만",
-    "1kg당 1,300원"
-   ],
-   "link": "https://link.coupang.com/a/jkvMQo5pTg",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-21",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "부케가르니 습기제거제 본품, 150g, 10개",
-   "price": 9900,
-   "original": 18000,
-   "discount": 45,
-   "emoji": "💧",
-   "features": [
-    "150g × 10개",
-    "상품평 3.5만",
-    "1개당 990원"
-   ],
-   "link": "https://link.coupang.com/a/jkvOQxvSMu",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-22",
-   "date": "2026-12-09",
-   "cat": "food",
-   "name": "건국 착한목장 소화가 잘 되는 멸균우유, 190ml, 48개",
-   "price": 32500,
-   "original": 58400,
-   "discount": 44,
-   "emoji": "🥛",
-   "features": [
-    "190ml × 48개",
-    "상품평 6,171",
-    "1개당 677원"
-   ],
-   "link": "https://link.coupang.com/a/jkvQMGC9Wm",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-23",
-   "date": "2026-12-09",
-   "cat": "food",
-   "name": "건국우유 멸균우유, 200ml, 48입",
-   "price": 27820,
-   "original": 48400,
-   "discount": 42,
-   "emoji": "🥛",
-   "features": [
-    "200ml × 48개",
-    "상품평 9,975",
-    "1개당 580원"
-   ],
-   "link": "https://link.coupang.com/a/jkvSPsvVEO",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-24",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "마른파이브 남성용 히트터치 기모 발열내의 세트",
-   "price": 15030,
-   "original": 25800,
-   "discount": 41,
-   "emoji": "👕",
-   "features": [
-    "상하 세트",
-    "상품평 1.9만",
-    "기모 히트터치"
-   ],
-   "link": "https://link.coupang.com/a/jkvUUUS0ke",
-   "hot": false
-  },
-  {
-   "id": "d-1209-am-25",
-   "date": "2026-12-09",
-   "cat": "living",
-   "name": "도브 포밍 핸드워시 딥 모이스처, 240ml, 2개",
-   "price": 6400,
-   "original": 13000,
-   "discount": 50,
-   "emoji": "🧴",
-   "features": [
-    "240ml × 2개",
-    "상품평 2.7만",
-    "1개당 3,200원"
-   ],
-   "link": "https://link.coupang.com/a/jkvXcBoOk0",
    "hot": false
   }
  ]
