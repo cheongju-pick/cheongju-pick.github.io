@@ -88,3 +88,24 @@ python3 scripts/life_build.py --write    # places.json 병합
 ## 배포
 
 `main` 브랜치에 푸시하면 GitHub Pages(`cheongju-pick/cheongju-pick.github.io`)가 그대로 서빙합니다.
+
+## 방문자 카운터
+
+지곡픽과 같이 무료 Abacus(`abacus.jasoncameron.dev`)로 셉니다. `index.html` 맨 끝 스크립트가
+백그라운드로만 요청하고, 실패해도 무시하므로 화면·속도에는 영향이 없습니다.
+
+| 키 | 뜻 |
+| --- | --- |
+| `total-views` | 누적 조회수 |
+| `daily-YYYY-MM-DD` | 일일 조회수 (한국 시간) |
+| `unique-visitors` | 누적 순방문자 (브라우저별 1회) |
+| `unique-YYYY-MM-DD` | 일일 순방문자 |
+| `tab-<탭>-total`, `tab-<탭>-daily-YYYY-MM-DD` | 탭별 조회 (home·deals·life·bus·gas·news·festivals·benefits) |
+| `coupang-click-*`, `deal-buy-*`, `deal-card-click-*` | 쿠팡 특가 링크·카드 클릭 |
+
+```bash
+curl https://abacus.jasoncameron.dev/get/cheongju-pick.github.io/total-views
+curl https://abacus.jasoncameron.dev/get/cheongju-pick.github.io/daily-$(date +%Y-%m-%d)
+```
+
+주소에 `?notrack` 을 붙이면 집계하지 않습니다.

@@ -194,5 +194,84 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/app.js?v=20261214-dealimg"></script>
+<script>
+/* ── 방문자 카운터 (무료 Abacus · abacus.jasoncameron.dev) ──────────────
+   화면에는 아무것도 그리지 않고, 백그라운드 요청만 조용히 보냅니다.
+   요청이 실패해도 페이지 동작에는 영향이 없습니다(오류는 모두 무시).
+   키 이름
+     · total-views              누적 조회수
+     · daily-YYYY-MM-DD         일일 조회수 (한국 시간 기준)
+     · unique-visitors          누적 순방문자 (브라우저별 1회)
+     · unique-YYYY-MM-DD        일일 순방문자
+     · tab-<탭>-total / tab-<탭>-daily-YYYY-MM-DD
+     · coupang-click-* · deal-buy-* · deal-card-click-*
+   값은 https://abacus.jasoncameron.dev/get/cheongju-pick.github.io/<키> 로 읽습니다.
+   주소에 ?notrack 을 붙이면 집계하지 않습니다. */
+(function () {
+  try {
+    if (location.search.indexOf('notrack') !== -1) return;
+    if (/bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|bingpreview|embedly|headless/i.test(navigator.userAgent)) return;
+    var NS = 'cheongju-pick.github.io';
+    var BASE = 'https://abacus.jasoncameron.dev/hit/' + NS + '/';
+    function todayKST() {
+      return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+    function ping(key) {
+      try {
+        fetch(BASE + key, { keepalive: true, cache: 'no-store' }).catch(function () {});
+      } catch (_) {}
+    }
+    var kst = todayKST();
+
+    /* 조회수 */
+    ping('total-views');
+    ping('daily-' + kst);
+
+    /* 순방문자 — 이 브라우저에서 처음일 때만 셉니다 */
+    try {
+      if (localStorage.getItem('cj_uv_date') !== kst) {
+        localStorage.setItem('cj_uv_date', kst);
+        ping('unique-' + kst);
+      }
+      if (!localStorage.getItem('cj_uv_ever')) {
+        localStorage.setItem('cj_uv_ever', '1');
+        ping('unique-visitors');
+      }
+    } catch (_) {}
+
+    /* 탭·클릭 지표 */
+    function track(ev) {
+      ping(ev + '-total');
+      ping(ev + '-daily-' + kst);
+    }
+    window.trackCheongju = track;
+
+    var TABS = ['home', 'deals', 'life', 'bus', 'gas', 'news', 'festivals', 'benefits'];
+    var lastTab = '';
+    function trackTab() {
+      var raw = (location.hash || '#/home').replace(/^#\/?/, '');
+      var tab = raw.split('?')[0];
+      if (TABS.indexOf(tab) === -1) tab = 'home';
+      if (tab === lastTab) return;
+      lastTab = tab;
+      track('tab-' + tab);
+    }
+    trackTab();
+    window.addEventListener('hashchange', trackTab);
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var buy = t.closest('a[href*="coupang"]');
+      if (buy) {
+        track('coupang-click');
+        if (buy.closest('.deal-card') || buy.closest('.deal-hero')) track('deal-buy');
+      } else if (t.closest('.deal-card')) {
+        track('deal-card-click');
+      }
+    }, true);
+  } catch (_) {}
+})();
+</script>
 </body>
 </html>
