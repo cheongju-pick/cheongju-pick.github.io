@@ -590,7 +590,7 @@
     const isToday = it.date === DATA.deals.updated;
     const dc = DEAL_CAT[it.cat] || DEAL_CAT.all;
     return `<article class="deal-card" data-cat="${esc(it.cat || 'all')}" data-discount="${it.discount}" data-price="${it.price}">
-      <div class="deal-thumb" aria-hidden="true">${it.emoji || '🛍️'}</div>
+      <div class="deal-thumb" aria-hidden="true">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy" decoding="async">` : (it.emoji || '🛍️')}</div>
       <div class="deal-body">
         <div class="deal-badges">
           <span class="pill-pct">${it.discount}%</span>
@@ -1636,7 +1636,7 @@
           </div>
         </div>
         <div class="deal-hero-side">
-          <span class="deal-hero-emoji" aria-hidden="true">${top.emoji || '🛍️'}</span>
+          ${top.image ? `<img class="deal-hero-img" src="${esc(top.image)}" alt="" loading="lazy" decoding="async">` : `<span class="deal-hero-emoji" aria-hidden="true">${top.emoji || '🛍️'}</span>`}
           <a class="cta" href="${esc(top.link)}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 최저가 보기
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>

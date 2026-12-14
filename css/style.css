@@ -422,6 +422,10 @@ button.live-stat:hover{transform:translateY(-2px)}
 .deal-hero-emoji{
   font-size:44px;line-height:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25));
 }
+.deal-hero-img{
+  width:92px;height:92px;border-radius:18px;object-fit:cover;background:#fff;
+  box-shadow:0 12px 28px rgba(0,0,0,.32);
+}
 .deal-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
 .deal-card{
   display:flex;gap:14px;padding:15px;border-radius:20px;background:#fff;border:1px solid var(--line);
@@ -429,10 +433,11 @@ button.live-stat:hover{transform:translateY(-2px)}
 }
 .deal-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 .deal-thumb{
-  flex:0 0 64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:28px;
+  flex:0 0 64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:28px;overflow:hidden;
   background:linear-gradient(150deg,#FFF0D9,#FBE3C7);
   box-shadow:inset 0 0 0 1px rgba(180,130,60,.12);
 }
+.deal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .deal-body{min-width:0;flex:1}
 .deal-badges{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
 .pill-pct{background:#FCE7DC;color:var(--terra-deep);font-weight:900;font-size:11.5px;padding:2.5px 8px;border-radius:999px;letter-spacing:-.02em}
@@ -844,6 +849,7 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   .deal-hero-side{flex-direction:column;align-items:flex-start;gap:12px}
   .deal-hero-side .cta{width:100%}
   .deal-hero-emoji{font-size:38px}
+  .deal-hero-img{width:72px;height:72px;border-radius:16px}
   .sheet{width:100%;border-radius:24px 24px 0 0;padding:8px 16px calc(22px + env(safe-area-inset-bottom))}
   .sheet-actions{grid-template-columns:1fr}
   .navi-grid{gap:7px}
