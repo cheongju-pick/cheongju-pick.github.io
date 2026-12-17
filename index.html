@@ -209,7 +209,11 @@
    주소에 ?notrack 을 붙이면 집계하지 않습니다. */
 (function () {
   try {
-    if (location.search.indexOf('notrack') !== -1) return;
+    if (location.search.indexOf('notrack') !== -1) {
+      try { localStorage.setItem('pick_notrack', '1'); } catch (_) {}
+      return;
+    }
+    try { if (localStorage.getItem('pick_notrack') === '1') return; } catch (_) {}
     if (/bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|bingpreview|embedly|headless/i.test(navigator.userAgent)) return;
     var NS = 'cheongju-pick.github.io';
     var BASE = 'https://abacus.jasoncameron.dev/hit/' + NS + '/';
