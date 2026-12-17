@@ -459,31 +459,6 @@
       "date": "2026-12-17",
       "rank": 19,
       "cat": "living",
-      "name": "라뽐므 노르빅 호텔식 이불커버, 애쉬그레이",
-      "price": 26800,
-      "original": 80700,
-      "discount": 66,
-      "ratingCount": 5406,
-      "emoji": "🛌",
-      "features": [
-        "1장",
-        "상품평 5,406",
-        "66% 할인"
-      ],
-      "oneline": "호텔식 이불커버 한 장, 겨울 이불에 씌워 방 분위기를 바꾸기 좋습니다.",
-      "link": "https://link.coupang.com/a/jysQxg1PPw",
-      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/173700169378954-f2c96792-77aa-496a-9d60-1063466df8b6.jpg",
-      "productId": 7677596980,
-      "itemId": 371991439,
-      "vendorItemId": 3901828443,
-      "productUrl": "https://www.coupang.com/vp/products/7677596980?itemId=371991439&vendorItemId=3901828443",
-      "hot": false
-    },
-    {
-      "id": "d-1217-pm-20",
-      "date": "2026-12-17",
-      "rank": 20,
-      "cat": "living",
       "name": "라뽐므 노르빅 차렵이불",
       "price": 35700,
       "original": 110700,
@@ -502,6 +477,31 @@
       "itemId": 245380031,
       "vendorItemId": 3603381873,
       "productUrl": "https://www.coupang.com/vp/products/73841079?itemId=245380031&vendorItemId=3603381873",
+      "hot": false
+    },
+    {
+      "id": "d-1217-pm-20",
+      "date": "2026-12-17",
+      "rank": 20,
+      "cat": "living",
+      "name": "라뽐므 노르빅 호텔식 이불커버, 애쉬그레이",
+      "price": 26800,
+      "original": 80700,
+      "discount": 66,
+      "ratingCount": 5406,
+      "emoji": "🛌",
+      "features": [
+        "1장",
+        "상품평 5,406",
+        "66% 할인"
+      ],
+      "oneline": "호텔식 이불커버 한 장, 겨울 이불에 씌워 방 분위기를 바꾸기 좋습니다.",
+      "link": "https://link.coupang.com/a/jysQxg1PPw",
+      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/173700169378954-f2c96792-77aa-496a-9d60-1063466df8b6.jpg",
+      "productId": 7677596980,
+      "itemId": 371991439,
+      "vendorItemId": 3901828443,
+      "productUrl": "https://www.coupang.com/vp/products/7677596980?itemId=371991439&vendorItemId=3901828443",
       "hot": false
     },
     {
