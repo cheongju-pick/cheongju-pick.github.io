@@ -215,19 +215,41 @@
 <script>
 (function () {
   var PARTNER_URL = 'https://link.coupang.com/a/i2Ad2dkV3s';
-  var isAndroid = /Android/i.test(navigator.userAgent);
-  var ANDROID_INTENT_URL =
-    'intent://link.coupang.com/a/i2Ad2dkV3s#Intent;scheme=https;package=com.coupang.mobile;S.browser_fallback_url=' +
-    encodeURIComponent(PARTNER_URL) + ';end';
+  var COUPANG_APP_SCHEME = 'coupang://home?src=1139000&spec=10799999&addtag=900&ctag=HOME&lptag=AF6915822&pageType=HOME&pageValue=HOME';
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   var isLaunch = document.documentElement.classList.contains('is-launch');
   var panelInstall = document.getElementById('panelInstall');
 
-  // Android Chrome/PWA는 스크립트 자동 이동을 막으므로, 사용자 탭으로 앱을 여는 intent 링크를 씁니다.
-  var openHref = isAndroid ? ANDROID_INTENT_URL : PARTNER_URL;
+  // 모바일에서는 순수 coupang:// 딥링크로 쿠팡 앱만 직행 호출하고, 데스크톱에서만 제휴 웹 링크로 엽니다.
+  var openHref = isMobile ? COUPANG_APP_SCHEME : PARTNER_URL;
   var launchBtn = document.getElementById('launchBtn');
   var openDirectBtn = document.getElementById('openDirectBtn');
   if (launchBtn) launchBtn.setAttribute('href', openHref);
   if (openDirectBtn) openDirectBtn.setAttribute('href', openHref);
+
+  // 앱이 열리면 페이지가 백그라운드로 가므로(document.hidden) 또는 pagehide 시 폴백 타이머를 취소합니다.
+  var fallbackTimer = null;
+  function cancelFallback() {
+    if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) cancelFallback();
+  });
+  window.addEventListener('pagehide', cancelFallback);
+
+  function handleAppOpen(e) {
+    if (!isMobile) return;
+    e.preventDefault();
+    cancelFallback();
+    window.location.href = COUPANG_APP_SCHEME;
+    // 앱 미설치 시에만 1.5초 뒤 제휴 웹 링크로 넘어갑니다.
+    fallbackTimer = setTimeout(function () {
+      fallbackTimer = null;
+      if (!document.hidden) window.location.href = PARTNER_URL;
+    }, 1500);
+  }
+  if (launchBtn) launchBtn.addEventListener('click', handleAppOpen);
+  if (openDirectBtn) openDirectBtn.addEventListener('click', handleAppOpen);
 
   if (isLaunch) {
     // 홈 화면 앱으로 실행되면 자동 이동 없이 바로 버튼을 보여 줍니다.
