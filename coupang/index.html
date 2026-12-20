@@ -216,7 +216,10 @@
 (function () {
   var PARTNER_URL = 'https://link.coupang.com/a/i2Ad2dkV3s';
   var isAndroid = /Android/i.test(navigator.userAgent);
-  var ANDROID_INTENT_URL = 'intent://link.coupang.com/a/i2Ad2dkV3s#Intent;scheme=https;package=com.coupang.mobile;S.browser_fallback_url=' + encodeURIComponent(PARTNER_URL) + ';end';
+  var ANDROID_INTENT_URL =
+    'intent://home?src=1139000&spec=10799999&addtag=900&ctag=HOME&lptag=AF6915822&pageType=HOME&pageValue=HOME' +
+    '#Intent;scheme=coupang;package=com.coupang.mobile;S.browser_fallback_url=' +
+    encodeURIComponent(PARTNER_URL) + ';end';
   var isLaunch = document.documentElement.classList.contains('is-launch');
   var panelInstall = document.getElementById('panelInstall');
 
