@@ -75,13 +75,7 @@
   .panel-launch .icon { width: 116px; height: 116px; border-radius: 27px; }
   .launch-title { margin: 26px 0 6px; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
   .launch-sub { margin: 0 0 30px; font-size: 15px; color: var(--sub); }
-  .spinner {
-    width: 30px; height: 30px; margin: 0 auto 4px;
-    border: 3px solid var(--line); border-top-color: var(--red);
-    border-radius: 50%; animation: spin .8s linear infinite;
-  }
-  .is-ready .spinner { display: none; }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  .launch-web { margin-top: 18px; font-size: 13px; color: var(--sub); text-decoration: underline; text-underline-offset: 3px; }
 
   /* ── 일반 브라우저 설치 안내 ── */
   .panel-install { flex: 1; display: flex; flex-direction: column; }
@@ -158,7 +152,6 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
   @media (prefers-reduced-motion: reduce) {
-    .spinner { animation: none; }
     .btn { transition: none; }
   }
   @media (max-height: 640px) {
@@ -172,12 +165,12 @@
 <div class="wrap">
 
   <!-- 홈 화면 앱으로 실행됐을 때 -->
-  <main class="panel-launch" id="panelLaunch">
+  <main class="panel-launch is-ready" id="panelLaunch">
     <img class="icon" src="icon-192.png" alt="쿠팡" width="116" height="116">
-    <h1 class="launch-title" id="launchTitle">쿠팡으로 이동 중...</h1>
-    <p class="launch-sub" id="launchSub">잠시만 기다려 주세요.</p>
-    <div class="spinner" aria-hidden="true"></div>
-    <a class="btn btn-red" href="https://link.coupang.com/a/i2Ad2dkV3s" style="margin-top:22px">쿠팡 바로 열기</a>
+    <h1 class="launch-title" id="launchTitle">쿠팡 앱 열기</h1>
+    <p class="launch-sub" id="launchSub">아래 버튼을 누르면 쿠팡 앱이 바로 열려요.</p>
+    <a class="btn btn-red" id="launchBtn" href="https://link.coupang.com/a/i2Ad2dkV3s" rel="noopener" style="margin-top:22px">🛒 쿠팡 앱 열기</a>
+    <a class="launch-web" id="launchWeb" href="https://link.coupang.com/a/i2Ad2dkV3s" rel="noopener">웹으로 열기</a>
   </main>
 
   <!-- 일반 브라우저에서 처음 열었을 때: 설치 안내 -->
@@ -191,7 +184,7 @@
     <button class="btn btn-install" id="installBtn" type="button" hidden>📲 홈 화면에 바로 설치하기</button>
     <div class="install-done" id="installDone" hidden>✅ 홈 화면에 설치됐어요. 홈 화면의 ‘쿠팡’ 아이콘을 눌러 주세요.</div>
 
-    <a class="btn btn-red" href="https://link.coupang.com/a/i2Ad2dkV3s" rel="noopener">🛒 지금 바로 쿠팡 열기</a>
+    <a class="btn btn-red" id="openDirectBtn" href="https://link.coupang.com/a/i2Ad2dkV3s" rel="noopener">🛒 지금 바로 쿠팡 열기</a>
     <p class="cta-note">바로 열어도 되고, 홈 화면에 추가해 두면 다음부터 한 번에 열려요.</p>
 
     <section class="card" style="margin-top:16px" aria-labelledby="andTitle">
@@ -222,28 +215,21 @@
 <script>
 (function () {
   var PARTNER_URL = 'https://link.coupang.com/a/i2Ad2dkV3s';
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var ANDROID_INTENT_URL = 'intent://link.coupang.com/a/i2Ad2dkV3s#Intent;scheme=https;package=com.coupang.mobile;S.browser_fallback_url=' + encodeURIComponent(PARTNER_URL) + ';end';
   var isLaunch = document.documentElement.classList.contains('is-launch');
   var panelInstall = document.getElementById('panelInstall');
 
+  // Android Chrome/PWA는 스크립트 자동 이동을 막으므로, 사용자 탭으로 앱을 여는 intent 링크를 씁니다.
+  var openHref = isAndroid ? ANDROID_INTENT_URL : PARTNER_URL;
+  var launchBtn = document.getElementById('launchBtn');
+  var openDirectBtn = document.getElementById('openDirectBtn');
+  if (launchBtn) launchBtn.setAttribute('href', openHref);
+  if (openDirectBtn) openDirectBtn.setAttribute('href', openHref);
+
   if (isLaunch) {
-    var panelLaunch = document.getElementById('panelLaunch');
-    var title = document.getElementById('launchTitle');
-    var sub = document.getElementById('launchSub');
-
-    function showReady() {
-      panelLaunch.classList.add('is-ready');
-      title.textContent = '쿠팡을 열 준비가 됐어요';
-      sub.textContent = '아래 버튼을 누르면 쿠팡으로 이동해요.';
-    }
-
-    // 즉시 쿠팡으로 이동 (location.replace라서 기록에 이 페이지가 남지 않음)
-    window.location.replace(PARTNER_URL);
-
-    // 전환이 늦어지거나 뒤로 가기로 돌아오면 대기 화면 대신 버튼이 보이도록
-    window.addEventListener('pageshow', function (ev) {
-      if (ev.persisted) showReady();
-    });
-    setTimeout(showReady, 2500);
+    // 홈 화면 앱으로 실행되면 자동 이동 없이 바로 버튼을 보여 줍니다.
+    document.getElementById('panelLaunch').classList.add('is-ready');
   } else {
     // ── 일반 브라우저: 설치 안내 ──
     var installBtn = document.getElementById('installBtn');
