@@ -1,7 +1,7 @@
 /* 쿠팡 바로가기 PWA 서비스 워커
    - 홈 화면 추가(설치) 조건을 채우기 위한 최소 구성입니다.
    - 같은 주소의 페이지는 네트워크를 먼저 보고, 인터넷이 없을 때만 저장해 둔 사본을 씁니다. */
-const CACHE = 'coupang-shortcut-v3';
+const CACHE = 'coupang-shortcut-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
