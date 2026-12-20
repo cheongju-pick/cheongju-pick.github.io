@@ -227,26 +227,10 @@
   if (launchBtn) launchBtn.setAttribute('href', openHref);
   if (openDirectBtn) openDirectBtn.setAttribute('href', openHref);
 
-  // 앱이 열리면 페이지가 백그라운드로 가므로(document.hidden) 또는 pagehide 시 폴백 타이머를 취소합니다.
-  var fallbackTimer = null;
-  function cancelFallback() {
-    if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
-  }
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) cancelFallback();
-  });
-  window.addEventListener('pagehide', cancelFallback);
-
   function handleAppOpen(e) {
     if (!isMobile) return;
     e.preventDefault();
-    cancelFallback();
     window.location.href = COUPANG_APP_SCHEME;
-    // 앱 미설치 시에만 1.5초 뒤 제휴 웹 링크로 넘어갑니다.
-    fallbackTimer = setTimeout(function () {
-      fallbackTimer = null;
-      if (!document.hidden) window.location.href = PARTNER_URL;
-    }, 1500);
   }
   if (launchBtn) launchBtn.addEventListener('click', handleAppOpen);
   if (openDirectBtn) openDirectBtn.addEventListener('click', handleAppOpen);
