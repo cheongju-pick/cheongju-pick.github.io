@@ -10,12 +10,15 @@ python3 scripts/fetch_gas.py
 echo "▸ 데이터 검사"
 python3 scripts/check_site.py >/dev/null
 
+echo "▸ 정적 SEO 랜딩 페이지·sitemap 갱신"
+python3 scripts/build_seo.py >/dev/null
+
 if [ "${DRY:-0}" = "1" ]; then
   echo "▸ DRY: 커밋/푸시 생략"
   exit 0
 fi
 
-git add data/gas.json data/meta.json
+git add data/gas.json data/meta.json sitemap.xml index.html gas life bus benefits festivals news deals
 if git diff --cached --quiet; then
   echo "▸ 바뀐 가격 없음 (커밋 생략)"
   exit 0
