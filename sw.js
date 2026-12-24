@@ -2,7 +2,7 @@
    - 홈 화면에 추가(설치)가 브라우저 기본 '앱 설치'로 한 번에 되도록 등록합니다.
    - 화면은 항상 네트워크를 먼저 보고(최신 유지), 네트워크가 없을 때만 저장해 둔 사본을 씁니다.
      그래서 데이터·글을 고쳐 올리면 캐시를 지우지 않아도 바로 새 화면이 보입니다. */
-const SW_VERSION = '20261225-cta1';
+const SW_VERSION = '20261225-seo1';
 const CACHE = 'cheongju-pick-' + SW_VERSION;
 const CORE = ['./', './index.html'];
 

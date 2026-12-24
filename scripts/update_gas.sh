@@ -18,7 +18,7 @@ if [ "${DRY:-0}" = "1" ]; then
   exit 0
 fi
 
-git add data/gas.json data/meta.json sitemap.xml index.html gas life bus benefits festivals news deals
+git add data/gas.json data/meta.json sitemap.xml llms.txt index.html gas life bus benefits festivals news deals
 if git diff --cached --quiet; then
   echo "▸ 바뀐 가격 없음 (커밋 생략)"
   exit 0

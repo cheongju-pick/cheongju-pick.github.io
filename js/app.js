@@ -2400,7 +2400,7 @@
   }
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261225-cta1', { scope: './', updateViaCache: 'none' }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=20261225-seo1', { scope: './', updateViaCache: 'none' }).catch(() => {});
     });
   }
 

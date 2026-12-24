@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cheongju-pick.github.io"
 OG_IMAGE = SITE + "/assets/og.jpg"
-SEO_CSS = "/css/seo.css?v=20261225-cta1"
+SEO_CSS = "/css/seo.css?v=20261225-seo1"
 GA_ID = "G-964KDGKRSV"
 HOME_TITLE = "청주 맛집·주유소·버스·할인·청약 총정리 | 청주픽"
 HOME_KEYWORDS = (
@@ -181,6 +181,33 @@ DEAL_CTA = {
     "news/cheongyak/": ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
     "news/":           ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
     "benefits/":       ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    # 구별 주유소 최저가
+    "gas/sangdang/":   ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    "gas/seowon/":     ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    "gas/heungdeok/":  ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    "gas/cheongwon/":  ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    # 야간·휴일 병원·약국
+    "life/night-pharmacy/": ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/night-hospital/": ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    # 구별 생활정보
+    "life/sangdang/":  ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/seowon/":    ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/heungdeok/": ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/cheongwon/": ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    # 버스 노선 종류별
+    "bus/express/":    ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "bus/metro/":      ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "bus/trunk/":      ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "bus/branch/":     ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "bus/circle/":     ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "bus/call/":       ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    # 할인·이벤트 분야별
+    "benefits/cheongju/":   ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "benefits/delivery/":   ("market", "장보기·간식·캠핑·나들이 특가 보기"),
+    "benefits/franchise/":  ("market", "안주·간식·장보기·나들이 특가 보기"),
+    "benefits/telecom/":    ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "benefits/oliveyoung/": ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "benefits/cvs/":        ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
 }
 
 
@@ -499,6 +526,66 @@ def region_counts(xs):
     c = Counter(x.get("region") for x in xs)
     return [c.get(k, 0) for k in REGION_KEYS]
 
+# ── 영업시간 표시 도우미 (야간·휴일 병원·약국, 구별 생활정보 페이지) ──────
+DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+DAY_KO = {"mon": "월", "tue": "화", "wed": "수", "thu": "목", "fri": "금", "sat": "토", "sun": "일"}
+
+
+def day_times(v):
+    if not v:
+        return ""
+    return ", ".join(f"{v[i]}~{v[i + 1]}" for i in range(0, len(v), 2))
+
+
+def hours_summary(x):
+    """영업시간 dict를 '매일 09:00~23:00' 같은 짧은 문장으로 바꾼다."""
+    if x.get("always"):
+        return "24시간"
+    h = x.get("hours") or {}
+    groups = []
+    for d in DAY_KEYS:
+        key = tuple(h.get(d) or [])
+        if groups and groups[-1][0] == key:
+            groups[-1][1].append(d)
+        else:
+            groups.append([key, [d]])
+    parts = []
+    for key, ds in groups:
+        if not key:
+            continue
+        if len(ds) == 7:
+            label = "매일"
+        elif ds == ["mon", "tue", "wed", "thu", "fri"]:
+            label = "평일"
+        elif ds == ["sat", "sun"]:
+            label = "주말"
+        elif len(ds) > 1:
+            label = f"{DAY_KO[ds[0]]}~{DAY_KO[ds[-1]]}"
+        else:
+            label = DAY_KO[ds[0]]
+        parts.append(f"{label} {day_times(key)}")
+    text = " / ".join(parts) if parts else "정기 휴무"
+    note = (x.get("hoursNote") or "").strip()
+    if note:
+        text += f" · {clip(note, 46)}"
+    return text
+
+
+def opens_late(x):
+    """22시 이후까지 영업하거나 20시 이후에 여는 날이 있는지."""
+    for v in (x.get("hours") or {}).values():
+        if not v:
+            continue
+        for i in range(0, len(v), 2):
+            o, c = v[i], v[i + 1]
+            if c in ("24:00", "00:00") or c >= "22:00" or o >= "20:00":
+                return True
+    return False
+
+
+def opens_sunday(x):
+    return bool((x.get("hours") or {}).get("sun"))
+
 
 # ══════════════════════════════════════════════════════════════
 # 1) /gas/ — 청주 최저가 주유소·LPG
@@ -573,7 +660,7 @@ def build_gas():
     gu_rows = []
     for gk in REGION_KEYS:
         gu = REGION_KO[gk]
-        row = [f"<b>{gu}</b>"]
+        row = [f'<a href="/gas/{gk}/"><b>{gu}</b></a>']
         for prod in ("gasoline", "diesel", "premium", "lpg"):
             xs = [x for x in gas_by_prod[prod] if x.get("gu") == gu]
             if xs:
@@ -584,7 +671,19 @@ def build_gas():
     sections.append(sec(
         "by-gu", "구별 유종 최저가",
         table(["구", "휘발유", "경유", "고급휘발유", "LPG"], gu_rows),
-        note="같은 구 안에서 유종별 가장 낮은 신고가입니다."
+        note="같은 구 안에서 유종별 가장 낮은 신고가입니다. 구 이름을 누르면 구별 주유소 전체 목록으로 이동합니다."
+    ))
+    gu_cards = []
+    for gk in REGION_KEYS:
+        gxs = [x for x in gas_items if x.get("guKey") == gk]
+        gys = sorted([x for x in gxs if (x.get("prices") or {}).get("gasoline")], key=lambda x: x["prices"]["gasoline"])
+        gu_cards.append(
+            f'<a href="/gas/{gk}/"><b>{REGION_KO[gk]} 주유소 최저가</b>'
+            f'<span>{len(gxs)}곳' + (f" · 휘발유 {fmt(gys[0]['prices']['gasoline'])}원~" if gys else "") + "</span></a>"
+        )
+    sections.append(sec(
+        "gu-links", "구별 주유소 최저가 페이지",
+        '<div class="sx-grid">' + "".join(gu_cards) + "</div>"
     ))
     faq = [
         ("청주에서 휘발유가 가장 싼 주유소는 어디인가요?",
@@ -844,7 +943,7 @@ def build_bus():
         fst = sorted([x["first"] for x in xs if x.get("first")])
         lst = sorted([x["last"] for x in xs if x.get("last")])
         grp_rows.append([
-            f"<b>{BUS_GROUP[g]}</b>", f"{len(xs)}개",
+            f'<a href="/bus/{g}/"><b>{BUS_GROUP[g]}</b></a>', f"{len(xs)}개",
             esc(fst[0]) if fst else "—", esc(lst[-1]) if lst else "—",
         ])
     # 주요 노선 FAQ용
@@ -905,6 +1004,12 @@ def build_bus():
         "sections": [
             sec("groups", "노선 종류별 현황",
                 table(["구분", "노선 수", "가장 이른 첫차", "가장 늦은 막차"], grp_rows, num_cols=(1, 2, 3))),
+            sec("group-links", "노선 종류별 페이지",
+                '<div class="sx-grid">' + "".join(
+                    f'<a href="/bus/{g}/"><b>{BUS_GROUP[g]}{"" if g == "call" else " 버스"}</b>'
+                    f'<span>{len([x for x in bus_items if x.get("group") == g])}개 노선</span></a>'
+                    for g in BUS_GROUP_ORDER
+                ) + "</div>"),
             sec("all-routes", f"청주 버스 {n_bus}개 노선 첫차·막차 전체 목록",
                 table(["번호", "구분", "기점 → 종점", "첫차", "막차", "배차"], rows),
                 note=f"{ko_date(bus_doc['updated'])} 확인 기준 · 기점 출발 시각 · 노선 개편에 따라 달라질 수 있음"),
@@ -938,7 +1043,7 @@ def build_benefits():
         if not xs:
             continue
         cat_rows.append([
-            f"<b>{BEN_CAT[c]}</b>", f"{len(xs)}건",
+            f'<a href="/benefits/{c}/"><b>{BEN_CAT[c]}</b></a>', f"{len(xs)}건",
             f'<a href="/#/benefits?bcat={c}">청주픽에서 보기 →</a>',
         ])
     cheongju = [b for b in ben_items if b.get("category") == "cheongju"]
@@ -1488,6 +1593,9 @@ def build_life_hub():
         ("/life/mart/", "청주 마트·시장", f"{fmt(len(places_by['mart']))}곳 · 대형마트·하나로마트"),
         ("/life/outing/", "청주 아이랑·나들이", f"{fmt(len(outing))}곳 · 청주 {len(outing_cj)}곳"),
         ("/life/admin/", "청주 생활·행정", f"{fmt(len(places_by['life']))}곳 · 주민센터·도서관·경찰서"),
+        ("/life/night-pharmacy/", "청주 심야·공휴일 약국", "24시간·야간·일요일"),
+        ("/life/night-hospital/", "청주 야간·휴일 병원", "응급실·야간진료·일요일"),
+        *[(f"/life/{gk}/", f"청주 {REGION_KO[gk]} 생활정보", f"{fmt(sum(1 for x in places if x.get('region') == gk))}곳") for gk in REGION_KEYS],
     ]
     il_items = [{"name": name, "url": SITE + href.rstrip("/"), "description": sub} for href, name, sub in related]
     return {
@@ -1747,6 +1855,7 @@ def build_medical():
         "related": [
             ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
             ("/life/pharmacy/", "청주 약국", f"{fmt(len(places_by['pharmacy']))}곳 · 24시간 2곳"),
+            ("/life/night-hospital/", "청주 야간·휴일 병원", "응급실·야간진료·일요일 진료"),
             ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
             ("/life/cafe/", "청주 카페·빵집", f"{fmt(len(places_by['cafe']))}곳"),
             ("/life/mart/", "청주 마트·시장", f"{fmt(len(places_by['mart']))}곳"),
@@ -1827,6 +1936,7 @@ def build_pharmacy():
         "related": [
             ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
             ("/life/medical/", "청주 병원·의원", f"{fmt(len(places_by['medical']))}곳 · 응급실 9곳"),
+            ("/life/night-pharmacy/", "청주 심야·공휴일 약국", "24시간·야간·일요일"),
             ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
             ("/life/mart/", "청주 마트·시장", f"{fmt(len(places_by['mart']))}곳"),
             ("/life/admin/", "청주 생활·행정", f"{fmt(len(places_by['life']))}곳"),
@@ -2093,6 +2203,873 @@ def build_admin():
 
 
 # ══════════════════════════════════════════════════════════════
+# 20) /gas/{구}/ — 구별 주유소·LPG 최저가 (상당·서원·흥덕·청원)
+# ══════════════════════════════════════════════════════════════
+def build_gas_gu(gk):
+    gu = REGION_KO[gk]
+    xs = [x for x in gas_items if x.get("guKey") == gk]
+    ranked = sorted(
+        xs,
+        key=lambda x: (
+            (x.get("prices") or {}).get("gasoline", 10 ** 6),
+            (x.get("prices") or {}).get("diesel", 10 ** 6),
+            x.get("name", ""),
+        ),
+    )
+    by_prod = {
+        p: sorted([x for x in xs if (x.get("prices") or {}).get(p)], key=lambda x: (x["prices"][p], x.get("name", "")))
+        for p in ("gasoline", "diesel", "premium", "lpg")
+    }
+    gl = by_prod["gasoline"][0]
+    dl = by_prod["diesel"][0]
+    pl = by_prod["premium"][0] if by_prod["premium"] else None
+    ll = by_prod["lpg"][0] if by_prod["lpg"] else None
+    station_n = sum(1 for x in xs if x.get("kind") != "lpg")
+    lpg_n = sum(1 for x in xs if x.get("kind") == "lpg")
+    self_n = sum(1 for x in xs if x.get("self"))
+    bp = {p: len(by_prod[p]) for p in by_prod}
+
+    tiles = [
+        ("휘발유 최저가", f"{fmt(gl['prices']['gasoline'])}원", gl["name"]),
+        ("경유 최저가", f"{fmt(dl['prices']['diesel'])}원", dl["name"]),
+        ("LPG 최저가", (f"{fmt(ll['prices']['lpg'])}원" if ll else "—"),
+         (ll["name"] if ll else "LPG 가격 공개 없음")),
+        (f"{gu} 주유소·LPG", f"{len(xs)}곳", f"주유소 {station_n} · LPG {lpg_n} · 셀프 {self_n}"),
+    ]
+    intro = [
+        f"<p>청주 {gu}에는 주유소 {station_n}곳과 LPG충전소 {lpg_n}곳, 모두 <b>{len(xs)}곳</b>이 있습니다. "
+        f"{gas_when} 오피넷 공시 기준 휘발유 최저가는 {esc(gl['name'])} {fmt(gl['prices']['gasoline'])}원, "
+        f"경유는 {esc(dl['name'])} {fmt(dl['prices']['diesel'])}원"
+        + (f", 고급휘발유는 {esc(pl['name'])} {fmt(pl['prices']['premium'])}원" if pl else "")
+        + (f", LPG는 {esc(ll['name'])} {fmt(ll['prices']['lpg'])}원" if ll else "") + "입니다.</p>",
+        f"<p>표의 가격은 각 주유소가 오피넷에 마지막으로 신고한 리터당 가격입니다. {gu} 셀프 주유소는 {self_n}곳이고, "
+        f"가격이 공개된 곳은 휘발유 {bp['gasoline']}곳·경유 {bp['diesel']}곳·고급휘발유 {bp['premium']}곳·LPG {bp['lpg']}곳입니다. "
+        f"청주 전역 최저가는 <a href=\"/gas/\">청주 최저가 주유소 페이지</a>에서, 전기차 충전소는 <a href=\"/gas/ev/\">{fmt(ev_counts['total'])}곳</a>, "
+        f"수소충전소는 <a href=\"/gas/h2/\">{h2_counts['total']}곳</a> 페이지에서 확인하세요.</p>",
+    ]
+
+    stat_rows = []
+    for p in ("gasoline", "diesel", "premium", "lpg"):
+        ys = by_prod[p]
+        if not ys:
+            stat_rows.append([f"<b>{GAS_LABEL[p]}</b>", "0곳", "—", "—", "—"])
+            continue
+        prices = [y["prices"][p] for y in ys]
+        stat_rows.append([
+            f"<b>{GAS_LABEL[p]}</b>", f"{fmt(len(ys))}곳",
+            f"{fmt(min(prices))}원 <span class=\"sx-muted\">({esc(ys[0]['name'])})</span>",
+            f"{fmt(max(prices))}원", f"{fmt(round(sum(prices) / len(prices)))}원",
+        ])
+    brand_rows = []
+    for brand, cnt in Counter(x.get("brand") or "기타" for x in xs).most_common():
+        ys = [x for x in by_prod["gasoline"] if (x.get("brand") or "기타") == brand]
+        low = (f"{fmt(ys[0]['prices']['gasoline'])}원 <span class=\"sx-muted\">({esc(ys[0]['name'])})</span>" if ys else "—")
+        brand_rows.append([f"<b>{esc(brand)}</b>", f"{cnt}곳", low])
+    rows = []
+    for i, x in enumerate(ranked, 1):
+        prices = x.get("prices") or {}
+        self_tag = ' <span class="sx-pill open">셀프</span>' if x.get("self") else ""
+        price_cells = [f"<b>{fmt(prices[p])}</b>" if prices.get(p) else "—" for p in ("gasoline", "diesel", "premium", "lpg")]
+        rows.append([
+            f'<span class="sx-rank{" top" if i <= 3 else ""}">{i}</span>',
+            f"<b>{esc(x['name'])}</b>{self_tag}<br><span class=\"sx-muted\">{esc(x.get('addr', ''))}</span>",
+            esc(x.get("brand", "—") or "—"),
+            *price_cells,
+        ])
+    sections = [
+        sec("summary", f"{gu} 유종별 가격 현황",
+            table(["유종", "가격 공개", "최저가", "최고가", "평균"], stat_rows, num_cols=(1, 2, 3, 4)),
+            note=f"{esc(gas_when)} 오피넷 공시 기준 · 리터당 가격"),
+        sec("by-brand", f"{gu} 브랜드별 주유소",
+            table(["브랜드", "곳 수", "휘발유 최저가"], brand_rows, num_cols=(1,))),
+        sec("all", f"{gu} 주유소·LPG {len(xs)}곳 전체 목록",
+            table(["순위", "주유소", "브랜드", "휘발유", "경유", "고급휘발유", "LPG"], rows, num_cols=(3, 4, 5, 6)),
+            note=f"{esc(gas_when)} 오피넷 공시 기준 · 리터당 가격(원/L) · 휘발유 가격이 낮은 순서 · 가격 미공개는 —"),
+    ]
+    g2 = by_prod["gasoline"][1] if len(by_prod["gasoline"]) > 1 else None
+    g3 = by_prod["gasoline"][2] if len(by_prod["gasoline"]) > 2 else None
+    faq = [
+        (f"{gu}에서 휘발유가 가장 싼 주유소는 어디인가요?",
+         f"{gas_when} 오피넷 공시 기준 {gl['name']}이 리터당 {fmt(gl['prices']['gasoline'])}원으로 가장 쌉니다."
+         + (f" 이어 {g2['name']} {fmt(g2['prices']['gasoline'])}원" if g2 else "")
+         + (f", {g3['name']} {fmt(g3['prices']['gasoline'])}원" if g3 else "") + " 순입니다."),
+        (f"{gu} 주유소·LPG 충전소는 모두 몇 곳인가요?",
+         f"주유소 {station_n}곳과 LPG충전소 {lpg_n}곳을 합쳐 {len(xs)}곳입니다. 셀프 주유소는 {self_n}곳이고, "
+         f"유종별 가격 공개 곳은 휘발유 {bp['gasoline']}곳·경유 {bp['diesel']}곳·고급휘발유 {bp['premium']}곳·LPG {bp['lpg']}곳입니다."),
+        (f"{gu} LPG 충전소 최저가는 얼마인가요?",
+         (f"{ll['name']}이 리터당 {fmt(ll['prices']['lpg'])}원으로 {gu}에서 가장 쌉니다. LPG 가격이 공개된 곳은 {bp['lpg']}곳입니다."
+          if ll else f"{gu}에는 LPG 가격이 공개된 충전소가 없습니다.")),
+        (f"{gu} 주유소 가격은 언제 기준인가요?",
+         f"한국석유공사 오피넷 공시를 매일 새벽에 반영합니다. 이 페이지는 {gas_when} 기준이며, 실제 주유 전 가격은 청주픽 주유소 탭에서 한 번 더 확인하세요."),
+    ]
+    il_items = [{
+        "name": f"휘발유 {i}위 {x['name']} {fmt(x['prices']['gasoline'])}원",
+        "url": f"{SITE}/#/gas?gu={gk}",
+        "description": f"{gu} · {x.get('brand', '') or '브랜드 미상'} · {x.get('addr', '')}",
+    } for i, x in enumerate(by_prod["gasoline"][:5], 1)]
+    other_gu = []
+    for ok in REGION_KEYS:
+        if ok == gk:
+            continue
+        oxs = [x for x in gas_items if x.get("guKey") == ok]
+        ogs = sorted([x for x in oxs if (x.get("prices") or {}).get("gasoline")], key=lambda x: x["prices"]["gasoline"])
+        other_gu.append((
+            f"/gas/{ok}/", f"{REGION_KO[ok]} 주유소 최저가",
+            (f"{len(oxs)}곳 · 휘발유 {fmt(ogs[0]['prices']['gasoline'])}원~" if ogs else f"{len(oxs)}곳"),
+        ))
+    h2_low = min([s["price"] for s in h2_items if s.get("price")] or [0])
+    related = [
+        ("/gas/", "청주 최저가 주유소·LPG 전체", f"{gas_counts['total']}곳 · {gas_updated} 기준"),
+        *other_gu,
+        ("/gas/ev/", "청주 전기차 충전소", f"{fmt(ev_counts['total'])}곳 · 충전기 {fmt(ev_counts['chargers'])}기"),
+        ("/gas/h2/", "청주 수소충전소", f"{h2_counts['total']}곳 · {fmt(h2_low)}원~"),
+    ]
+    return {
+        "path": f"gas/{gk}/", "url": SITE + f"/gas/{gk}/", "updated": gas_updated,
+        "title": f"{gu} 최저가 주유소·LPG 가격 비교 ({len(xs)}곳, 휘발유 {fmt(gl['prices']['gasoline'])}원~) | 청주픽",
+        "desc": f"청주 {gu} 주유소·LPG 충전소 {len(xs)}곳의 휘발유·경유·고급휘발유·LPG 가격을 비교합니다. {gas_when} 오피넷 공시 기준 휘발유 최저 {fmt(gl['prices']['gasoline'])}원({gl['name']}), 경유 {fmt(dl['prices']['diesel'])}원"
+                + (f", 고급휘발유 {fmt(pl['prices']['premium'])}원" if pl else "")
+                + (f", LPG {fmt(ll['prices']['lpg'])}원" if ll else "")
+                + f". {gu} 주유소 {len(xs)}곳 전체 목록과 브랜드별 현황까지.",
+        "ogdesc": f"청주 {gu} 주유소 {len(xs)}곳 가격 비교. {gas_updated} 기준 휘발유 최저 {fmt(gl['prices']['gasoline'])}원({gl['name']}), 경유 {fmt(dl['prices']['diesel'])}원"
+                  + (f", LPG {fmt(ll['prices']['lpg'])}원" if ll else "") + "~",
+        "keywords": f"{gu} 주유소, 청주 {gu} 최저가 주유소, {gu} 휘발유 최저가, {gu} 경유 가격, {gu} LPG 충전소, {gu} 고급휘발유, 청주 주유소 비교, 청주픽",
+        "kicker": f"⛽ 청주 {gu} 주유소 · 최저가",
+        "h1": f"{gu} 최저가 주유소·LPG 가격 비교",
+        "lead": f"청주 {gu} 주유소 {station_n}곳과 LPG충전소 {lpg_n}곳, 모두 {len(xs)}곳의 휘발유·경유·고급휘발유·LPG 가격을 정리했습니다. {gas_when} 오피넷 공시 기준 가장 싼 주유소와 브랜드별 현황을 확인하세요.",
+        "meta_line": f"{gu} 주유소·LPG {len(xs)}곳 · {gas_when} 오피넷 기준 · 매일 새벽 갱신",
+        "cta_href": f"/#/gas?gu={gk}", "cta_label": f"청주픽 메인에서 {gu} 주유소 찾기 →",
+        "hd_meta": f"{gu} 주유소·LPG {len(xs)}곳 · {gas_updated}",
+        "crumbs": [("청주픽", SITE + "/"), ("주유소·충전소", SITE + "/gas/"), (f"{gu} 주유소", SITE + f"/gas/{gk}/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": f"{gu} 휘발유 최저가 주유소", "items": il_items},
+        "related": related,
+        "source": "한국석유공사 오피넷(www.opinet.co.kr) 공시 가격을 청주픽 스크립트로 수집했습니다.",
+        "disclaimer": "주유소 가격은 각 사가 오피넷에 신고한 값이라 실제 판매가와 다를 수 있습니다. 주유 전 공식 가격을 확인하세요.",
+        "priority": "0.9", "changefreq": "daily",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# 21) /life/night-pharmacy/ — 청주 심야·공휴일·24시간 약국
+# ══════════════════════════════════════════════════════════════
+def build_night_pharmacy():
+    xs = places_by["pharmacy"]
+    updated = places_doc.get("updated", "2026-12-10")
+
+    def order(x):
+        return (REGION_KEYS.index(x.get("region")) if x.get("region") in REGION_KEYS else 9, x.get("name", ""))
+
+    always = sorted([x for x in xs if x.get("always")], key=order)
+    night_tag = [x for x in xs if "야간진료" in (x.get("tags") or []) or "심야" in (x.get("tags") or [])]
+    late = [x for x in xs if opens_late(x)]
+    night_ids = {x["id"] for x in night_tag} | {x["id"] for x in late} | {x["id"] for x in always}
+    hol_ids = {x["id"] for x in xs if "공휴일약국" in (x.get("tags") or []) or opens_sunday(x)}
+    night = sorted([x for x in xs if x["id"] in night_ids], key=order)
+    hol = sorted([x for x in xs if x["id"] in hol_ids], key=order)
+
+    def ph_row(x):
+        tags = []
+        if x.get("always"):
+            tags.append('<span class="sx-pill open">24시간</span>')
+        if "야간진료" in (x.get("tags") or []) or "심야" in (x.get("tags") or []):
+            tags.append('<span class="sx-pill warm">야간</span>')
+        if "공휴일약국" in (x.get("tags") or []) or opens_sunday(x):
+            tags.append('<span class="sx-pill">일·공휴일</span>')
+        name = f"<b>{esc(x['name'])}</b>" + ((" " + " ".join(tags)) if tags else "")
+        return [
+            name,
+            esc(REGION_KO.get(x.get("region"), "")),
+            esc(x.get("phone") or "—"),
+            esc(hours_summary(x)),
+            esc(x.get("addr", "")),
+        ]
+
+    reg_rows = []
+    for gk in REGION_KEYS:
+        gxs = [x for x in xs if x.get("region") == gk]
+        reg_rows.append([
+            f"<b>{REGION_KO[gk]}</b>", f"{fmt(len(gxs))}곳",
+            f"{fmt(sum(1 for x in night if x.get('region') == gk))}곳",
+            f"{fmt(sum(1 for x in hol if x.get('region') == gk))}곳",
+            f"{fmt(sum(1 for x in always if x.get('region') == gk))}곳",
+        ])
+    always_names = ", ".join(f"{x['name']}({REGION_KO.get(x.get('region'), '')})" for x in always)
+    tiles = [
+        ("24시간 약국", f"{len(always)}곳", always_names or "—"),
+        ("야간·심야 약국", f"{len(night)}곳", f"야간진료·심야 {len(night_tag)}곳 등"),
+        ("일요일·공휴일", f"{len(hol)}곳", "공휴일약국·일요일 운영"),
+        ("전체 약국", f"{fmt(len(xs))}곳", f"{updated} 기준"),
+    ]
+    intro = [
+        f"<p>{ko_date(updated)} 기준 청주 약국 {fmt(len(xs))}곳 가운데 밤이나 휴일에 문을 여는 약국을 따로 모았습니다. "
+        f"24시간 운영 약국은 {len(always)}곳({esc(always_names)})이고, 야간진료·심야 표시가 있거나 20시 이후에 여는 약국은 중복 없이 <b>{len(night)}곳</b>, "
+        f"공휴일약국 표시가 있거나 일요일 진료 시간이 등록된 약국은 <b>{len(hol)}곳</b>입니다.</p>",
+        f"<p>약국 영업시간은 카카오맵·공공 데이터에 등록된 값을 기준으로 정리했습니다. 공휴일·심야 운영은 약국 사정에 따라 바뀔 수 있으니 방문 전에 표의 전화번호로 확인하세요. "
+        f"전체 약국과 24시간 약국은 <a href=\"/life/pharmacy/\">청주 약국 페이지</a>, 병원·응급실은 <a href=\"/life/night-hospital/\">청주 야간·휴일 병원 페이지</a>에 있습니다.</p>",
+    ]
+    sections = [
+        sec("always", f"24시간 약국 {len(always)}곳",
+            table(["약국", "구", "전화", "영업시간", "주소"], [ph_row(x) for x in always]),
+            note="24시간 운영으로 등록된 약국입니다. 심야 출입·조제 가능 여부는 전화로 확인하세요."),
+        sec("night", f"야간·심야 약국 {len(night)}곳",
+            table(["약국", "구", "전화", "영업시간", "주소"], [ph_row(x) for x in night]),
+            note=f"야간진료·심야 표시 {len(night_tag)}곳, 22시 이후까지 영업하거나 20시 이후 여는 곳 {len(late)}곳, 24시간 {len(always)}곳을 중복 없이 합친 목록입니다."),
+        sec("holiday", f"일요일·공휴일 약국 {len(hol)}곳",
+            table(["약국", "구", "전화", "영업시간", "주소"], [ph_row(x) for x in hol]),
+            note="공휴일약국 표시가 있거나 일요일 영업시간이 등록된 약국입니다. 공휴일 운영 여부는 방문 전에 확인하세요."),
+        sec("by-gu", "구별 약국·야간·공휴일 현황",
+            table(["구", "전체 약국", "야간·심야", "일요일·공휴일", "24시간"], reg_rows, num_cols=(1, 2, 3, 4))),
+    ]
+    n_heung = sum(1 for x in night if x.get("region") == "heungdeok")
+    n_seo = sum(1 for x in night if x.get("region") == "seowon")
+    n_sang = sum(1 for x in night if x.get("region") == "sangdang")
+    n_cheong = sum(1 for x in night if x.get("region") == "cheongwon")
+    h_heung = sum(1 for x in hol if x.get("region") == "heungdeok")
+    h_seo = sum(1 for x in hol if x.get("region") == "seowon")
+    h_sang = sum(1 for x in hol if x.get("region") == "sangdang")
+    h_cheong = sum(1 for x in hol if x.get("region") == "cheongwon")
+    faq = [
+        ("청주 24시간 약국은 어디에 있나요?",
+         ", ".join(f"{x['name']}({x.get('addr', '')}, {x.get('phone', '')})" for x in always)
+         + f" 등 {len(always)}곳이 24시간으로 등록되어 있습니다. 심야·공휴일 운영은 바뀔 수 있으니 방문 전 전화로 확인하세요."),
+        ("청주 심야·야간 약국은 몇 곳인가요?",
+         f"야간진료·심야 표시 {len(night_tag)}곳, 22시 이후까지 영업하거나 20시 이후 여는 곳 {len(late)}곳, 24시간 {len(always)}곳을 중복 없이 합쳐 {len(night)}곳입니다. "
+         f"흥덕구 {fmt(n_heung)}곳으로 가장 많고, 서원구 {fmt(n_seo)}곳, 상당구 {fmt(n_sang)}곳, 청원구 {fmt(n_cheong)}곳입니다."),
+        ("일요일·공휴일에 문 여는 약국은 몇 곳인가요?",
+         f"공휴일약국 표시가 있거나 일요일 영업시간이 등록된 약국은 {len(hol)}곳입니다. 흥덕구 {fmt(h_heung)}곳, 서원구 {fmt(h_seo)}곳, 상당구 {fmt(h_sang)}곳, 청원구 {fmt(h_cheong)}곳 순입니다."),
+        ("약국 영업시간은 언제 기준인가요?",
+         f"{ko_date(updated)} 기준이며, 영업시간·휴무는 바뀔 수 있습니다. 방문 전에 표의 전화번호로 확인하세요."),
+    ]
+    il_items = [{
+        "name": x["name"],
+        "url": x.get("map") if str(x.get("map", "")).startswith("http") else f"{SITE}/#/life?cat=pharmacy",
+        "description": clip(f"{REGION_KO.get(x.get('region'), '')} · {hours_summary(x)} · {x.get('phone', '')}", 140),
+    } for x in always + [y for y in night if y["id"] not in {z["id"] for z in always}][:10]]
+    return {
+        "path": "life/night-pharmacy/", "url": SITE + "/life/night-pharmacy/", "updated": updated,
+        "title": f"청주 심야·공휴일 약국 총정리 (24시간 {len(always)}곳·야간 {len(night)}곳) | 청주픽",
+        "desc": f"청주에서 밤늦게나 일요일·공휴일에 문 여는 약국을 정리했습니다. 24시간 약국 {len(always)}곳, 야간·심야 약국 {len(night)}곳, 일요일·공휴일 약국 {len(hol)}곳의 위치·전화번호·영업시간을 구별로 확인하세요. {updated} 기준.",
+        "ogdesc": f"청주 심야·공휴일 약국 총정리. 24시간 {len(always)}곳·야간·심야 {len(night)}곳·일요일·공휴일 {len(hol)}곳 위치·전화·영업시간.",
+        "keywords": "청주 24시간 약국, 청주 심야 약국, 청주 야간 약국, 청주 공휴일 약국, 청주 일요일 약국, 흥덕구 약국, 상당구 약국, 청주픽",
+        "kicker": "💊 청주 심야·공휴일 약국",
+        "h1": "청주 심야·공휴일 약국 총정리",
+        "lead": f"청주 약국 {fmt(len(xs))}곳 중 밤이나 일요일·공휴일에 문을 여는 약국을 모았습니다. 24시간 약국 {len(always)}곳, 야간·심야 약국 {len(night)}곳, 일요일·공휴일 약국 {len(hol)}곳입니다.",
+        "meta_line": f"24시간 {len(always)}곳 · 야간·심야 {len(night)}곳 · 일요일·공휴일 {len(hol)}곳 · {updated} 기준",
+        "cta_href": "/#/life?cat=pharmacy", "cta_label": "청주픽 메인에서 야간 약국 찾기 →",
+        "hd_meta": f"심야·공휴일 약국 {len(night)}곳 · {updated}",
+        "crumbs": [("청주픽", SITE + "/"), ("청주 생활정보", SITE + "/life/"), ("약국", SITE + "/life/pharmacy/"), ("심야·공휴일 약국", SITE + "/life/night-pharmacy/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": "청주 24시간·야간·공휴일 약국", "items": il_items},
+        "related": [
+            ("/life/pharmacy/", "청주 약국 전체", f"{fmt(len(xs))}곳 · 구별·24시간"),
+            ("/life/night-hospital/", "청주 야간·휴일 병원", "응급실·야간진료·일요일 진료"),
+            ("/life/medical/", "청주 병원·의원", f"{fmt(len(places_by['medical']))}곳 · 진료과별"),
+            ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
+            ("/benefits/", "청주 할인·이벤트", f"{n_ben}건"),
+        ],
+        "source": "카카오맵·공공 데이터에 등록된 약국 영업시간과 청주픽 자체 수집 데이터를 바탕으로 정리했습니다.",
+        "disclaimer": "약국 운영시간·휴무·공휴일 운영은 바뀔 수 있으니 방문 전에 전화로 확인하세요.",
+        "priority": "0.8", "changefreq": "weekly",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# 22) /life/night-hospital/ — 청주 야간·일요일·응급 병원
+# ══════════════════════════════════════════════════════════════
+def build_night_hospital():
+    xs = places_by["medical"]
+    updated = places_doc.get("updated", "2026-12-10")
+
+    def order(x):
+        return (REGION_KEYS.index(x.get("region")) if x.get("region") in REGION_KEYS else 9, x.get("sub") or "", x.get("name", ""))
+
+    emergency = sorted([x for x in xs if x.get("emergency")], key=order)
+    always = [x for x in xs if x.get("always")]
+    night_tag = [x for x in xs if "야간진료" in (x.get("tags") or [])]
+    late = [x for x in xs if opens_late(x)]
+    night_ids = {x["id"] for x in emergency} | {x["id"] for x in always} | {x["id"] for x in night_tag} | {x["id"] for x in late}
+    hol_ids = {x["id"] for x in xs if opens_sunday(x)} | {x["id"] for x in emergency} | {x["id"] for x in always}
+    night = sorted([x for x in xs if x["id"] in night_ids], key=order)
+    hol = sorted([x for x in xs if x["id"] in hol_ids], key=order)
+    sun_n = len([x for x in xs if opens_sunday(x)])
+    peds_night = [x for x in night if "소아" in (x.get("sub") or "") or "소아" in " ".join(x.get("tags") or [])]
+
+    def med_row(x):
+        tags = []
+        if x.get("emergency"):
+            tags.append('<span class="sx-pill warm">응급실</span>')
+        if x.get("always"):
+            tags.append('<span class="sx-pill open">24시간</span>')
+        if "야간진료" in (x.get("tags") or []):
+            tags.append('<span class="sx-pill">야간진료</span>')
+        name = f"<b>{esc(x['name'])}</b>" + ((" " + " ".join(tags)) if tags else "")
+        return [name, esc(x.get("sub") or "—"), esc(REGION_KO.get(x.get("region"), "")), esc(x.get("phone") or "—"), esc(hours_summary(x))]
+
+    er_rows = [[
+        f"<b>{esc(x['name'])}</b>", esc(REGION_KO.get(x.get("region"), "")),
+        esc(x.get("addr", "")), esc(x.get("phone") or "—"),
+    ] for x in emergency]
+    reg_rows = []
+    for gk in REGION_KEYS:
+        gxs = [x for x in xs if x.get("region") == gk]
+        reg_rows.append([
+            f"<b>{REGION_KO[gk]}</b>", f"{fmt(len(gxs))}곳",
+            f"{fmt(sum(1 for x in night if x.get('region') == gk))}곳",
+            f"{fmt(sum(1 for x in hol if x.get('region') == gk))}곳",
+            f"{fmt(sum(1 for x in emergency if x.get('region') == gk))}곳",
+        ])
+    tiles = [
+        ("응급실 24시간", f"{len(emergency)}곳", "응급실 운영 병원"),
+        ("야간진료·응급", f"{len(night)}곳", f"야간진료 {len(night_tag)}곳·응급실 {len(emergency)}곳 등"),
+        ("일요일 진료", f"{len(hol)}곳", "일요일 영업·응급실·24시간"),
+        ("전체 병의원", f"{fmt(len(xs))}곳", f"{updated} 기준"),
+    ]
+    intro = [
+        f"<p>{ko_date(updated)} 기준 청주 병의원 {fmt(len(xs))}곳 가운데 밤이나 일요일·공휴일에 진료하는 곳을 모았습니다. "
+        f"응급실 운영 병원은 {len(emergency)}곳({esc(', '.join(x['name'] for x in emergency))})이고, "
+        f"응급실·24시간·야간진료 표시나 20시 이후 영업시간이 있는 병의원은 중복 없이 <b>{len(night)}곳</b>, "
+        f"일요일 진료 시간이 등록됐거나 응급실·24시간인 병의원은 <b>{len(hol)}곳</b>입니다.</p>",
+        f"<p>진료시간은 카카오맵·청주시·똑닥 공개 정보에 등록된 값을 기준으로 정리했습니다. 야간진료·휴진은 병원마다 달라 바뀔 수 있으니 방문 전에 표의 전화번호로 확인하세요. "
+        f"약국은 <a href=\"/life/night-pharmacy/\">청주 심야·공휴일 약국 페이지</a>, 전체 병의원은 <a href=\"/life/medical/\">청주 병원·의원 페이지</a>에 있습니다.</p>",
+    ]
+    sections = [
+        sec("emergency", f"응급실 운영 병원 {len(emergency)}곳",
+            table(["병원", "구", "주소", "전화"], er_rows),
+            note="응급실 진료 가능 여부는 방문 전 전화로 확인하세요."),
+        sec("night", f"야간진료·응급 병의원 {len(night)}곳",
+            table(["병의원", "분류", "구", "전화", "영업시간"], [med_row(x) for x in night]),
+            note=f"응급실 {len(emergency)}곳, 24시간 {len(always)}곳, 야간진료 표시 {len(night_tag)}곳, 22시 이후까지 영업하거나 20시 이후 여는 곳 {len(late)}곳을 중복 없이 합친 목록입니다."),
+        sec("sunday", f"일요일·공휴일 진료 병의원 {len(hol)}곳",
+            table(["병의원", "분류", "구", "전화", "영업시간"], [med_row(x) for x in hol]),
+            note=f"일요일 영업시간이 등록된 곳 {sun_n}곳에 응급실 {len(emergency)}곳과 24시간 {len(always)}곳을 더해 중복 없이 정리했습니다."),
+        sec("by-gu", "구별 병의원·야간·일요일 현황",
+            table(["구", "전체 병의원", "야간·응급", "일요일·공휴일", "응급실"], reg_rows, num_cols=(1, 2, 3, 4))),
+    ]
+    nh = sum(1 for x in night if x.get("region") == "heungdeok")
+    ns = sum(1 for x in night if x.get("region") == "sangdang")
+    ncw = sum(1 for x in night if x.get("region") == "cheongwon")
+    nsw = sum(1 for x in night if x.get("region") == "seowon")
+    faq = [
+        ("청주 응급실이 있는 병원은 어디인가요?",
+         ", ".join(f"{x['name']}({REGION_KO.get(x.get('region'), '')})" for x in emergency)
+         + f" 등 {len(emergency)}곳입니다. 응급실 진료 가능 여부는 방문 전에 전화로 확인하세요."),
+        ("청주에서 밤에 진료하는 병원(야간진료)은 몇 곳인가요?",
+         f"응급실 {len(emergency)}곳, 24시간 표시 {len(always)}곳, 야간진료 표시 {len(night_tag)}곳, 20시 이후까지 여는 곳 {len(late)}곳을 중복 없이 합쳐 {len(night)}곳입니다. "
+         f"흥덕구 {fmt(nh)}곳이 가장 많고, 상당구 {fmt(ns)}곳, 청원구 {fmt(ncw)}곳, 서원구 {fmt(nsw)}곳 순입니다."),
+        ("일요일·공휴일에 문 여는 병원은 몇 곳인가요?",
+         f"일요일 영업시간이 등록된 병의원 {sun_n}곳에 응급실 {len(emergency)}곳과 24시간 {len(always)}곳을 더해 중복 없이 {len(hol)}곳입니다. 표의 영업시간을 확인하고 방문 전에 전화로 확인하세요."),
+        ("청주 소아과 야간진료는 어디서 보나요?",
+         (", ".join(x["name"] for x in peds_night[:6]) + f" 등 {len(peds_night)}곳이 야간·응급 진료 목록에 포함되어 있습니다. 소아 진료 가능 시간은 병원마다 달라 방문 전에 확인하세요."
+          if peds_night else "소아청소년과가 포함된 야간진료 병원은 데이터에서 확인되지 않았습니다.")),
+        ("병원 진료시간 데이터 기준일은 언제인가요?",
+         f"{ko_date(updated)} 기준이며, 진료시간·휴진은 바뀔 수 있으니 방문 전에 병원으로 확인하세요."),
+    ]
+    il_items = [{
+        "name": x["name"],
+        "url": x.get("map") if str(x.get("map", "")).startswith("http") else f"{SITE}/#/life?cat=medical",
+        "description": clip(f"{x.get('sub', '')} · {REGION_KO.get(x.get('region'), '')} · {x.get('addr', '')} · {x.get('phone', '')}", 140),
+    } for x in emergency]
+    il_items += [{
+        "name": x["name"],
+        "url": x.get("map") if str(x.get("map", "")).startswith("http") else f"{SITE}/#/life?cat=medical&late=1",
+        "description": clip(f"{x.get('sub', '')} · {REGION_KO.get(x.get('region'), '')} · {hours_summary(x)} · {x.get('phone', '')}", 140),
+    } for x in night if not x.get("emergency")][:10]
+    return {
+        "path": "life/night-hospital/", "url": SITE + "/life/night-hospital/", "updated": updated,
+        "title": f"청주 야간·휴일 병원 총정리 (응급실 {len(emergency)}곳·야간진료 {len(night)}곳) | 청주픽",
+        "desc": f"청주에서 밤이나 일요일·공휴일에 진료하는 병원을 정리했습니다. 응급실 운영 병원 {len(emergency)}곳, 야간진료·응급 병의원 {len(night)}곳, 일요일 진료 병의원 {len(hol)}곳의 분류·전화·영업시간을 확인하세요. {updated} 기준.",
+        "ogdesc": f"청주 야간·휴일 병원 총정리. 응급실 {len(emergency)}곳·야간진료·응급 {len(night)}곳·일요일 진료 {len(hol)}곳, 분류·전화·영업시간.",
+        "keywords": "청주 야간 병원, 청주 응급실, 청주 일요일 병원, 청주 공휴일 병원, 청주 소아과 야간, 청주 24시간 병원, 청주 야간진료, 청주픽",
+        "kicker": "🏥 청주 야간·휴일 병원",
+        "h1": "청주 야간·휴일 병원 총정리",
+        "lead": f"청주 병의원 {fmt(len(xs))}곳 중 응급실 {len(emergency)}곳, 야간진료·응급 병의원 {len(night)}곳, 일요일 진료 병의원 {len(hol)}곳을 모았습니다. 밤·휴일 방문 전에 표에서 전화번호와 영업시간을 확인하세요.",
+        "meta_line": f"응급실 {len(emergency)}곳 · 야간·응급 {len(night)}곳 · 일요일 진료 {len(hol)}곳 · {updated} 기준",
+        "cta_href": "/#/life?cat=medical", "cta_label": "청주픽 메인에서 병원·약국 찾기 →",
+        "hd_meta": f"야간·휴일 병원 {len(night)}곳 · {updated}",
+        "crumbs": [("청주픽", SITE + "/"), ("청주 생활정보", SITE + "/life/"), ("병원·의원", SITE + "/life/medical/"), ("야간·휴일 병원", SITE + "/life/night-hospital/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": "청주 응급실·야간진료 병원", "items": il_items},
+        "related": [
+            ("/life/medical/", "청주 병원·의원 전체", f"{fmt(len(xs))}곳 · 진료과별"),
+            ("/life/night-pharmacy/", "청주 심야·공휴일 약국", "24시간·야간·일요일"),
+            ("/life/pharmacy/", "청주 약국", f"{fmt(len(places_by['pharmacy']))}곳"),
+            ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
+            ("/benefits/", "청주 할인·이벤트", f"{n_ben}건"),
+        ],
+        "source": "카카오맵·청주시 누리집·국민건강보험공단·똑닥 공개 정보와 청주픽 자체 수집 데이터를 바탕으로 정리했습니다.",
+        "disclaimer": "진료시간·응급실 운영·휴진은 바뀔 수 있으니 방문 전에 병원으로 확인하세요.",
+        "priority": "0.8", "changefreq": "weekly",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# 23) /life/{구}/ — 구별 생활정보 (맛집·카페·병원·약국·주유소)
+# ══════════════════════════════════════════════════════════════
+def build_life_gu(gk):
+    gu = REGION_KO[gk]
+    updated = places_doc.get("updated", "2026-12-10")
+    xs = [x for x in places if x.get("region") == gk]
+    cat_n = {c: sum(1 for x in xs if x.get("cat") == c) for c in GOODS}
+    ranked = [x for x in xs if x.get("rating") is not None and int(x.get("ratingCount") or 0) >= 30]
+    ranked.sort(key=lambda x: (-float(x["rating"]), -int(x.get("ratingCount") or 0), x.get("name", "")))
+    top = ranked[:20]
+    cat_rows = []
+    for c in GOODS:
+        city = len(places_by[c])
+        n = cat_n[c]
+        pct = f"{round(n / city * 100, 1)}%" if city else "—"
+        cat_rows.append([
+            f"<a href=\"/life/{c if c != 'life' else 'admin'}/\"><b>{esc(GOODS_KO[c])}</b></a>",
+            f"<b>{fmt(n)}곳</b>", f"{fmt(city)}곳", pct,
+        ])
+    top_rows = []
+    for i, x in enumerate(top, 1):
+        name = f"<b>{esc(x['name'])}</b>"
+        if str(x.get("map", "")).startswith("http"):
+            name = f"<a href=\"{esc(x['map'])}\" target=\"_blank\" rel=\"noopener noreferrer\"><b>{esc(x['name'])}</b></a>"
+        top_rows.append([
+            f'<span class="sx-rank{" top" if i <= 3 else ""}">{i}</span>',
+            name,
+            f'<span class="sx-pill">{esc(GOODS_KO.get(x.get("cat"), x.get("cat", "")))}</span>',
+            f"★ {float(x['rating']):.1f} <span class=\"sx-muted\">({fmt(x.get('ratingCount') or 0)})</span>",
+            esc(x.get("addr", "")),
+            esc(x.get("phone") or "—"),
+        ])
+    gxs = [x for x in gas_items if x.get("guKey") == gk]
+    g_rank = sorted([x for x in gxs if (x.get("prices") or {}).get("gasoline")], key=lambda x: x["prices"]["gasoline"])
+    gl = g_rank[0] if g_rank else None
+    emer = [x for x in xs if x.get("cat") == "medical" and x.get("emergency")]
+    ph24 = [x for x in xs if x.get("cat") == "pharmacy" and x.get("always")]
+    night_ph_n = sum(1 for x in xs if x.get("cat") == "pharmacy" and (
+        x.get("always") or "야간진료" in (x.get("tags") or []) or "심야" in (x.get("tags") or []) or opens_late(x)))
+    hol_ph_n = sum(1 for x in xs if x.get("cat") == "pharmacy" and ("공휴일약국" in (x.get("tags") or []) or opens_sunday(x)))
+    city_share = round(len(xs) / n_places * 100, 1) if n_places else 0
+    tiles = [
+        (f"{gu} 생활정보", f"{fmt(len(xs))}곳", f"청주 전체의 {city_share}%"),
+        ("식당·맛집", f"{fmt(cat_n['food'])}곳", f"카페 {fmt(cat_n['cafe'])}·술집 {fmt(cat_n['bar'])}"),
+        ("병의원·약국", f"{fmt(cat_n['medical'] + cat_n['pharmacy'])}곳", f"병의원 {fmt(cat_n['medical'])}·약국 {fmt(cat_n['pharmacy'])}"),
+        (f"{gu} 휘발유 최저", (f"{fmt(gl['prices']['gasoline'])}원" if gl else "—"), (gl["name"] if gl else "주유소 정보 없음")),
+    ]
+    top_line = ", ".join(f"{x['name']}(★ {float(x['rating']):.1f})" for x in top[:3]) if top else ""
+    intro = [
+        f"<p>청주 {gu}에는 청주픽 생활정보에 등록된 장소가 <b>{fmt(len(xs))}곳</b>입니다. 식당·맛집 {fmt(cat_n['food'])}곳, 카페·빵집 {fmt(cat_n['cafe'])}곳, 술집·야식 {fmt(cat_n['bar'])}곳, "
+        f"병의원 {fmt(cat_n['medical'])}곳, 약국 {fmt(cat_n['pharmacy'])}곳, 마트·시장 {fmt(cat_n['mart'])}곳, 생활·행정 {fmt(cat_n['life'])}곳입니다.</p>",
+        f"<p>리뷰 30개 이상 기준 평점 상위는 {esc(top_line)} 순입니다. {gu} 응급실 운영 병원은 {len(emer)}곳, 24시간 약국은 {len(ph24)}곳, 야간·심야 약국은 {night_ph_n}곳, 일요일·공휴일 약국은 {hol_ph_n}곳입니다. "
+        + (f"{gu} 휘발유 최저가는 {esc(gl['name'])} {fmt(gl['prices']['gasoline'])}원입니다. " if gl else "")
+        + f"구별 주유소 전체 가격은 <a href=\"/gas/{gk}/\">{gu} 주유소 페이지</a>, 다른 구 생활정보는 아래 구별 페이지에서 볼 수 있습니다.</p>",
+    ]
+    sections = [
+        sec("by-cat", f"{gu} 분류별 장소 수",
+            table(["분류", f"{gu}", "청주 전체", "비중"], cat_rows, num_cols=(1, 2, 3)),
+            note=f"장소 기준일 {updated} · 비중은 청주 전체의 같은 분류 중 {gu} 비율"),
+        sec("top", f"{gu} 평점 TOP 20",
+            table(["순위", "이름", "분류", "평점(리뷰)", "주소", "전화"], top_rows, num_cols=(3,)),
+            note="카카오맵 평점·리뷰 수 기준(리뷰 30개 이상)이며, 방문 전에 전화로 영업 여부를 확인하세요."),
+    ]
+    med_rows = [[f"<b>{esc(x['name'])}</b>", '<span class="sx-pill warm">응급실</span>', esc(x.get("addr", "")), esc(x.get("phone") or "—")] for x in emer]
+    med_rows += [[f"<b>{esc(x['name'])}</b>", '<span class="sx-pill open">24시간 약국</span>', esc(x.get("addr", "")), esc(x.get("phone") or "—")] for x in ph24]
+    if med_rows:
+        sections.append(sec("emergency", f"{gu} 응급실·24시간 약국",
+                            table(["이름", "구분", "주소", "전화"], med_rows),
+                            note="방문 전에 전화로 운영 여부를 확인하세요."))
+    food_max_gu = max(REGION_KEYS, key=lambda k: sum(1 for x in places if x.get("region") == k and x.get("cat") == "food"))
+    faq = [
+        (f"{gu} 맛집은 몇 곳인가요?",
+         f"청주픽에 등록된 {gu} 식당·맛집은 {fmt(cat_n['food'])}곳입니다. 카페·빵집 {fmt(cat_n['cafe'])}곳, 술집·야식 {fmt(cat_n['bar'])}곳을 포함하면 먹거리 장소가 {fmt(cat_n['food'] + cat_n['cafe'] + cat_n['bar'])}곳입니다. 청주 4개 구 중 맛집이 가장 많은 곳은 {REGION_KO[food_max_gu]}입니다."),
+        (f"{gu}에서 평점이 가장 높은 곳은?",
+         (", ".join(f"{x['name']}(★ {float(x['rating']):.1f}, 리뷰 {fmt(x.get('ratingCount') or 0)})" for x in top[:3]) + " 순입니다. 리뷰 30개 이상 기준입니다.")
+         if top else "평점 데이터가 충분한 장소가 없습니다."),
+        (f"{gu} 병원·약국·응급실은?",
+         f"병의원 {fmt(cat_n['medical'])}곳, 약국 {fmt(cat_n['pharmacy'])}곳입니다. 응급실 운영 병원은 {len(emer)}곳{('(' + ', '.join(x['name'] for x in emer) + ')') if emer else ''}, 24시간 약국은 {len(ph24)}곳, 야간·심야 약국은 {night_ph_n}곳, 일요일·공휴일 약국은 {hol_ph_n}곳입니다."),
+        (f"{gu} 주유소 최저가는 얼마인가요?",
+         (f"{gas_when} 오피넷 공시 기준 {gu} 휘발유 최저가는 {gl['name']} {fmt(gl['prices']['gasoline'])}원입니다. {gu} 주유소·LPG {len(gxs)}곳 전체 가격은 /gas/{gk}/ 페이지에 정리했습니다."
+          if gl else f"{gu} 주유소 가격 정보가 없습니다.")),
+        ("데이터 기준일은 언제인가요?",
+         f"생활정보 장소는 {ko_date(updated)}, 주유소 가격은 {gas_when} 기준입니다. 영업시간·휴무는 바뀔 수 있으니 방문 전에 확인하세요."),
+    ]
+    il_items = [{
+        "name": f"{i}위 {x['name']}",
+        "url": x.get("map") if str(x.get("map", "")).startswith("http") else f"{SITE}/#/life?cat={x.get('cat', '')}",
+        "description": clip(f"{GOODS_KO.get(x.get('cat'), '')} · {REGION_KO.get(x.get('region'), '')} · ★ {x['rating']} ({fmt(x.get('ratingCount') or 0)}) · {x.get('addr', '')}", 140),
+    } for i, x in enumerate(top[:10], 1)]
+    related = [
+        ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
+        (f"/gas/{gk}/", f"{gu} 최저가 주유소·LPG", f"{len(gxs)}곳" + (f" · 휘발유 {fmt(gl['prices']['gasoline'])}원~" if gl else "")),
+        ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
+        ("/life/medical/", "청주 병원·의원", f"{fmt(len(places_by['medical']))}곳 · 응급실 {len([x for x in places_by['medical'] if x.get('emergency')])}곳"),
+        ("/life/pharmacy/", "청주 약국", f"{fmt(len(places_by['pharmacy']))}곳"),
+        ("/life/night-pharmacy/", "청주 심야·공휴일 약국", "24시간·야간·일요일"),
+        ("/life/night-hospital/", "청주 야간·휴일 병원", "응급실·야간진료·일요일"),
+        *[(f"/life/{ok}/", f"청주 {REGION_KO[ok]} 생활정보", f"{fmt(sum(1 for x in places if x.get('region') == ok))}곳")
+          for ok in REGION_KEYS if ok != gk],
+    ]
+    return {
+        "path": f"life/{gk}/", "url": SITE + f"/life/{gk}/", "updated": updated,
+        "title": f"청주 {gu} 맛집·카페·병원·약국 총정리 (장소 {fmt(len(xs))}곳) | 청주픽",
+        "desc": f"청주 {gu} 식당·맛집 {fmt(cat_n['food'])}곳, 카페·빵집 {fmt(cat_n['cafe'])}곳, 술집·야식 {fmt(cat_n['bar'])}곳, 병의원 {fmt(cat_n['medical'])}곳, 약국 {fmt(cat_n['pharmacy'])}곳, 마트·시장 {fmt(cat_n['mart'])}곳을 정리했습니다. 평점 TOP 20, 응급실·24시간 약국, 휘발유 최저가까지.",
+        "ogdesc": f"청주 {gu} 생활정보 {fmt(len(xs))}곳. 맛집 {fmt(cat_n['food'])}·카페 {fmt(cat_n['cafe'])}·병의원 {fmt(cat_n['medical'])}·약국 {fmt(cat_n['pharmacy'])}곳, 응급실 {len(emer)}곳"
+                  + (f", 휘발유 최저 {fmt(gl['prices']['gasoline'])}원." if gl else "."),
+        "keywords": f"청주 {gu}, {gu} 맛집, {gu} 카페, {gu} 병원, {gu} 약국, {gu} 마트, {gu} 주유소, 청주 {gu} 생활정보, 청주픽",
+        "kicker": f"📍 청주 {gu} 생활정보",
+        "h1": f"청주 {gu} 생활정보 총정리",
+        "lead": f"청주 {gu}의 맛집·카페·술집·병의원·약국·마트·주유소를 한곳에 모았습니다. 장소 {fmt(len(xs))}곳의 분류별 수와 평점 TOP 20, 응급실·약국 정보를 확인하세요.",
+        "meta_line": f"{gu} 장소 {fmt(len(xs))}곳 · {updated} 기준 · 청주 4개 구",
+        "cta_href": "/#/life", "cta_label": f"청주픽 메인에서 {gu} 생활정보 보기 →",
+        "hd_meta": f"{gu} 생활정보 {fmt(len(xs))}곳 · {updated}",
+        "crumbs": [("청주픽", SITE + "/"), ("청주 생활정보", SITE + "/life/"), (gu, SITE + f"/life/{gk}/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": f"청주 {gu} 평점 상위 장소", "items": il_items, "desc": True},
+        "related": related,
+        "source": "카카오맵·다음 지도·구글 지도 공개 정보와 청주픽 자체 수집 데이터를 바탕으로 정리했습니다.",
+        "disclaimer": "평점·영업시간·가격은 바뀔 수 있으니 방문 전에 전화나 지도 앱에서 확인하세요.",
+        "priority": "0.8", "changefreq": "weekly",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# 24) /bus/{그룹}/ — 버스 노선 종류별 페이지 (급행·광역·간선·지선·순환·콜)
+# ══════════════════════════════════════════════════════════════
+def build_bus_group(gkey):
+    label = BUS_GROUP[gkey]
+    gmeta = next((g for g in bus_doc.get("groups", []) if g.get("key") == gkey), {"label": label, "emoji": "", "desc": ""})
+    desc_group = (gmeta.get("desc", "") or "").strip()
+    if desc_group and not desc_group.endswith("."):
+        desc_group += "."
+    emoji = gmeta.get("emoji", "")
+    bus_word = "" if gkey == "call" else " 버스"
+    xs = [x for x in bus_items if x.get("group") == gkey]
+
+    def no_key(x):
+        m = re.match(r"\d+", str(x.get("no", "")))
+        return (int(m.group()) if m else 99999, str(x.get("no", "")))
+
+    def rname(x):
+        no = str(x.get("no", ""))
+        return f"{no}번" if no.isdigit() else (x.get("name") or no)
+
+    xs = sorted(xs, key=no_key)
+    firsts = sorted([(x["first"], x) for x in xs if x.get("first")], key=lambda p: (p[0], no_key(p[1])))
+    lasts = sorted([(x["last"], x) for x in xs if x.get("last")], key=lambda p: (p[0], no_key(p[1])))
+    intervals = Counter(x.get("interval") for x in xs if x.get("interval"))
+    rows = []
+    for x in xs:
+        via = " · ".join(x.get("via") or [])
+        note_txt = re.sub(r"^정해진 노선 없이 부르면 오는 버스\.\s*", "", x.get("note", "") or "")
+        rows.append([
+            f"<b>{esc(x.get('no', ''))}</b>",
+            f"{esc(x.get('from', '—'))} → {esc(x.get('to', '—'))}",
+            f"<span class=\"sx-muted\">{esc(via or '—')}</span>",
+            esc(x.get("first") or "—"),
+            esc(x.get("last") or "—"),
+            esc(x.get("interval") or "—") + (f"<br><span class=\"sx-muted\">{esc(note_txt)}</span>" if note_txt else ""),
+        ])
+    call_rows = []
+    for x in xs:
+        if x.get("phone") or x.get("fare") or x.get("note"):
+            note_txt = re.sub(r"^정해진 노선 없이 부르면 오는 버스\.\s*", "", x.get("note", "") or "")
+            call_rows.append([
+                f"<b>{esc(x.get('no', ''))}</b>",
+                esc(x.get("phone") or bus_doc.get("callPhone") or "—"),
+                esc(x.get("fare") or "—"),
+                esc(note_txt or "—"),
+            ])
+    if gkey == "call":
+        fourth = ("콜센터 전화", bus_doc.get("callPhone", "—"), "마지막 호출 21:30")
+    else:
+        iv = intervals.most_common(1)[0][0] if intervals else "—"
+        fourth = ("주요 배차", iv if len(iv) <= 12 else iv[:11] + "…", "노선별로 다를 수 있음")
+    tiles = [
+        (f"{label} 노선", f"{len(xs)}개", f"청주 버스 {n_bus}개 중"),
+        ("가장 이른 첫차", firsts[0][0] if firsts else "—", (rname(firsts[0][1]) if firsts else "첫차 정보 없음")),
+        ("가장 늦은 막차", lasts[-1][0] if lasts else "—", (rname(lasts[-1][1]) if lasts else "막차 정보 없음")),
+        fourth,
+    ]
+    intro = [
+        f"<p>청주 {label}{bus_word}는 모두 <b>{len(xs)}개 노선</b>입니다. {esc(desc_group)} "
+        f"표에는 노선별 기점·종점과 주요 경유지, 기점 첫차·막차, 배차 간격을 정리했습니다.</p>",
+        f"<p>첫차·막차는 기점 출발 시각이라 중간 정류장에서는 5~20분 더 늦을 수 있습니다. 실시간 도착은 청주시 BIS(dcbis.go.kr)나 카카오맵·네이버지도에서 확인하세요. "
+        f"청주 전체 {n_bus}개 노선은 <a href=\"/bus/\">청주 버스 첫차·막차 페이지</a>에 있습니다.</p>",
+    ]
+    sections = [
+        sec("routes", f"청주 {label}{bus_word} {len(xs)}개 노선 첫차·막차",
+            table(["번호", "기점 → 종점", "주요 경유지", "첫차", "막차", "배차"], rows),
+            note=f"{ko_date(bus_doc['updated'])} 확인 기준 · 기점 출발 시각 · 노선 개편에 따라 달라질 수 있음"),
+    ]
+    if call_rows:
+        sections.append(sec("call-info", "청주콜버스 이용 정보",
+                            table(["구분", "전화", "요금", "이용 안내"], call_rows)))
+    faq = [(f"청주 {label}{bus_word}는 몇 개 노선인가요?", f"{len(xs)}개 노선입니다. {desc_group}")]
+    if firsts:
+        fx = firsts[0][1]
+        faq.append((f"{label}{bus_word} 첫차가 가장 이른 노선은?",
+                    f"{rname(fx)} ({fx.get('from')}→{fx.get('to')})이 {fx.get('first')} 출발로 가장 이릅니다."))
+    if lasts:
+        lx = lasts[-1][1]
+        faq.append((f"{label}{bus_word} 막차가 가장 늦은 노선은?",
+                    f"{rname(lx)} ({lx.get('from')}→{lx.get('to')})이 {lx.get('last')} 출발로 가장 늦습니다."))
+    if gkey == "call" and xs:
+        cx = xs[0]
+        faq.append(("청주콜버스는 어떻게 이용하나요?",
+                    f"청주콜버스는 정해진 노선 없이 부르면 오는 수요응답형 버스입니다. 요금은 {cx.get('fare', '')}이고, 콜센터 {cx.get('phone') or bus_doc.get('callPhone', '')} 또는 앱·정류장 호출벨로 부릅니다. "
+                    f"운행 시간은 {cx.get('first') or '—'}~{cx.get('last') or '—'}이고 마지막 호출은 21:30입니다."))
+    faq.append(("첫차·막차는 정류장마다 같은가요?",
+                "표의 첫차·막차는 기점 출발 시각입니다. 중간 정류장에서는 5~20분 더 늦게 지나가니 실시간 도착 정보를 함께 확인하세요."))
+    il_items = [{
+        "name": f"{rname(x)} {x.get('from')}→{x.get('to')}",
+        "url": f"{SITE}/#/bus",
+        "description": f"첫차 {x.get('first') or '—'} · 막차 {x.get('last') or '—'} · {x.get('interval') or '배차 미정'}",
+    } for x in xs[:12]]
+    related = [("/bus/", "청주 버스 첫차·막차 전체", f"{n_bus}개 노선")]
+    for ok in BUS_GROUP_ORDER:
+        if ok == gkey:
+            continue
+        oxs = [x for x in bus_items if x.get("group") == ok]
+        related.append((f"/bus/{ok}/", f"청주 {BUS_GROUP[ok]}{'' if ok == 'call' else ' 버스'}", f"{len(oxs)}개 노선"))
+    return {
+        "path": f"bus/{gkey}/", "url": SITE + f"/bus/{gkey}/", "updated": bus_doc["updated"],
+        "title": f"청주 {label}{bus_word} {len(xs)}개 노선 첫차·막차 총정리 | 청주픽",
+        "desc": f"청주 {label}{bus_word} {len(xs)}개 노선의 기점·종점, 주요 경유지, 첫차·막차, 배차 간격을 정리했습니다. {desc_group} {ko_date(bus_doc['updated'])} 기준.",
+        "ogdesc": f"청주 {label}{bus_word} {len(xs)}개 노선 첫차·막차 총정리. 가장 이른 첫차 {firsts[0][0] if firsts else '—'} · 가장 늦은 막차 {lasts[-1][0] if lasts else '—'} · 노선별 경유지와 배차.",
+        "keywords": f"청주 {label} 버스, 청주 버스 첫차, 청주 버스 막차, {label} 노선, 청주 시내버스 시간표, 청주픽",
+        "kicker": f"{emoji} 청주 {label}{bus_word}",
+        "h1": f"청주 {label}{bus_word} {len(xs)}개 노선 첫차·막차",
+        "lead": f"청주 {label}{bus_word} {len(xs)}개 노선의 기점·종점, 주요 경유지, 첫차·막차와 배차 간격을 한 표에 정리했습니다. {desc_group}",
+        "meta_line": f"버스 노선 {len(xs)}개 · {ko_date(bus_doc['updated'])} 기준 · 첫차·막차는 기점 출발 시각",
+        "cta_href": "/#/bus", "cta_label": f"청주픽 메인에서 {label}{bus_word} 검색하기 →",
+        "hd_meta": f"{label}{bus_word} {len(xs)}개 노선 · {bus_doc['updated']}",
+        "crumbs": [("청주픽", SITE + "/"), ("버스정보", SITE + "/bus/"), (f"{label}{bus_word}", SITE + f"/bus/{gkey}/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": f"청주 {label}{bus_word} 노선", "items": il_items},
+        "related": related,
+        "source": "국토교통부 대중교통정보(TAGO) 기반 공개 노선 데이터와 청주시 공개 정보를 바탕으로 정리했습니다.",
+        "disclaimer": "첫차·막차와 배차 간격은 노선 개편·교통 상황에 따라 달라질 수 있으니 실시간 도착 정보를 함께 확인하세요.",
+        "priority": "0.8", "changefreq": "weekly",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# 25) /benefits/{분야}/ — 할인·이벤트 분야별 페이지
+# ══════════════════════════════════════════════════════════════
+def build_benefits_cat(ckey):
+    label = BEN_CAT[ckey]
+    city = "" if ckey == "cheongju" else "청주 "
+    cat_meta = next((c for c in ben_doc.get("categories", []) if c.get("key") == ckey), {"emoji": "", "label": label})
+    emoji = cat_meta.get("emoji", "")
+    xs = [b for b in ben_items if b.get("category") == ckey]
+    xs.sort(key=lambda b: (b.get("brand", ""), b.get("title", "")))
+    brands = sorted(set(b.get("brand", "") for b in xs if b.get("brand")))
+    latest = max((b.get("updatedAt", "") for b in xs), default=ben_doc["updated"])
+    cards = []
+    for b in xs:
+        cards.append(
+            '<article class="sx-card">'
+            f'<h3>{esc(b.get("emoji", ""))} {esc(b.get("title", ""))}</h3>'
+            f'<div class="sx-cmeta">{esc(b.get("brand", ""))} · {esc(b.get("badge", ""))} · {esc(b.get("period", ""))}</div>'
+            f'<p>{esc(b.get("summary", ""))}</p>'
+            f'<p>{esc(b.get("condition", ""))}</p>'
+            f'<p><a href="{esc(b.get("url", ""))}" target="_blank" rel="noopener noreferrer">공식 안내 보기 ↗</a>'
+            + (f' <span class="sx-muted">· {esc(b.get("source", ""))}</span>' if b.get("source") else "")
+            + "</p></article>"
+        )
+    cat_rows = []
+    for c in BEN_CAT_ORDER:
+        n = sum(1 for b in ben_items if b.get("category") == c)
+        cat_rows.append([
+            f'<a href="/benefits/{c}/"><b>{esc(BEN_CAT[c])}</b></a>', f"{n}건",
+            ('<span class="sx-pill warm">현재 페이지</span>' if c == ckey else f'<a href="/benefits/{c}/">보기 →</a>'),
+        ])
+    tiles = [
+        (f"{label} 혜택", f"{len(xs)}건", f"{ben_doc['updated']} 기준"),
+        ("브랜드", f"{len(brands)}곳", clip(", ".join(brands[:3]), 22) + (" 등" if len(brands) > 3 else "")),
+        ("최신 확인", latest, "공식 공지·보도 기준"),
+        ("전체 비중", f"{round(len(xs) / n_ben * 100)}%", f"전체 {n_ben}건 중"),
+    ]
+    top3 = ", ".join(f"{b.get('brand')} {b.get('badge')}" for b in xs[:3] if b.get("badge"))
+    intro = [
+        f"<p>{ko_date(ben_doc['updated'])} 기준 청주픽에 정리된 {label} 할인·이벤트는 <b>{len(xs)}건</b>입니다. "
+        f"브랜드는 {len(brands)}곳이며, {esc(top3) if top3 else '다양한'} 혜택이 있습니다.</p>",
+        f"<p>기간·대상·재고는 바뀔 수 있으니 결제 전에 각 공식 안내를 확인하세요. 다른 분야 혜택은 <a href=\"/benefits/\">청주 할인·이벤트 전체 페이지</a>에서 볼 수 있습니다.</p>",
+    ]
+    faq = [
+        (f"{label} 할인·이벤트는 몇 건인가요?",
+         f"{ko_date(ben_doc['updated'])} 기준 {len(xs)}건입니다. 브랜드는 {len(brands)}곳입니다."),
+        (f"{label} 대표 혜택은 무엇이 있나요?",
+         ", ".join(f"{b.get('brand')} {b.get('badge')}" for b in xs[:3]) + " 등이 있습니다. 자세한 기간과 조건은 각 공식 안내를 확인하세요."),
+        ("할인 정보는 언제 갱신되나요?",
+         f"이 페이지는 {ko_date(ben_doc['updated'])} 기준이며, 청주픽은 매주 월·목요일에 종료된 이벤트를 정리하고 새 혜택을 보강합니다."),
+        ("쿠폰·할인은 중복 적용되나요?",
+         "이벤트마다 조건이 다릅니다. 각 공식 안내의 기간·조건을 확인하고, 중복 적용 가능 여부는 매장·앱 안내를 따라 주세요."),
+    ]
+    il_items = [{
+        "name": b.get("title", ""),
+        "url": b.get("url", SITE + "/#/benefits"),
+        "description": clip(f"{b.get('brand', '')} · {b.get('badge', '')} · {b.get('period', '')}", 140),
+    } for b in xs[:15]]
+    related = [("/benefits/", "청주 할인·이벤트 전체", f"{n_ben}건 · 분야별")]
+    for oc in BEN_CAT_ORDER:
+        if oc == ckey:
+            continue
+        on = sum(1 for b in ben_items if b.get("category") == oc)
+        related.append((f"/benefits/{oc}/", f"{BEN_CAT[oc]} 할인·이벤트", f"{on}건"))
+    return {
+        "path": f"benefits/{ckey}/", "url": SITE + f"/benefits/{ckey}/", "updated": ben_doc["updated"],
+        "title": f"{city}{label} 할인·이벤트 {len(xs)}건 총정리 ({ben_doc['updated']}) | 청주픽",
+        "desc": f"청주에서 받을 수 있는 {label} 할인·이벤트 {len(xs)}건을 정리했습니다. {', '.join(brands[:4])} 등 {len(brands)}개 브랜드의 기간·조건·공식 원문 링크를 확인하세요. {ben_doc['updated']} 기준.",
+        "ogdesc": f"{label} 할인·이벤트 {len(xs)}건. {len(brands)}개 브랜드, {ben_doc['updated']} 기준.",
+        "keywords": f"{label} 할인, 청주 {label} 이벤트, {label} 행사, 청주 할인, 청주 이벤트, 청주픽",
+        "kicker": f"{emoji} {city}{label} 할인·이벤트",
+        "h1": f"{city}{label} 할인·이벤트 {len(xs)}건 총정리",
+        "lead": f"{label} 분야에서 지금 받을 수 있는 할인·이벤트 {len(xs)}건을 모았습니다. 기간과 조건을 확인하고 결제 전 공식 안내를 한 번 더 확인하세요.",
+        "meta_line": f"{label} {len(xs)}건 · {ben_doc['updated']} 기준 · 매주 월·목 갱신",
+        "cta_href": f"/#/benefits?bcat={ckey}", "cta_label": f"청주픽 메인에서 {label} 혜택 보기 →",
+        "hd_meta": f"{label} 할인·이벤트 {len(xs)}건 · {ben_doc['updated']}",
+        "crumbs": [("청주픽", SITE + "/"), ("할인·이벤트", SITE + "/benefits/"), (label, SITE + f"/benefits/{ckey}/")],
+        "tiles": tiles, "intro": intro,
+        "sections": [
+            sec("list", f"{label} 할인·이벤트 {len(xs)}건",
+                '<div class="sx-cards">' + "".join(cards) + "</div>",
+                note=f"{ben_doc['updated']} 기준 · 기간·조건은 공식 안내를 확인하세요"),
+            sec("categories", "분야별 할인·이벤트",
+                table(["분야", "건수", "이동"], cat_rows, num_cols=(1,))),
+        ],
+        "faq": faq,
+        "itemlist": {"name": f"{city}{label} 할인·이벤트", "items": il_items},
+        "related": related,
+        "source": "청주시청 보도자료·시설 홈페이지, 각 배달앱·프랜차이즈·편의점·마트·통신사 공식 공지와 보도자료를 확인해 정리했습니다.",
+        "disclaimer": "혜택은 기간·대상·재고에 따라 달라질 수 있으니 결제 전에 각 공식 안내를 확인하세요.",
+        "priority": "0.8", "changefreq": "weekly",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# llms.txt — AI 검색·LLM 안내용 요약 (build_seo.py가 자동 생성)
+# ══════════════════════════════════════════════════════════════
+def build_llms(pages):
+    s = home_stats()
+    gl = gas_by_prod["gasoline"][0]
+    bp = gas_counts["byProduct"]
+    ph = places_by["pharmacy"]
+    med = places_by["medical"]
+    ph_always = [x for x in ph if x.get("always")]
+    ph_night = {x["id"] for x in ph if x.get("always") or "야간진료" in (x.get("tags") or []) or "심야" in (x.get("tags") or []) or opens_late(x)}
+    ph_hol = {x["id"] for x in ph if "공휴일약국" in (x.get("tags") or []) or opens_sunday(x)}
+    med_em = [x for x in med if x.get("emergency")]
+    med_night = {x["id"] for x in med if x.get("emergency") or x.get("always") or "야간진료" in (x.get("tags") or []) or opens_late(x)}
+    med_hol = {x["id"] for x in med if opens_sunday(x) or x.get("emergency") or x.get("always")}
+    out = [
+        "# 청주픽 (Cheongju Pick)",
+        "",
+        "> 충북 청주 생활정보와 최저가 안내를 한곳에 모은 무료 생활정보 사이트. 청주 주유소·LPG·전기차·수소충전소 가격, 맛집·카페·병의원·약국·마트·행정·나들이, 버스 첫차·막차, 할인·이벤트, 축제·청약·소식, 오늘의 쿠팡 특가를 정리합니다.",
+        "",
+        f"사이트: {SITE}/ · 언어: 한국어(ko-KR) · 데이터 기준일: {s['updated']} · 전체 사이트맵: {SITE}/sitemap.xml ({len(pages) + 1} URL)",
+        "",
+        f"## 공식 데이터 범위 ({s['updated']} 기준)",
+        "",
+        f"- 생활정보 장소: {n_places:,}곳 — 식당·맛집 {fmt(len(places_by['food']))}, 카페·빵집 {fmt(len(places_by['cafe']))}, 술집·야식 {fmt(len(places_by['bar']))}, 병의원 {fmt(len(med))}, 약국 {fmt(len(ph))}, 마트·시장 {fmt(len(places_by['mart']))}, 생활·행정 {fmt(len(places_by['life']))}",
+        f"- 아이랑·나들이: {fmt(n_outing)}곳 (청주 {len(outing_cj)}곳)",
+        f"- 주유소·LPG 충전소: {gas_counts['total']}곳 (주유소 {gas_counts['station']}·LPG {gas_counts['lpg']}) — 휘발유 {bp['gasoline']}곳·경유 {bp['diesel']}곳·고급휘발유 {bp['premium']}곳·LPG {bp['lpg']}곳, {gas_when} 오피넷 공시 기준 휘발유 최저 {fmt(gl['prices']['gasoline'])}원({gl['name']}, {gl.get('gu', '')})",
+        f"- 전기차 충전소: {fmt(ev_counts['total'])}곳 (충전기 {fmt(ev_counts['chargers'])}기 · 급속 {fmt(ev_counts['fast'])}기·완속 {fmt(ev_counts['slow'])}기, 급속 충전소 {ev_counts['fastStations']}곳) · 수소충전소: {h2_counts['total']}곳",
+        f"- 버스: {n_bus}개 노선 — 급행·공항 {len([x for x in bus_items if x.get('group') == 'express'])}·광역(세종·대전) {len([x for x in bus_items if x.get('group') == 'metro'])}·간선 {len([x for x in bus_items if x.get('group') == 'trunk'])}·지선·읍면 {len([x for x in bus_items if x.get('group') == 'branch'])}·순환 {len([x for x in bus_items if x.get('group') == 'circle'])}·콜버스 {len([x for x in bus_items if x.get('group') == 'call'])}",
+        f"- 할인·이벤트: {n_ben}건 — 청주전용 {len([b for b in ben_items if b.get('category') == 'cheongju'])}·배달앱 {len([b for b in ben_items if b.get('category') == 'delivery'])}·프랜차이즈 {len([b for b in ben_items if b.get('category') == 'franchise'])}·편의점 {len([b for b in ben_items if b.get('category') == 'cvs'])}·통신사 {len([b for b in ben_items if b.get('category') == 'telecom'])}·올리브영 {len([b for b in ben_items if b.get('category') == 'oliveyoung'])}",
+        f"- 축제·행사: {n_fest}건 ({fest_doc.get('range', '')})",
+        f"- 청주 소식·혜택: {n_news}건 (청약·분양 {n_cy}건)",
+        f"- 오늘의 쿠팡 특가: {n_deals}건 (쿠팡 파트너스 링크 포함, 대가성 문구 표시)",
+        "",
+        "## 핵심 섹션 URL",
+        "",
+        f"- 첫 화면 (탭·지도·실시간 영업 필터): {SITE}/",
+        f"- 청주 최저가 주유소·LPG: {SITE}/gas/ — {gas_counts['total']}곳, 휘발유 {fmt(gl['prices']['gasoline'])}원~",
+        f"- 청주 전기차 충전소: {SITE}/gas/ev/ — {fmt(ev_counts['total'])}곳·충전기 {fmt(ev_counts['chargers'])}기",
+        f"- 청주 수소충전소: {SITE}/gas/h2/ — {h2_counts['total']}곳",
+        f"- 청주 생활정보 허브: {SITE}/life/ — 장소 {n_places:,}곳",
+        f"- 청주 맛집: {SITE}/life/food/ — {fmt(len(places_by['food']))}곳",
+        f"- 청주 카페·빵집: {SITE}/life/cafe/ — {fmt(len(places_by['cafe']))}곳",
+        f"- 청주 술집·야식: {SITE}/life/bar/ — {fmt(len(places_by['bar']))}곳",
+        f"- 청주 병원·의원: {SITE}/life/medical/ — {fmt(len(med))}곳, 응급실 {len(med_em)}곳",
+        f"- 청주 약국: {SITE}/life/pharmacy/ — {fmt(len(ph))}곳, 24시간 {len(ph_always)}곳",
+        f"- 청주 마트·시장: {SITE}/life/mart/ — {fmt(len(places_by['mart']))}곳",
+        f"- 청주 아이랑·나들이: {SITE}/life/outing/ — {fmt(n_outing)}곳 (청주 {len(outing_cj)}곳)",
+        f"- 청주 생활·행정: {SITE}/life/admin/ — {fmt(len(places_by['life']))}곳",
+        f"- 청주 버스 첫차·막차: {SITE}/bus/ — {n_bus}개 노선",
+        f"- 청주 할인·이벤트: {SITE}/benefits/ — {n_ben}건",
+        f"- 전국 축제·행사: {SITE}/festivals/ — {n_fest}건 ({fest_doc.get('range', '')})",
+        f"- 청주 소식·혜택: {SITE}/news/ — {n_news}건 (개발·청약·전시·공연·행사·혜택·생활)",
+        f"- 청주 청약·분양 일정: {SITE}/news/cheongyak/ — {n_cy}건",
+        f"- 오늘의 쿠팡 특가: {SITE}/deals/ — {n_deals}건",
+        "",
+        "## 구별 주유소 최저가 페이지 (4개 구)",
+        "",
+    ]
+    for gk in REGION_KEYS:
+        gu = REGION_KO[gk]
+        gxs = [x for x in gas_items if x.get("guKey") == gk]
+        gys = sorted([x for x in gxs if (x.get("prices") or {}).get("gasoline")], key=lambda x: x["prices"]["gasoline"])
+        out.append(f"- {gu}: {SITE}/gas/{gk}/ — {len(gxs)}곳 · 휘발유 최저 {fmt(gys[0]['prices']['gasoline'])}원({gys[0]['name']})")
+    out += [
+        "",
+        "## 야간·휴일 병원·약국",
+        "",
+        f"- 청주 심야·공휴일·24시간 약국: {SITE}/life/night-pharmacy/ — 24시간 {len(ph_always)}곳 · 야간·심야 {len(ph_night)}곳 · 일요일·공휴일 {len(ph_hol)}곳",
+        f"- 청주 야간·휴일 병원: {SITE}/life/night-hospital/ — 응급실 {len(med_em)}곳 · 야간·응급 {len(med_night)}곳 · 일요일 진료 {len(med_hol)}곳",
+        "",
+        "## 구별 생활정보 (4개 구)",
+        "",
+    ]
+    for gk in REGION_KEYS:
+        gu = REGION_KO[gk]
+        n = sum(1 for x in places if x.get("region") == gk)
+        out.append(f"- {gu}: {SITE}/life/{gk}/ — 장소 {fmt(n)}곳 (맛집·카페·병원·약국·마트·주유소 최저가)")
+    out += [
+        "",
+        "## 버스 노선 종류별 페이지",
+        "",
+    ]
+    for g in BUS_GROUP_ORDER:
+        n = len([x for x in bus_items if x.get("group") == g])
+        out.append(f"- {BUS_GROUP[g]}: {SITE}/bus/{g}/ — {n}개 노선")
+    out += [
+        "",
+        "## 할인·이벤트 분야별 페이지",
+        "",
+    ]
+    for c in BEN_CAT_ORDER:
+        n = len([b for b in ben_items if b.get("category") == c])
+        out.append(f"- {BEN_CAT[c]}: {SITE}/benefits/{c}/ — {n}건")
+    out += [
+        "",
+        "## 갱신 주기",
+        "",
+        "- 주유소·LPG 가격: 매일 새벽 03:20·04:05(KST) 오피넷 공시 수집 (`scripts/update_gas.sh`)",
+        "- 오늘의 쿠팡 특가: 매일 오전·저녁 갱신",
+        "- 청주 청약·행사·할인·소식: 매주 월·목요일 오전 갱신",
+        "- 축제·가게·병원·버스: 매월 1일 점검",
+        "- 정적 SEO 페이지·sitemap.xml·llms.txt: 데이터 갱신 때마다 `scripts/build_seo.py`가 자동 재생성",
+        "",
+        "## 데이터 출처",
+        "",
+        "- 주유소·LPG: 한국석유공사 오피넷(www.opinet.co.kr) 공시 가격",
+        "- 전기차·수소: 환경부·한국석유관리원 공개 데이터, 카카오맵",
+        "- 생활정보·나들이: 카카오맵·다음 지도·구글 지도 공개 정보, 청주시 누리집 공고, 한국관광공사",
+        "- 버스: 국토교통부 대중교통정보(TAGO)·청주시 공개 노선 정보",
+        "- 할인·이벤트·소식: 청주시청·충북도·국토교통부 보도자료와 각 브랜드·앱 공식 공지",
+        "- 축제: 주최 측 공지·공공데이터·한국관광공사",
+        "- 쿠팡 특가: 쿠팡 파트너스 링크 포함(대가성 문구 표시)",
+        "",
+        "## 주의사항",
+        "",
+        "- 이 사이트의 정보는 참고용이며 공식 기관·업체 안내가 우선입니다.",
+        "- 주유소 가격은 각 사가 오피넷에 신고한 값이라 실제 판매가와 다를 수 있습니다.",
+        "- 영업시간·진료시간·휴무·약국 야간·공휴일 운영은 바뀔 수 있으니 방문 전에 전화로 확인하세요.",
+        "- 할인·이벤트·축제·청약 일정은 기간·조건이 바뀌거나 정정될 수 있으니 결제·신청 전에 원문 공지를 확인하세요.",
+        "- 확인되지 않은 값은 추측하지 않으며, 데이터 기준일을 각 페이지에 표시합니다.",
+        "- robots.txt는 전체 허용이며 모든 URL은 sitemap.xml에 등재됩니다.",
+        "",
+    ]
+    return "\n".join(out)
+
+
+# ══════════════════════════════════════════════════════════════
 # 홈(index.html) 생성 블록
 # ══════════════════════════════════════════════════════════════
 def home_stats():
@@ -2282,6 +3259,11 @@ def main():
         build_news(), build_cheongyak(), build_deals(), build_life_hub(),
         build_food(), build_cafe(), build_bar(), build_medical(), build_pharmacy(),
         build_mart(), build_outing(), build_admin(),
+        *[build_gas_gu(gk) for gk in REGION_KEYS],
+        build_night_pharmacy(), build_night_hospital(),
+        *[build_life_gu(gk) for gk in REGION_KEYS],
+        *[build_bus_group(g) for g in BUS_GROUP_ORDER],
+        *[build_benefits_cat(c) for c in BEN_CAT_ORDER],
     ]
     # 경로 중복 방지
     paths = [p["path"] for p in pages]
@@ -2297,6 +3279,10 @@ def main():
     sm = build_sitemap(pages, s["updated"])
     if write_if_changed(ROOT / "sitemap.xml", sm, check_only):
         changed.append("sitemap.xml")
+
+    llms = build_llms(pages)
+    if write_if_changed(ROOT / "llms.txt", llms, check_only):
+        changed.append("llms.txt")
 
     index_path = ROOT / "index.html"
     idx = index_path.read_text(encoding="utf-8")
