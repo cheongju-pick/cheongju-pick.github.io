@@ -116,3 +116,12 @@ img{display:block;max-width:100%}
 .sx-actions .sx-cta{margin-top:0}
 .sx-cta.alt{background:var(--sx-surface); color:var(--sx-navy); border:1px solid var(--sx-line)}
 .sx-cta.alt:hover{background:var(--sx-deep)}
+/* ── 정보 페이지 → /deals/ 내부 CTA 카드 (중립 클래스명 · 페이지당 1개) ── */
+.cj-deal-cta{margin-top:24px}
+.cj-deal-cta a{display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:var(--sx-radius); background:linear-gradient(135deg,var(--sx-warm) 0%,var(--sx-surface) 72%); border:1px solid var(--sx-warm-line); box-shadow:var(--sx-shadow); text-decoration:none; color:inherit}
+.cj-deal-cta a:hover,.cj-deal-cta a:focus-visible{border-color:var(--sx-terra)}
+.cj-deal-cta-tag{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:12px; background:var(--sx-terra); color:#fff; font-size:20px; line-height:1}
+.cj-deal-cta-txt{flex:1 1 auto; min-width:0}
+.cj-deal-cta-txt strong{display:block; font-size:14px; font-weight:850; color:var(--sx-ink); line-height:1.4; letter-spacing:-.02em}
+.cj-deal-cta-txt span{display:block; margin-top:3px; font-size:11.5px; color:var(--sx-soft); line-height:1.5}
+.cj-deal-cta-go{flex:0 0 auto; font-size:16px; font-weight:900; color:var(--sx-terra-deep)}

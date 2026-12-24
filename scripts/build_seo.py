@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cheongju-pick.github.io"
 OG_IMAGE = SITE + "/assets/og.jpg"
-SEO_CSS = "/css/seo.css?v=20261224-seo1"
+SEO_CSS = "/css/seo.css?v=20261225-cta1"
 GA_ID = "G-964KDGKRSV"
 HOME_TITLE = "청주 맛집·주유소·버스·할인·청약 총정리 | 청주픽"
 HOME_KEYWORDS = (
@@ -161,6 +161,84 @@ GA_SCRIPT = """<script>
 </script>"""
 
 
+# ── 정보 페이지 → /deals/ 내부 CTA 카드 (페이지당 1개) ──────────────
+# path → (data-cj-cta 값, 한 줄 문구). /deals/ 페이지 자신에는 넣지 않는다.
+DEAL_CTA = {
+    "gas/":            ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    "gas/ev/":         ("car",    "전기차 충전용품·세차·와이퍼 특가 모아 보기"),
+    "gas/h2/":         ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    "life/":           ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/medical/":   ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/pharmacy/":  ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/admin/":     ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/food/":      ("market", "장보기·간식·캠핑·나들이 특가 보기"),
+    "life/cafe/":      ("market", "장보기·간식·캠핑·나들이 특가 보기"),
+    "life/bar/":       ("market", "안주·간식·장보기·나들이 특가 보기"),
+    "life/mart/":      ("market", "장보기·간식·캠핑·나들이 특가 보기"),
+    "life/outing/":    ("market", "장보기·간식·캠핑·나들이 특가 보기"),
+    "festivals/":      ("market", "장보기·간식·캠핑·나들이 특가 보기"),
+    "bus/":            ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "news/cheongyak/": ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "news/":           ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+    "benefits/":       ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
+}
+
+
+def deal_cta_html(path):
+    spec = DEAL_CTA.get(path)
+    if not spec:
+        return ""
+    key, line = spec
+    max_disc = max((int(d.get("discount") or 0) for d in deals), default=0)
+    sub = f"오늘의 쿠팡 특가 {n_deals}건 · 최대 {max_disc}% 할인 → 청주픽 특가"
+    return (
+        '<aside class="sx-sec cj-deal-cta" aria-label="청주픽 특가">'
+        f'<a href="/deals/" data-cj-cta="{esc(key)}">'
+        '<span class="cj-deal-cta-tag" aria-hidden="true">🛒</span>'
+        f'<span class="cj-deal-cta-txt"><strong>{esc(line)}</strong>'
+        f'<span>{esc(sub)}</span></span>'
+        '<span class="cj-deal-cta-go" aria-hidden="true">→</span>'
+        "</a></aside>"
+    )
+
+
+# /deals/ CTA 클릭 계측 — GA4 이벤트 + Abacus 카운터.
+# ?notrack / ?noview=1 / pick_notrack / 봇 / 자동화 / 로컬·비운영 호스트는 세지 않는다.
+CTA_SCRIPT = """<script>
+(function () {
+  try {
+    if (location.search.indexOf('notrack') !== -1 || location.search.indexOf('noview=1') !== -1) {
+      try { localStorage.setItem('pick_notrack', '1'); } catch (_) {}
+      return;
+    }
+    try { if (localStorage.getItem('pick_notrack') === '1') return; } catch (_) {}
+    if (navigator.webdriver === true) return;
+    if (/bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|bingpreview|embedly|headless/i.test(navigator.userAgent || '')) return;
+    var host = location.hostname;
+    if (location.protocol === 'file:' || !host || host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return;
+    var BASE = 'https://abacus.jasoncameron.dev/hit/cheongju-pick.github.io/';
+    function todayKST() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var a = t.closest('a[data-cj-cta]');
+      if (!a) return;
+      var from = a.getAttribute('data-cj-cta') || 'info';
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'clk_deals_cta', { cta_from: from, link_url: '/deals/', transport_type: 'beacon' });
+        }
+      } catch (_) {}
+      try {
+        fetch(BASE + 'clk-deals-cta-total', { keepalive: true, cache: 'no-store' }).catch(function () {});
+        fetch(BASE + 'clk-deals-cta-daily-' + todayKST(), { keepalive: true, cache: 'no-store' }).catch(function () {});
+      } catch (_) {}
+    }, true);
+  } catch (_) {}
+})();
+</script>"""
+
+
 def render_page(p):
     url = p["url"]
     title = p["title"]
@@ -292,6 +370,9 @@ def render_page(p):
         '<section class="sx-sec sx-intro" aria-label="요약 설명">' + "".join(p["intro"]) + "</section>",
     ]
     parts.extend(p["sections"])
+    deal_cta = deal_cta_html(p["path"])
+    if deal_cta:
+        parts.append(deal_cta)
     parts.append(faq_html(faq))
     parts.append(related_html(p["related"]))
     parts.append(
@@ -303,7 +384,10 @@ def render_page(p):
         f'<a href="{esc(p["cta_href"])}">{esc(p["cta_label"])}</a></p>'
         "</footer>"
     )
-    parts.extend(["</main>", "</body>", "</html>"])
+    parts.append("</main>")
+    if deal_cta:
+        parts.append(CTA_SCRIPT)
+    parts.extend(["</body>", "</html>"])
     return "\n".join(parts) + "\n"
 
 
