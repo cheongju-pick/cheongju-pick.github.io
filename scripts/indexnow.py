@@ -21,7 +21,7 @@ ENDPOINT = "https://api.indexnow.org/IndexNow"
 
 
 def find_key():
-    keys = [p for p in ROOT.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.name)]
+    keys = [p for p in ROOT.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem)]
     if len(keys) != 1:
         raise SystemExit(f"루트에서 32자 hex 키 파일을 1개 찾지 못했습니다: {[p.name for p in keys]}")
     key = keys[0].read_text(encoding="utf-8").strip()
