@@ -2,7 +2,7 @@
 
 > 충북 청주 생활정보와 최저가 안내를 한곳에 모은 무료 생활정보 사이트. 청주 주유소·LPG·전기차·수소충전소 가격, 맛집·카페·병의원·약국·마트·행정·나들이, 버스 첫차·막차, 할인·이벤트, 축제·청약·소식, 오늘의 쿠팡 특가를 정리합니다.
 
-사이트: https://cheongju-pick.github.io/ · 언어: 한국어(ko-KR) · 데이터 기준일: 2026-12-25 · 전체 사이트맵: https://cheongju-pick.github.io/sitemap.xml (41 URL)
+사이트: https://cheongju-pick.github.io/ · 언어: 한국어(ko-KR) · 데이터 기준일: 2026-12-25 · 전체 사이트맵: https://cheongju-pick.github.io/sitemap.xml (56 URL)
 
 ## 공식 데이터 범위 (2026-12-25 기준)
 
@@ -74,6 +74,33 @@
 - 통신사: https://cheongju-pick.github.io/benefits/telecom/ — 3건
 - 올리브영: https://cheongju-pick.github.io/benefits/oliveyoung/ — 3건
 - 편의점: https://cheongju-pick.github.io/benefits/cvs/ — 19건
+
+## 유종별 주유소 최저가 페이지
+
+- 청주 휘발유 최저가: https://cheongju-pick.github.io/gas/gasoline/ — 210곳 · 최저 1,757원(㈜굿에너지, 청원구)
+- 청주 경유 최저가: https://cheongju-pick.github.io/gas/diesel/ — 212곳 · 최저 1,735원(성원에너지, 서원구)
+- 청주 고급휘발유 최저가: https://cheongju-pick.github.io/gas/premium/ — 45곳 · 최저 1,999원(서청주주유소, 흥덕구)
+- 청주 LPG 최저가: https://cheongju-pick.github.io/gas/lpg/ — 40곳 · 최저 1,051원(청주LPG충전소, 흥덕구)
+
+## 동·생활권 생활정보 페이지
+
+- 청주 오창읍: https://cheongju-pick.github.io/life/ochang/ — 장소 630곳 · 주유소 28곳 (맛집·카페·약국·주유소)
+- 청주 오송읍: https://cheongju-pick.github.io/life/osong/ — 장소 437곳 · 주유소 5곳 (맛집·카페·약국·주유소)
+- 청주 복대동: https://cheongju-pick.github.io/life/bokdae/ — 장소 797곳 · 주유소 4곳 (맛집·카페·약국·주유소)
+- 청주 가경동: https://cheongju-pick.github.io/life/gagyeong/ — 장소 591곳 · 주유소 2곳 (맛집·카페·약국·주유소)
+- 청주 율량동: https://cheongju-pick.github.io/life/yullyang/ — 장소 479곳 · 주유소 2곳 (맛집·카페·약국·주유소)
+- 청주 봉명동: https://cheongju-pick.github.io/life/bongmyeong/ — 장소 452곳 · 주유소 4곳 (맛집·카페·약국·주유소)
+- 청주 산남동: https://cheongju-pick.github.io/life/sannam/ — 장소 244곳 · 주유소 0곳 (맛집·카페·약국·주유소)
+
+## 분야별 생활정보 페이지
+
+- 청주 치과: https://cheongju-pick.github.io/life/dental/ — 285곳
+- 청주 한의원: https://cheongju-pick.github.io/life/hanuiwon/ — 242곳
+- 청주 빵집·베이커리: https://cheongju-pick.github.io/life/bakery/ — 315곳
+
+## 청주 개발 소식
+
+- 청주 개발 소식·계획: https://cheongju-pick.github.io/news/dev/ — 23건 (확정 14·예정 9)
 
 ## 갱신 주기
 

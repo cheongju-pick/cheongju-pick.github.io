@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cheongju-pick.github.io"
 OG_IMAGE = SITE + "/assets/og.jpg"
-SEO_CSS = "/css/seo.css?v=20261225-seo1"
+SEO_CSS = "/css/seo.css?v=20261225-seo2"
 GA_ID = "G-964KDGKRSV"
 HOME_TITLE = "청주 맛집·주유소·버스·할인·청약 총정리 | 청주픽"
 HOME_KEYWORDS = (
@@ -208,6 +208,25 @@ DEAL_CTA = {
     "benefits/telecom/":    ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
     "benefits/oliveyoung/": ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
     "benefits/cvs/":        ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    # 유종별 주유소 최저가
+    "gas/gasoline/":   ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    "gas/diesel/":     ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    "gas/premium/":    ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    "gas/lpg/":        ("car",    "차량용품·세차·와이퍼 특가 모아 보기"),
+    # 동·생활권 생활정보
+    "life/ochang/":    ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/osong/":     ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/bokdae/":    ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/gagyeong/":  ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/yullyang/":  ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/bongmyeong/": ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/sannam/":    ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    # 분야별 생활정보
+    "life/dental/":    ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/hanuiwon/":  ("living", "생필품·건강식품·상비 생활용품 특가 보기"),
+    "life/bakery/":    ("market", "장보기·간식·캠핑·나들이 특가 보기"),
+    # 청주 개발 소식
+    "news/dev/":       ("daily",  "오늘의 생활·가전·이사 준비 특가 보기"),
 }
 
 
@@ -587,6 +606,62 @@ def opens_sunday(x):
     return bool((x.get("hours") or {}).get("sun"))
 
 
+# ── 동·읍면 판별 도우미 (유종별·동 생활권·분야별 롱테일 페이지) ──────────
+PLACE_DONGS = sorted({
+    (x.get("sub") or "").split(" · ")[0]
+    for x in places
+    if " · " in (x.get("sub") or "")
+})
+
+
+def place_dong(x):
+    """생활정보 장소의 동·읍면 이름. 음식점은 sub('복대동 · 고기·구이'), 병원·약국은 tags에 동이 있다."""
+    s = x.get("sub") or ""
+    if " · " in s:
+        return s.split(" · ")[0]
+    if s in PLACE_DONGS:
+        return s
+    for t in (x.get("tags") or []):
+        if t in PLACE_DONGS:
+            return t
+    return ""
+
+
+def gas_station_dong(x):
+    """주유소의 동·읍면. 오피넷 dong 필드가 비어 있으면 주소·이름의 동·읍·면에서 꺼낸다."""
+    d = (x.get("dong") or "").strip()
+    if d:
+        return d
+    for src in (x.get("addr") or "", x.get("name") or ""):
+        m = re.search(r"([가-힣]{2,4}(?:동|읍|면))", src)
+        if m:
+            return m.group(1)
+    return ""
+
+
+# 동·생활권 페이지: (경로 slug, 동·읍면 이름, 속한 구 key)
+AREA_SPECS = [
+    ("ochang", "오창읍", "cheongwon"),
+    ("osong", "오송읍", "heungdeok"),
+    ("bokdae", "복대동", "heungdeok"),
+    ("gagyeong", "가경동", "heungdeok"),
+    ("yullyang", "율량동", "cheongwon"),
+    ("bongmyeong", "봉명동", "heungdeok"),
+    ("sannam", "산남동", "seowon"),
+]
+GAS_PROD_KEYS = ["gasoline", "diesel", "premium", "lpg"]
+GAS_PROD_NOUN = {"gasoline": "주유소", "diesel": "주유소", "premium": "주유소", "lpg": "LPG 충전소"}
+PLACE_TOPIC_KEYS = ["dental", "hanuiwon", "bakery"]
+
+
+def josa(word, with_batchim, without_batchim):
+    """단어 끝 글자의 받침 여부로 조사(은/는, 이/가)를 고른다."""
+    ch = word[-1] if word else ""
+    code = ord(ch) - 0xAC00 if ch else -1
+    has = 0 <= code <= 11171 and (code % 28) != 0
+    return with_batchim if has else without_batchim
+
+
 # ══════════════════════════════════════════════════════════════
 # 1) /gas/ — 청주 최저가 주유소·LPG
 # ══════════════════════════════════════════════════════════════
@@ -684,6 +759,17 @@ def build_gas():
     sections.append(sec(
         "gu-links", "구별 주유소 최저가 페이지",
         '<div class="sx-grid">' + "".join(gu_cards) + "</div>"
+    ))
+    prod_cards = []
+    for prod in GAS_PROD_KEYS:
+        pxs = gas_by_prod[prod]
+        prod_cards.append(
+            f'<a href="/gas/{prod}/"><b>청주 {GAS_LABEL[prod]} 최저가 {GAS_PROD_NOUN[prod]}</b>'
+            f'<span>{len(pxs)}곳 · {fmt(pxs[0]["prices"][prod])}원~</span></a>'
+        )
+    sections.append(sec(
+        "prod-links", "유종별 최저가 페이지",
+        '<div class="sx-grid">' + "".join(prod_cards) + "</div>"
     ))
     faq = [
         ("청주에서 휘발유가 가장 싼 주유소는 어디인가요?",
@@ -1330,6 +1416,7 @@ def build_news():
         "faq": faq,
         "itemlist": {"name": "최신 청주 소식", "items": il_items, "desc": True},
         "related": [
+            ("/news/dev/", "청주 개발 소식", f"{len(dev)}건 · 확정 {len(dev_conf)}·예정 {len(dev_plan)}"),
             ("/news/cheongyak/", "청주 청약·분양 일정", f"{n_cy}건 · 2026.12~2027.05"),
             ("/benefits/", "청주 할인·이벤트", f"{n_ben}건"),
             ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2026.12~2027.02"),
@@ -1598,6 +1685,19 @@ def build_life_hub():
         *[(f"/life/{gk}/", f"청주 {REGION_KO[gk]} 생활정보", f"{fmt(sum(1 for x in places if x.get('region') == gk))}곳") for gk in REGION_KEYS],
     ]
     il_items = [{"name": name, "url": SITE + href.rstrip("/"), "description": sub} for href, name, sub in related]
+    area_links = []
+    for ak, aname, _agk in AREA_SPECS:
+        an = sum(1 for x in places if place_dong(x) == aname)
+        area_links.append((f"/life/{ak}/", f"청주 {aname} 생활정보", f"장소 {fmt(an)}곳"))
+    area_links += [
+        ("/life/dental/", "청주 치과", f"{fmt(len([x for x in med if (x.get('sub') or '') == '치과']))}곳"),
+        ("/life/hanuiwon/", "청주 한의원", f"{fmt(len([x for x in med if (x.get('sub') or '') == '한의원']))}곳"),
+        ("/life/bakery/", "청주 빵집·베이커리", f"{fmt(len([x for x in places_by['cafe'] if main_rel(x.get('sub', '')) in ('빵집', '베이커리')]))}곳"),
+    ]
+    extra_sections = [sec(
+        "area-links", "동·생활권·분야별 페이지",
+        '<div class="sx-grid">' + "".join(f'<a href="{h}"><b>{esc(nm)}</b><span>{esc(sb)}</span></a>' for h, nm, sb in area_links) + "</div>"
+    )]
     return {
         "path": "life/", "url": SITE + "/life/", "updated": places_doc.get("updated", "2026-12-10"),
         "title": f"청주 생활정보 총정리 (장소 {n_places:,}곳·맛집 {fmt(len(places_by['food']))}·병의원 {fmt(len(med))}) | 청주픽",
@@ -1630,6 +1730,7 @@ def build_life_hub():
                 note=f"장소 기준일 {places_doc.get('updated', '')} · 나들이는 청주 지역 {len(outing_cj)}곳(전국 {fmt(len(outing))}곳)"),
             sec("links", "분류별 페이지",
                 '<div class="sx-grid">' + "".join(f'<a href="{h}"><b>{esc(nm)}</b><span>{esc(sb)}</span></a>' for h, nm, sb in related) + "</div>"),
+            *extra_sections,
         ],
         "faq": faq,
         "itemlist": {"name": "청주 생활정보 분류", "items": il_items},
@@ -1671,6 +1772,11 @@ def build_eat_cat(cat, cfg):
         ("/life/pharmacy/" if cat != "cafe" else "/life/mart/", "청주 약국" if cat != "cafe" else "청주 마트·시장", f"{fmt(len(places_by['pharmacy' if cat != 'cafe' else 'mart']))}곳"),
         ("/life/outing/" if cat != "bar" else "/life/outing/", "청주 아이랑·나들이", f"{fmt(len(outing))}곳 · 청주 {len(outing_cj)}곳"),
     ]
+    if cat == "cafe":
+        all_related.insert(2, (
+            "/life/bakery/", "청주 빵집·베이커리",
+            f"{fmt(len([x for x in places_by['cafe'] if main_rel(x.get('sub', '')) in ('빵집', '베이커리')]))}곳",
+        ))
     return {
         "path": f"life/{cat}/", "url": f"{SITE}/life/{cat}/", "updated": places_doc.get("updated", "2026-12-10"),
         "title": cfg["title"].format(total=fmt(len(xs))),
@@ -1854,6 +1960,8 @@ def build_medical():
         "itemlist": {"name": "청주 응급실 운영 병원", "items": il_items},
         "related": [
             ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
+            ("/life/dental/", "청주 치과", f"{fmt(len([x for x in places_by['medical'] if (x.get('sub') or '') == '치과']))}곳"),
+            ("/life/hanuiwon/", "청주 한의원", f"{fmt(len([x for x in places_by['medical'] if (x.get('sub') or '') == '한의원']))}곳"),
             ("/life/pharmacy/", "청주 약국", f"{fmt(len(places_by['pharmacy']))}곳 · 24시간 2곳"),
             ("/life/night-hospital/", "청주 야간·휴일 병원", "응급실·야간진료·일요일 진료"),
             ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
@@ -2943,6 +3051,624 @@ def build_benefits_cat(ckey):
 
 
 # ══════════════════════════════════════════════════════════════
+# 26) /gas/{유종}/ — 유종별 주유소 최저가 (휘발유·경유·고급휘발유·LPG)
+# ══════════════════════════════════════════════════════════════
+def build_gas_prod(prod):
+    xs = gas_by_prod[prod]
+    label = GAS_LABEL[prod]
+    noun = GAS_PROD_NOUN[prod]
+    title_noun = "충전소" if prod == "lpg" else "주유소"
+    n = len(xs)
+    lo, hi = xs[0], xs[-1]
+    prices = [x["prices"][prod] for x in xs]
+    avg = round(sum(prices) / n)
+    med = prices[n // 2]
+    self_xs = [x for x in xs if x.get("self")]
+    nonself_xs = [x for x in xs if not x.get("self")]
+    top_n = n if n <= 45 else 25
+
+    gu_rows = []
+    for gk in REGION_KEYS:
+        gu = REGION_KO[gk]
+        ys = [x for x in xs if x.get("guKey") == gk]
+        if not ys:
+            gu_rows.append([f'<a href="/gas/{gk}/"><b>{gu}</b></a>', "0곳", "—", "—", "—"])
+            continue
+        gp = [y["prices"][prod] for y in ys]
+        gu_rows.append([
+            f'<a href="/gas/{gk}/"><b>{gu}</b></a>', f"{fmt(len(ys))}곳",
+            f"<b>{fmt(ys[0]['prices'][prod])}원</b> <span class=\"sx-muted\">{esc(ys[0]['name'])}</span>",
+            f"{fmt(round(sum(gp) / len(gp)))}원", f"{fmt(max(gp))}원",
+        ])
+
+    brand_rows = []
+    for brand, cnt in Counter(x.get("brand") or "기타" for x in xs).most_common():
+        ys = [x for x in xs if (x.get("brand") or "기타") == brand]
+        brand_rows.append([
+            f"<b>{esc(brand)}</b>", f"{cnt}곳",
+            f"{fmt(ys[0]['prices'][prod])}원 <span class=\"sx-muted\">{esc(ys[0]['name'])}</span>",
+        ])
+
+    rows = []
+    for i, x in enumerate(xs[:top_n], 1):
+        price = x["prices"][prod]
+        d = (x.get("dates") or {}).get(prod) or "—"
+        self_tag = ' <span class="sx-pill open">셀프</span>' if x.get("self") else ""
+        rank = f'<span class="sx-rank{" top" if i <= 3 else ""}">{i}</span>'
+        if prod == "lpg":
+            kind_txt = "LPG충전소" if x.get("kind") == "lpg" else "주유소 겸업"
+            rows.append([
+                rank,
+                f"<b>{esc(x['name'])}</b>{self_tag}<br><span class=\"sx-muted\">{esc(x.get('addr', ''))}</span>",
+                esc(x.get("gu", "")), esc(kind_txt),
+                f"<b>{fmt(price)}원</b>", esc(d),
+            ])
+        else:
+            rows.append([
+                rank,
+                f"<b>{esc(x['name'])}</b>{self_tag}<br><span class=\"sx-muted\">{esc(x.get('addr', ''))}</span>",
+                esc(x.get("gu", "")), esc(x.get("brand", "—") or "—"),
+                f"<b>{fmt(price)}원</b>", esc(d),
+            ])
+
+    if prod == "lpg":
+        list_headers = ["순위", "충전소", "구", "유형", "가격(원/L)", "신고일"]
+        list_note = f"LPG 가격이 공개된 {fmt(n)}곳 전체 목록입니다. 가격이 낮은 순서입니다."
+    else:
+        list_headers = ["순위", "주유소", "구", "브랜드", "가격(원/L)", "신고일"]
+        list_note = (
+            f"{label} 가격이 공개된 {fmt(n)}곳 중 가장 낮은 {top_n}곳입니다. 나머지 {fmt(n - top_n)}곳은 "
+            f"<a href=\"/gas/\">청주 최저가 주유소 전체 페이지</a>에서 볼 수 있습니다."
+            if n > top_n else f"{label} 가격이 공개된 {fmt(n)}곳 전체 목록입니다."
+        )
+
+    tiles = [
+        (f"{label} 최저가", f"{fmt(lo['prices'][prod])}원", f"{lo['name']} · {lo.get('gu', '')}"),
+        ("평균 가격", f"{fmt(avg)}원", f"중간값 {fmt(med)}원"),
+        ("최고가", f"{fmt(hi['prices'][prod])}원", f"{hi['name']} · {hi.get('gu', '')}"),
+        ("가격 공개", f"{fmt(n)}곳", f"셀프 {len(self_xs)}곳 · 일반 {len(nonself_xs)}곳"),
+    ]
+    intro = [
+        f"<p>청주 {label} 가격이 공개된 {noun} <b>{fmt(n)}곳</b>을 리터당 가격이 낮은 순서로 정리했습니다. "
+        f"{gas_when} 오피넷 공시 기준 가장 싼 곳은 {esc(lo['name'])}({lo.get('gu', '')}) <b>{fmt(lo['prices'][prod])}원</b>, "
+        f"이어 {esc(xs[1]['name'])} {fmt(xs[1]['prices'][prod])}원, {esc(xs[2]['name'])} {fmt(xs[2]['prices'][prod])}원 순입니다. "
+        f"가장 비싼 곳은 {esc(hi['name'])}({hi.get('gu', '')}) {fmt(hi['prices'][prod])}원으로, 최저가와 {fmt(hi['prices'][prod] - lo['prices'][prod])}원 차이가 납니다.</p>",
+        f"<p>표의 가격은 각 주유소가 오피넷에 마지막으로 신고한 리터당 가격이고, {label} 평균은 {fmt(avg)}원입니다. "
+        f"셀프 {title_noun}는 {len(self_xs)}곳으로 이 가운데 가장 싼 셀프 {title_noun}는 "
+        + (f"{esc(self_xs[0]['name'])} {fmt(self_xs[0]['prices'][prod])}원입니다. " if self_xs else "없습니다. ")
+        + f"실제 주유 전 가격은 <a href=\"/#/gas?prod={prod}\">청주픽 주유소 탭</a>에서 한 번 더 확인하세요. "
+        f"전체 유종 비교는 <a href=\"/gas/\">청주 최저가 주유소 페이지</a>에 있습니다.</p>",
+    ]
+    section_title = f"{label} 최저가 TOP {top_n}" if n > top_n else f"{label} 최저가 {fmt(n)}곳 전체"
+    sections = [
+        sec("by-gu", f"{label} 구별 최저가 비교",
+            table(["구", "가격 공개", "최저가", "평균", "최고가"], gu_rows, num_cols=(1, 3, 4)),
+            note=f"{esc(gas_when)} 오피넷 공시 기준 · 리터당 가격 · 구 이름을 누르면 구별 주유소 전체 목록으로 이동합니다."),
+        sec("by-brand", f"{label} 브랜드별 최저가",
+            table(["브랜드", "곳 수", "최저가"], brand_rows, num_cols=(1,))),
+        sec("top", section_title,
+            table(list_headers, rows, num_cols=(4,)),
+            note=list_note),
+    ]
+
+    def price_line(x):
+        return f"{x['name']}({x.get('gu', '')}) {fmt(x['prices'][prod])}원"
+
+    gu_lows = []
+    for gk in REGION_KEYS:
+        ys = [x for x in xs if x.get("guKey") == gk]
+        if ys:
+            gu_lows.append(f"{REGION_KO[gk]} {ys[0]['name']} {fmt(ys[0]['prices'][prod])}원")
+    faq = [
+        (f"청주에서 {label}가 가장 싼 {noun}는 어디인가요?",
+         f"{gas_when} 오피넷 공시 기준 {price_line(lo)}이 가장 쌉니다. 이어 {price_line(xs[1])}, {price_line(xs[2])} 순입니다."),
+        (f"청주 {label} 평균 가격은 얼마인가요?",
+         f"{label} 가격이 공개된 {fmt(n)}곳의 평균은 리터당 {fmt(avg)}원, 중간값은 {fmt(med)}원입니다. "
+         f"최저 {fmt(lo['prices'][prod])}원과 최고 {fmt(hi['prices'][prod])}원 사이로, 격차는 {fmt(hi['prices'][prod] - lo['prices'][prod])}원입니다."),
+        (f"구별 {label} 최저가는 얼마인가요?",
+         " / ".join(gu_lows) + ". 구별 주유소 전체 목록은 /gas/상당·서원·흥덕·청원 페이지에서 볼 수 있습니다."),
+    ]
+    il_items = [{
+        "name": f"{label} {i}위 {x['name']} {fmt(x['prices'][prod])}원",
+        "url": f"{SITE}/#/gas?prod={prod}",
+        "description": f"{x.get('gu', '')} · {x.get('brand', '') or '브랜드 미상'} · 리터당 {fmt(x['prices'][prod])}원",
+    } for i, x in enumerate(xs[:10], 1)]
+    h2_low = min([s["price"] for s in h2_items if s.get("price")] or [0])
+    related = [
+        ("/gas/", "청주 최저가 주유소·LPG 전체", f"{gas_counts['total']}곳 · 4개 유종 비교"),
+        *[(f"/gas/{p}/", f"청주 {GAS_LABEL[p]} {'충전소' if p == 'lpg' else '주유소'} 최저가",
+           f"{fmt(len(gas_by_prod[p]))}곳 · {fmt(gas_by_prod[p][0]['prices'][p])}원~") for p in GAS_PROD_KEYS if p != prod],
+        *[(f"/gas/{gk}/", f"{REGION_KO[gk]} 주유소 최저가",
+           f"{len([x for x in gas_items if x.get('guKey') == gk])}곳") for gk in REGION_KEYS],
+        ("/gas/ev/", "청주 전기차 충전소", f"{fmt(ev_counts['total'])}곳 · 충전기 {fmt(ev_counts['chargers'])}기"),
+        ("/gas/h2/", "청주 수소충전소", f"{h2_counts['total']}곳 · {fmt(h2_low)}원~"),
+    ]
+    return {
+        "path": f"gas/{prod}/", "url": SITE + f"/gas/{prod}/", "updated": gas_updated,
+        "title": f"청주 {label} 최저가 {title_noun} 가격 비교 ({fmt(n)}곳, {fmt(lo['prices'][prod])}원~) | 청주픽",
+        "desc": f"청주 {label} 가격이 공개된 {noun} {fmt(n)}곳을 리터당 가격이 낮은 순서로 비교합니다. {gas_when} 오피넷 공시 기준 최저 {fmt(lo['prices'][prod])}원({lo['name']}), 평균 {fmt(avg)}원, 최고 {fmt(hi['prices'][prod])}원. 구별·브랜드별 {label} 최저가와 셀프 {title_noun} 현황까지.",
+        "ogdesc": f"청주 {label} 최저가 {noun} {fmt(n)}곳. {gas_updated} 기준 {fmt(lo['prices'][prod])}원({lo['name']})~ · 평균 {fmt(avg)}원 · 구별·브랜드별 비교.",
+        "keywords": f"청주 {label} 최저가, 청주 {label} 주유소, 청주 {label} 가격, 청주 {label} 평균, 청주 주유소 비교, 청주 유가, 청주픽",
+        "kicker": f"⛽ 청주 {label} 최저가",
+        "h1": f"청주 {label} 최저가 {title_noun} {fmt(n)}곳",
+        "lead": f"청주에서 {label} 가격이 공개된 {noun} {fmt(n)}곳을 리터당 낮은 가격 순으로 정리했습니다. {gas_when} 오피넷 공시 기준 최저가·평균·구별 비교를 한눈에 확인하세요.",
+        "meta_line": f"{label} {fmt(n)}곳 · {gas_when} 오피넷 기준 · 매일 새벽 갱신",
+        "cta_href": f"/#/gas?prod={prod}", "cta_label": f"청주픽 메인에서 {label} 최저가 {title_noun} 보기 →",
+        "hd_meta": f"{label} {noun} {fmt(n)}곳 · {gas_updated}",
+        "crumbs": [("청주픽", SITE + "/"), ("주유소·충전소", SITE + "/gas/"), (f"{label} 최저가", SITE + f"/gas/{prod}/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": f"청주 {label} 최저가 {noun}", "items": il_items},
+        "related": related,
+        "source": "한국석유공사 오피넷(www.opinet.co.kr) 공시 가격을 청주픽 스크립트로 수집했습니다.",
+        "disclaimer": "주유소 가격은 각 사가 오피넷에 신고한 값이라 실제 판매가와 다를 수 있습니다. 주유 전 공식 가격을 확인하세요.",
+        "priority": "0.9", "changefreq": "daily",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# 27) /life/{동·읍면}/ — 동·생활권 생활정보 (오창·오송·복대·가경·율량·봉명·산남)
+# ══════════════════════════════════════════════════════════════
+def build_area(spec):
+    key, name, gk = spec
+    gu = REGION_KO[gk]
+    short = name[:-1] if name.endswith("읍") else name
+    updated = places_doc.get("updated", "2026-12-10")
+    xs = [x for x in places if place_dong(x) == name]
+    cat_n = Counter(x.get("cat") for x in xs)
+    total_here = len(xs)
+    share = round(total_here / n_places * 100, 1) if n_places else 0
+    top = top_rated(xs, 20, 30)
+    subs = Counter(main_rel(x.get("sub", "")) for x in xs if x.get("cat") in ("food", "cafe", "bar", "medical", "pharmacy")).most_common(12)
+    sub_food = Counter(main_rel(x.get("sub", "")) for x in xs if x.get("cat") == "food").most_common(5)
+    gs = sorted([x for x in gas_items if gas_station_dong(x) == name],
+                key=lambda x: ((x.get("prices") or {}).get("gasoline", 10 ** 6), x.get("name", "")))
+    gu_gas = sorted([x for x in gas_items if x.get("guKey") == gk and (x.get("prices") or {}).get("gasoline")],
+                    key=lambda x: x["prices"]["gasoline"])
+    gl = gs[0] if gs else (gu_gas[0] if gu_gas else None)
+    ph = [x for x in xs if x.get("cat") == "pharmacy"]
+    ph24 = [x for x in ph if x.get("always")]
+    ph_night = [x for x in ph if x.get("always") or "야간진료" in (x.get("tags") or []) or "심야" in (x.get("tags") or []) or opens_late(x)]
+    ph_hol = [x for x in ph if "공휴일약국" in (x.get("tags") or []) or opens_sunday(x)]
+    ph_ids = {y["id"] for y in ph_night} | {y["id"] for y in ph_hol}
+    ph_special = [x for x in ph if x["id"] in ph_ids]
+    emer = [x for x in xs if x.get("cat") == "medical" and x.get("emergency")]
+
+    tiles = [
+        (f"{name} 장소", f"{fmt(total_here)}곳", f"청주 전체의 {share}%"),
+        ("식당·맛집", f"{fmt(cat_n.get('food', 0))}곳", f"카페 {fmt(cat_n.get('cafe', 0))}·술집 {fmt(cat_n.get('bar', 0))}"),
+        ("병의원·약국", f"{fmt(cat_n.get('medical', 0) + cat_n.get('pharmacy', 0))}곳", f"병의원 {fmt(cat_n.get('medical', 0))}·약국 {fmt(cat_n.get('pharmacy', 0))}"),
+        (f"{name} 휘발유 최저" if gs else f"{gu} 휘발유 최저",
+         (f"{fmt(gl['prices']['gasoline'])}원" if gl else "—"), (gl["name"] if gl else "주유소 정보 없음")),
+    ]
+    top_line = ", ".join(f"{x['name']}(★ {float(x['rating']):.1f})" for x in top[:3]) if top else ""
+    emer_txt = (f"응급실 운영 병원은 {len(emer)}곳입니다. " if emer else "응급실 운영 병원은 없고, 가까운 응급실은 청주 야간·휴일 병원 페이지에서 확인하세요. ")
+    intro = [
+        f"<p>청주 {gu} {name}에는 청주픽 생활정보에 등록된 장소가 <b>{fmt(total_here)}곳</b>입니다. 식당·맛집 {fmt(cat_n.get('food', 0))}곳, 카페·빵집 {fmt(cat_n.get('cafe', 0))}곳, 술집·야식 {fmt(cat_n.get('bar', 0))}곳, "
+        f"병의원 {fmt(cat_n.get('medical', 0))}곳, 약국 {fmt(cat_n.get('pharmacy', 0))}곳, 마트·시장 {fmt(cat_n.get('mart', 0))}곳입니다.</p>",
+        f"<p>리뷰 30개 이상 기준 평점 상위는 {esc(top_line)} 순입니다. "
+        + (f"{name} 주유소·LPG 충전소는 {len(gs)}곳이고, 휘발유 최저가는 {esc(gl['name'])} {fmt(gl['prices']['gasoline'])}원입니다. " if gs and gl else "")
+        + f"약국 {len(ph)}곳 중 야간·심야 {len(ph_night)}곳, 일요일·공휴일 {len(ph_hol)}곳이며, " + emer_txt
+        + f"{gu} 전체 주유소 가격은 <a href=\"/gas/{gk}/\">{gu} 주유소 페이지</a>, {name}이 속한 구의 생활정보는 <a href=\"/life/{gk}/\">{gu} 생활정보 페이지</a>에 있습니다.</p>",
+    ]
+
+    cat_rows = []
+    for c in ("food", "cafe", "bar", "medical", "pharmacy", "mart"):
+        city = len(places_by[c])
+        n = cat_n.get(c, 0)
+        cat_rows.append([
+            f"<b>{esc(GOODS_KO[c])}</b>", f"<b>{fmt(n)}곳</b>", f"{fmt(city)}곳",
+            (f"{round(n / city * 100, 1)}%" if city else "—"),
+        ])
+    top_rows = []
+    for i, x in enumerate(top, 1):
+        nm = f"<b>{esc(x['name'])}</b>"
+        if str(x.get("map", "")).startswith("http"):
+            nm = f'<a href="{esc(x["map"])}" target="_blank" rel="noopener noreferrer"><b>{esc(x["name"])}</b></a>'
+        top_rows.append([
+            f'<span class="sx-rank{" top" if i <= 3 else ""}">{i}</span>',
+            nm,
+            f'<span class="sx-pill">{esc(GOODS_KO.get(x.get("cat"), x.get("cat", "")))}</span>',
+            f"★ {float(x['rating']):.1f} <span class=\"sx-muted\">({fmt(x.get('ratingCount') or 0)})</span>",
+            esc(x.get("addr", "")),
+            esc(x.get("phone") or "—"),
+        ])
+    sections = [
+        sec("by-cat", f"{name} 분류별 장소 수",
+            table(["분류", name, "청주 전체", "비중"], cat_rows, num_cols=(1, 2, 3)),
+            note=f"장소 기준일 {updated} · 비중은 청주 전체 같은 분류 중 {name} 비율"),
+        sec("by-sub", f"{name} 많이 찾는 세부 분류 TOP {len(subs)}",
+            table(["세부 분류", "곳 수"], [[f"<b>{esc(k or '기타')}</b>", f"{fmt(v)}곳"] for k, v in subs], num_cols=(1,)),
+            note="식당·카페·술집·병의원·약국의 세부 분류를 합쳐 센 값입니다."),
+        sec("top", f"{name} 평점 TOP {len(top)}",
+            table(["순위", "이름", "분류", "평점(리뷰)", "주소", "전화"], top_rows, num_cols=(3,)),
+            note="카카오맵 평점·리뷰 수 기준(리뷰 30개 이상)이며, 방문 전에 전화로 영업 여부를 확인하세요."),
+    ]
+    if gs:
+        g_rows = []
+        for i, x in enumerate(gs, 1):
+            pr = x.get("prices") or {}
+            self_tag = ' <span class="sx-pill open">셀프</span>' if x.get("self") else ""
+            g_rows.append([
+                f'<span class="sx-rank{" top" if i <= 3 else ""}">{i}</span>',
+                f"<b>{esc(x['name'])}</b>{self_tag}<br><span class=\"sx-muted\">{esc(x.get('addr', ''))}</span>",
+                esc(x.get("brand", "—") or "—"),
+                f"<b>{fmt(pr['gasoline'])}</b>" if pr.get("gasoline") else "—",
+                f"{fmt(pr['diesel'])}" if pr.get("diesel") else "—",
+                f"{fmt(pr['premium'])}" if pr.get("premium") else "—",
+                f"{fmt(pr['lpg'])}" if pr.get("lpg") else "—",
+            ])
+        sections.append(sec("gas", f"{name} 주유소·LPG {len(gs)}곳 최저가",
+            table(["순위", "주유소", "브랜드", "휘발유", "경유", "고급휘발유", "LPG"], g_rows, num_cols=(3, 4, 5, 6)),
+            note=f"{esc(gas_when)} 오피넷 공시 기준(원/L) · 주소·이름에 '{name}'이 표시된 주유소·충전소 {len(gs)}곳 · 휘발유 가격이 낮은 순서 · 전체 목록은 /gas/ 페이지"))
+    else:
+        sections.append(sec("gas", f"{name} 주유소 안내",
+            f"<p>주소·이름에 '{esc(name)}'이 표시된 주유소가 오피넷 데이터에 없어 동 단위 집계를 넣지 못했습니다. "
+            f"가까운 주유소 최저가는 <a href=\"/gas/{gk}/\">{esc(gu)} 주유소 최저가 페이지</a>와 <a href=\"/gas/\">청주 최저가 주유소 페이지</a>에서 확인하세요.</p>"))
+    if ph_special:
+        ph_rows = [[
+            f"<b>{esc(x['name'])}</b>",
+            esc(x.get("phone") or "—"),
+            esc(hours_summary(x)),
+            esc(x.get("addr", "")),
+        ] for x in sorted(ph_special, key=lambda y: (REGION_KEYS.index(y.get("region")) if y.get("region") in REGION_KEYS else 9, y.get("name", "")))]
+        sections.append(sec("pharmacy", f"{name} 야간·공휴일 약국 {len(ph_special)}곳",
+            table(["약국", "전화", "영업시간", "주소"], ph_rows),
+            note=f"{name} 약국 {len(ph)}곳 중 24시간 {len(ph24)}곳·야간·심야 {len(ph_night)}곳·일요일·공휴일 {len(ph_hol)}곳입니다. 방문 전에 전화로 확인하세요."))
+    else:
+        sections.append(sec("pharmacy", f"{name} 약국",
+            f"<p>{name}에는 청주픽에 등록된 약국이 {len(ph)}곳 있습니다. 24시간·심야 약국은 <a href=\"/life/night-pharmacy/\">청주 심야·공휴일 약국 페이지</a>에서 확인하세요.</p>"))
+    if emer:
+        er_rows = [[f"<b>{esc(x['name'])}</b>", esc(x.get("addr", "")), esc(x.get("phone") or "—")] for x in emer]
+        sections.append(sec("emergency", f"{name} 응급실 운영 병원 {len(emer)}곳",
+            table(["병원", "주소", "전화"], er_rows),
+            note="응급실 진료 가능 여부는 방문 전 전화로 확인하세요."))
+
+    top3 = ", ".join(f"{x['name']}(★ {float(x['rating']):.1f})" for x in top[:3]) if top else ""
+    ph_parts = []
+    if ph24:
+        ph_parts.append(f"24시간 {len(ph24)}곳")
+    if ph_night:
+        ph_parts.append(f"야간·심야 {len(ph_night)}곳")
+    if ph_hol:
+        ph_parts.append(f"일요일·공휴일 {len(ph_hol)}곳")
+    faq = [
+        (f"{short} 맛집·카페는 몇 곳인가요?",
+         f"청주픽에 등록된 {name} 식당·맛집은 {fmt(cat_n.get('food', 0))}곳, 카페·빵집 {fmt(cat_n.get('cafe', 0))}곳, 술집·야식 {fmt(cat_n.get('bar', 0))}곳입니다. "
+         + ("세부 분류는 " + ", ".join(f"{k} {v}곳" for k, v in sub_food[:3]) + " 순으로 많습니다." if sub_food else "")),
+        (f"{name} 주유소 최저가는 얼마인가요?",
+         ((f"{gas_when} 오피넷 공시 기준 {name} 주유소·충전소 {len(gs)}곳 가운데 휘발유 최저가는 {gl['name']} {fmt(gl['prices']['gasoline'])}원입니다. " if gs and gl else "")
+          + (f"{name}은 주소·이름에 동명이 표시된 주유소가 없어, {gu} 최저가는 {gl['name']} {fmt(gl['prices']['gasoline'])}원입니다. " if (not gs and gl) else "")
+          + f"{gu} 전체 주유소 가격은 /gas/{gk}/ 페이지에 정리했습니다.")),
+        (f"{name} 약국·병원은 어디에 있나요?",
+         f"약국 {len(ph)}곳" + (f"({', '.join(ph_parts)})" if ph_parts else "") + f", 병의원 {fmt(cat_n.get('medical', 0))}곳, "
+         + (f"응급실 운영 병원 {len(emer)}곳입니다. " if emer else "응급실 운영 병원은 없습니다. ")
+         + (f"평점 상위는 {top3} 순입니다." if top3 else "")),
+    ]
+    il_items = [{
+        "name": f"{i}위 {x['name']}",
+        "url": x.get("map") if str(x.get("map", "")).startswith("http") else f"{SITE}/#/life?cat={x.get('cat', '')}",
+        "description": clip(f"{GOODS_KO.get(x.get('cat'), '')} · {name} · ★ {x['rating']} ({fmt(x.get('ratingCount') or 0)}) · {x.get('addr', '')}", 140),
+    } for i, x in enumerate(top[:10], 1)]
+    others = []
+    for ok, oname, _ogk in AREA_SPECS:
+        if ok == key:
+            continue
+        on = sum(1 for x in places if place_dong(x) == oname)
+        others.append((f"/life/{ok}/", f"청주 {oname} 생활정보", f"장소 {fmt(on)}곳"))
+    related = [
+        ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
+        (f"/life/{gk}/", f"청주 {gu} 생활정보", f"{fmt(sum(1 for x in places if x.get('region') == gk))}곳"),
+        (f"/gas/{gk}/", f"{gu} 최저가 주유소·LPG", f"{len([x for x in gas_items if x.get('guKey') == gk])}곳"),
+        ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
+        ("/life/pharmacy/", "청주 약국", f"{fmt(len(places_by['pharmacy']))}곳"),
+        *others,
+    ]
+    title_count = f"({name} {fmt(total_here)}곳)" if short != name else f"(장소 {fmt(total_here)}곳)"
+    svc = "맛집·카페·주유소·약국" if gs else "맛집·카페·약국·병원"
+    gas_desc = f"주유소 {len(gs)}곳 최저가, " if gs else ""
+    return {
+        "path": f"life/{key}/", "url": SITE + f"/life/{key}/", "updated": updated,
+        "title": f"청주 {short} {svc} 총정리 {title_count} | 청주픽",
+        "desc": f"청주 {gu} {name}의 식당·맛집 {fmt(cat_n.get('food', 0))}곳, 카페·빵집 {fmt(cat_n.get('cafe', 0))}곳, 술집·야식 {fmt(cat_n.get('bar', 0))}곳, 병의원 {fmt(cat_n.get('medical', 0))}곳, 약국 {fmt(cat_n.get('pharmacy', 0))}곳을 정리했습니다. 평점 TOP {len(top)}, {gas_desc}야간·공휴일 약국까지.",
+        "ogdesc": f"청주 {name} 생활정보 {fmt(total_here)}곳. 맛집 {fmt(cat_n.get('food', 0))}·카페 {fmt(cat_n.get('cafe', 0))}·병의원 {fmt(cat_n.get('medical', 0))}·약국 {fmt(cat_n.get('pharmacy', 0))}곳"
+                  + (f" · 휘발유 최저 {fmt(gl['prices']['gasoline'])}원." if gl else "."),
+        "keywords": f"청주 {short} 맛집, {name} 맛집, {name[:-1]} 맛집, {short} 카페, {name} 카페, {short} 주유소, {name} 주유소, {short} 약국, {name} 병원, 청주 {gu} {name}, {name} 생활정보, 청주픽",
+        "kicker": f"📍 청주 {name} 생활정보",
+        "h1": f"청주 {name} {svc} 총정리",
+        "lead": f"청주 {gu} {name}의 맛집·카페·술집·병의원·약국" + ("·주유소" if gs else "") + f"를 한곳에 모았습니다. 장소 {fmt(total_here)}곳의 분류별 수와 평점 TOP {len(top)}을 확인하세요.",
+        "meta_line": f"{name} 장소 {fmt(total_here)}곳" + (f" · 주유소 {len(gs)}곳" if gs else "") + f" · {updated} 기준",
+        "cta_href": "/#/life", "cta_label": f"청주픽 메인에서 {short} 생활정보 보기 →",
+        "hd_meta": f"{name} 생활정보 {fmt(total_here)}곳 · {updated}",
+        "crumbs": [("청주픽", SITE + "/"), ("청주 생활정보", SITE + "/life/"), (f"{gu} 생활정보", SITE + f"/life/{gk}/"), (name, SITE + f"/life/{key}/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": f"청주 {name} 평점 상위 장소", "items": il_items, "desc": True},
+        "related": related,
+        "source": "카카오맵·다음 지도·구글 지도 공개 정보, 오피넷 공시 가격과 청주픽 자체 수집 데이터를 바탕으로 정리했습니다.",
+        "disclaimer": "평점·영업시간·가격은 바뀔 수 있으니 방문 전에 전화나 지도 앱에서 확인하세요.",
+        "priority": "0.8", "changefreq": "weekly",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# 28) /life/dental/·/life/hanuiwon/·/life/bakery/ — 분야별 생활정보
+# ══════════════════════════════════════════════════════════════
+def build_place_topic(key):
+    updated = places_doc.get("updated", "2026-12-10")
+    dental_n = len([x for x in places_by["medical"] if (x.get("sub") or "") == "치과"])
+    hanuiwon_n = len([x for x in places_by["medical"] if (x.get("sub") or "") == "한의원"])
+    if key == "dental":
+        xs = [x for x in places_by["medical"] if (x.get("sub") or "") == "치과"]
+        label = "치과"
+        cat_param = "medical"
+        kicker = "🦷 청주 치과"
+        keywords = "청주 치과, 청주 임플란트, 청주 치아교정, 청주 야간 치과, 청주 주말 치과, 흥덕구 치과, 상당구 치과, 청원구 치과, 서원구 치과, 청주픽"
+        night_src = [x for x in xs if "야간진료" in (x.get("tags") or [])]
+        night_word = "야간진료 치과"
+        wtag_word = "주말진료"
+        wtag_n = sum(1 for x in xs if "주말진료" in (x.get("tags") or []))
+        q2 = "청주 야간·주말 치과는 몇 곳인가요?"
+        hours_phrase = "진료시간은"
+        related = [
+            ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
+            ("/life/medical/", "청주 병원·의원", f"{fmt(len(places_by['medical']))}곳 · 응급실 9곳"),
+            ("/life/hanuiwon/", "청주 한의원", f"{fmt(hanuiwon_n)}곳"),
+            ("/life/night-hospital/", "청주 야간·휴일 병원", "응급실·야간진료·일요일"),
+            ("/life/pharmacy/", "청주 약국", f"{fmt(len(places_by['pharmacy']))}곳"),
+            ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
+            ("/life/cafe/", "청주 카페·빵집", f"{fmt(len(places_by['cafe']))}곳"),
+        ]
+        source = "카카오맵·청주시 누리집·국민건강보험공단·똑닥 공개 정보를 바탕으로 정리했습니다."
+        disclaimer = "진료시간·야간·주말 진료 여부는 바뀔 수 있으니 방문 전에 병원으로 확인하세요."
+    elif key == "hanuiwon":
+        xs = [x for x in places_by["medical"] if (x.get("sub") or "") == "한의원"]
+        label = "한의원"
+        cat_param = "medical"
+        kicker = "🌿 청주 한의원"
+        keywords = "청주 한의원, 청주 추나요법, 청주 야간 한의원, 청주 주말 한의원, 청주 한약, 흥덕구 한의원, 상당구 한의원, 청원구 한의원, 서원구 한의원, 청주픽"
+        night_src = [x for x in xs if "야간진료" in (x.get("tags") or [])]
+        night_word = "야간진료 한의원"
+        wtag_word = "주말진료"
+        wtag_n = sum(1 for x in xs if "주말진료" in (x.get("tags") or []))
+        q2 = "청주 야간·주말 한의원은 몇 곳인가요?"
+        hours_phrase = "진료시간은"
+        related = [
+            ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
+            ("/life/medical/", "청주 병원·의원", f"{fmt(len(places_by['medical']))}곳 · 응급실 9곳"),
+            ("/life/dental/", "청주 치과", f"{fmt(dental_n)}곳"),
+            ("/life/night-pharmacy/", "청주 심야·공휴일 약국", "24시간·야간·일요일"),
+            ("/life/pharmacy/", "청주 약국", f"{fmt(len(places_by['pharmacy']))}곳"),
+            ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
+            ("/life/cafe/", "청주 카페·빵집", f"{fmt(len(places_by['cafe']))}곳"),
+        ]
+        source = "카카오맵·청주시 누리집·국민건강보험공단·똑닥 공개 정보를 바탕으로 정리했습니다."
+        disclaimer = "진료시간·야간·주말 진료 여부는 바뀔 수 있으니 방문 전에 한의원으로 확인하세요."
+    else:
+        xs = [x for x in places_by["cafe"] if main_rel(x.get("sub", "")) in ("빵집", "베이커리")]
+        label = "빵집"
+        cat_param = "cafe"
+        kicker = "🥖 청주 빵집"
+        keywords = "청주 빵집, 청주 베이커리, 청주 빵집 추천, 청주 카페, 청주 일요일 빵집, 청주 디저트, 흥덕구 빵집, 청주픽"
+        night_src = [x for x in xs if x.get("always") or "심야" in (x.get("tags") or [])]
+        night_word = "심야·24시간 빵집"
+        wtag_word = "일요일 영업"
+        wtag_n = sum(1 for x in xs if opens_sunday(x))
+        q2 = "청주 일요일·심야 빵집은 몇 곳인가요?"
+        hours_phrase = "휴무는"
+        related = [
+            ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
+            ("/life/cafe/", "청주 카페·빵집", f"{fmt(len(places_by['cafe']))}곳 · 구별·평점 TOP 20"),
+            ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
+            ("/life/mart/", "청주 마트·시장", f"{fmt(len(places_by['mart']))}곳"),
+            ("/life/outing/", "청주 아이랑·나들이", f"{fmt(n_outing)}곳 · 청주 {len(outing_cj)}곳"),
+            ("/life/night-pharmacy/", "청주 심야·공휴일 약국", "24시간·야간·일요일"),
+        ]
+        source = "카카오맵·다음 지도·구글 지도 공개 정보와 청주픽 자체 수집 데이터를 바탕으로 정리했습니다."
+        disclaimer = "영업시간·휴무는 바뀔 수 있으니 방문 전에 전화나 지도 앱에서 확인하세요."
+
+    n = len(xs)
+    reg = region_counts(xs)
+    max_gk = max(REGION_KEYS, key=lambda k: reg[REGION_KEYS.index(k)])
+    dong_c = Counter(place_dong(x) for x in xs if place_dong(x)).most_common(10)
+    top = top_rated(xs, 20, 30)
+    top3 = ", ".join(f"{x['name']}(★ {float(x['rating']):.1f})" for x in top[:3]) if top else ""
+    reg_rows = [[f"<b>{REGION_KO[k]}</b>", f"{fmt(v)}곳", (f"{round(v / n * 100, 1)}%" if n else "—")] for k, v in zip(REGION_KEYS, reg)]
+    dong_rows = [[f"<b>{esc(k)}</b>", f"{fmt(v)}곳"] for k, v in dong_c]
+    top_rows = []
+    for i, x in enumerate(top, 1):
+        nm = f"<b>{esc(x['name'])}</b>"
+        if str(x.get("map", "")).startswith("http"):
+            nm = f'<a href="{esc(x["map"])}" target="_blank" rel="noopener noreferrer"><b>{esc(x["name"])}</b></a>'
+        top_rows.append([
+            f'<span class="sx-rank{" top" if i <= 3 else ""}">{i}</span>',
+            nm,
+            esc(REGION_KO.get(x.get("region"), "")),
+            f"★ {float(x['rating']):.1f} <span class=\"sx-muted\">({fmt(x.get('ratingCount') or 0)})</span>",
+            esc(x.get("addr", "")),
+            esc(x.get("phone") or "—"),
+        ])
+    late_rows = [[
+        f"<b>{esc(x['name'])}</b>",
+        esc(REGION_KO.get(x.get("region"), "")),
+        esc(x.get("phone") or "—"),
+        esc(hours_summary(x)),
+    ] for x in sorted(night_src, key=lambda y: (REGION_KEYS.index(y.get("region")) if y.get("region") in REGION_KEYS else 9, y.get("name", "")))]
+    sections = [
+        sec("by-region", f"{label} 구별 현황", table(["구", f"{label} 수", "비중"], reg_rows, num_cols=(1, 2))),
+        sec("by-dong", f"{label}{josa(label, '이', '가')} 많은 동네 TOP {len(dong_rows)}", table(["동네", "곳 수"], dong_rows, num_cols=(1,)),
+            note="장소의 세부 분류·태그에 적힌 동·읍면 기준입니다."),
+        sec("top", f"{label} 평점 TOP {len(top)}",
+            table(["순위", "이름", "구", "평점(리뷰)", "주소", "전화"], top_rows, num_cols=(3,)),
+            note="카카오맵 평점·리뷰 수 기준(리뷰 30개 이상)입니다."),
+    ]
+    if late_rows:
+        sections.append(sec("night", f"{night_word} {len(late_rows)}곳",
+            table(["이름", "구", "전화", "영업시간"], late_rows),
+            note=f"{wtag_word} {wtag_n}곳 · 영업시간은 카카오맵 등록 값을 기준으로 했으며, 방문 전에 전화로 확인하세요."))
+    tiles = [
+        (f"청주 {label}", f"{fmt(n)}곳", f"{updated} 기준"),
+        (REGION_KO[max_gk], f"{fmt(reg[REGION_KEYS.index(max_gk)])}곳", "구별 최다"),
+        (night_word, f"{len(night_src)}곳", f"{wtag_word} {wtag_n}곳"),
+        ("평점 상위", top[0]["name"] if top else "—", (f"★ {float(top[0]['rating']):.1f} ({fmt(top[0].get('ratingCount') or 0)})" if top else "")),
+    ]
+    parent_href = "/life/cafe/" if key == "bakery" else "/life/medical/"
+    parent_name = "청주 카페·빵집" if key == "bakery" else "청주 병원·의원"
+    intro = [
+        f"<p>청주픽에 등록된 {label}{josa(label, '은', '는')} 모두 <b>{fmt(n)}곳</b>입니다. 구별로는 흥덕구 {fmt(reg[2])}곳, 상당구 {fmt(reg[0])}곳, 서원구 {fmt(reg[1])}곳, 청원구 {fmt(reg[3])}곳이고, "
+        + (f"{esc(dong_c[0][0])}에 {fmt(dong_c[0][1])}곳으로 가장 많습니다. " if dong_c else "")
+        + f"{wtag_word} {fmt(wtag_n)}곳, {night_word} {fmt(len(night_src))}곳을 함께 표에 정리했습니다.</p>",
+        f"<p>평점 TOP {len(top)}은 카카오맵 평점과 리뷰 수를 함께 본 순서입니다. 영업시간·{hours_phrase} 바뀔 수 있으니 방문 전에 전화로 확인하세요. "
+        f"청주 전체 {parent_name[3:] if parent_name.startswith('청주 ') else parent_name} 정보는 <a href=\"{parent_href}\">{parent_name} 페이지</a>에 있습니다.</p>",
+    ]
+    faq = [
+        (f"청주 {label}{josa(label, '은', '는')} 몇 곳인가요?",
+         f"청주픽에 등록된 {label}{josa(label, '은', '는')} {fmt(n)}곳입니다. 흥덕구 {fmt(reg[2])}곳, 상당구 {fmt(reg[0])}곳, 서원구 {fmt(reg[1])}곳, 청원구 {fmt(reg[3])}곳입니다. "
+         + (f"{dong_c[0][0]} {dong_c[0][1]}곳으로 가장 많습니다." if dong_c else "")),
+        (q2,
+         f"{wtag_word} {fmt(wtag_n)}곳, {night_word} {fmt(len(night_src))}곳입니다. "
+         + ("상위: " + ", ".join(f"{x['name']}({REGION_KO.get(x.get('region'), '')})" for x in night_src[:5]) + ". " if night_src else "")
+         + "전체 목록은 아래 표에서 확인하고 방문 전에 전화로 확인하세요."),
+        (f"청주에서 평점이 높은 {label}{josa(label, '은', '는')}?",
+         (f"리뷰 30개 이상 기준으로 {top3} 순입니다. 영업시간·휴무는 바뀔 수 있으니 방문 전에 전화로 확인하세요." if top else "평점 데이터가 충분한 곳이 없습니다.")),
+    ]
+    il_items = [{
+        "name": f"{i}위 {x['name']}",
+        "url": x.get("map") if str(x.get("map", "")).startswith("http") else f"{SITE}/#/life?cat={cat_param}",
+        "description": clip(f"{label} · {REGION_KO.get(x.get('region'), '')} · ★ {x['rating']} ({fmt(x.get('ratingCount') or 0)}) · {x.get('addr', '')}", 140),
+    } for i, x in enumerate(top[:10], 1)]
+    return {
+        "path": f"life/{key}/", "url": SITE + f"/life/{key}/", "updated": updated,
+        "title": f"청주 {label} {fmt(n)}곳 총정리 ({wtag_word} {fmt(wtag_n)}곳·구별·평점 TOP 20) | 청주픽",
+        "desc": f"청주 {label} {fmt(n)}곳을 상당구 {fmt(reg[0])}·서원구 {fmt(reg[1])}·흥덕구 {fmt(reg[2])}·청원구 {fmt(reg[3])}로 정리했습니다. {wtag_word} {fmt(wtag_n)}곳, {night_word} {fmt(len(night_src))}곳, 카카오맵 평점 TOP 20과 동네별 분포까지.",
+        "ogdesc": f"청주 {label} {fmt(n)}곳 총정리. 흥덕구 {fmt(reg[2])}·상당구 {fmt(reg[0])}·서원구 {fmt(reg[1])}·청원구 {fmt(reg[3])}, {wtag_word} {fmt(wtag_n)}곳·{night_word} {fmt(len(night_src))}곳·평점 TOP 20.",
+        "keywords": keywords,
+        "kicker": kicker,
+        "h1": f"청주 {label} {fmt(n)}곳 총정리",
+        "lead": f"청주 {label} {fmt(n)}곳을 구별·동네별로 정리하고, {wtag_word} {fmt(wtag_n)}곳과 {night_word} {fmt(len(night_src))}곳, 카카오맵 평점 기준 TOP 20을 표로 모았습니다.",
+        "meta_line": f"{label} {fmt(n)}곳 · {wtag_word} {fmt(wtag_n)}곳 · {updated} 기준",
+        "cta_href": f"/#/life?cat={cat_param}", "cta_label": f"청주픽 메인에서 {label} 찾기 →",
+        "hd_meta": f"{label} {fmt(n)}곳 · {updated}",
+        "crumbs": [("청주픽", SITE + "/"), ("청주 생활정보", SITE + "/life/"), ("병원·의원" if key != "bakery" else "카페·빵집", SITE + ("/life/medical/" if key != "bakery" else "/life/cafe/")), (label, SITE + f"/life/{key}/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": f"청주 {label} 평점 상위", "items": il_items},
+        "related": related,
+        "source": source,
+        "disclaimer": disclaimer,
+        "priority": "0.8", "changefreq": "weekly",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
+# 29) /news/dev/ — 청주 개발 소식·계획
+# ══════════════════════════════════════════════════════════════
+def build_news_dev():
+    dev = sorted([n for n in news if n.get("dev")], key=lambda n: n.get("date", ""), reverse=True)
+    conf = [n for n in dev if n.get("dev") == "confirmed"]
+    plan = [n for n in dev if n.get("dev") == "planned"]
+
+    def gu_of(n):
+        meta = n.get("meta") or ""
+        hits = [gk for gk in REGION_KEYS if REGION_KO[gk] in meta]
+        return hits[0] if len(hits) == 1 else "multi"
+
+    gu_rows = []
+    for gk in REGION_KEYS:
+        ys = [n for n in dev if gu_of(n) == gk]
+        gu_rows.append([
+            f"<b>{REGION_KO[gk]}</b>", f"{len(ys)}건",
+            f"{sum(1 for n in ys if n.get('dev') == 'confirmed')}건",
+            f"{sum(1 for n in ys if n.get('dev') == 'planned')}건",
+        ])
+    multi = [n for n in dev if gu_of(n) == "multi"]
+    gu_rows.append([
+        "<b>청주 전역·복수 지역</b>", f"{len(multi)}건",
+        f"{sum(1 for n in multi if n.get('dev') == 'confirmed')}건",
+        f"{sum(1 for n in multi if n.get('dev') == 'planned')}건",
+    ])
+
+    def dev_table(xs):
+        rows = []
+        for n in xs:
+            link = n.get("link") if str(n.get("link", "")).startswith("http") else ""
+            title = esc(n.get("title", "").replace("[개발 확정] ", "").replace("[개발 예정] ", ""))
+            if link:
+                title = f'<a href="{esc(link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+            pill = '<span class="sx-pill open">확정</span>' if n.get("dev") == "confirmed" else '<span class="sx-pill warm">예정</span>'
+            rows.append([
+                f"<b>{esc(n.get('date', ''))}</b>", pill, title,
+                esc(n.get("meta", "") or "—"),
+            ])
+        return table(["날짜", "구분", "사업", "위치·기관"], rows)
+
+    latest = dev[0]["date"] if dev else news_doc["updated"]
+    latest_title = clip(dev[0]["title"].replace("[개발 확정] ", "").replace("[개발 예정] ", ""), 22) if dev else "—"
+    tiles = [
+        ("청주 개발 소식", f"{len(dev)}건", f"{news_doc['updated']} 기준"),
+        ("개발 확정", f"{len(conf)}건", "착공·준공·고시 확정"),
+        ("개발 예정", f"{len(plan)}건", "계획·용역·협의 단계"),
+        ("최신 소식", latest, latest_title),
+    ]
+    intro = [
+        f"<p>{ko_date(news_doc['updated'])} 기준으로 확인한 청주 개발 소식은 모두 <b>{len(dev)}건</b>입니다. 착공·준공·고시가 확정된 사업 {len(conf)}건과 계획·용역·협의 단계인 사업 {len(plan)}건으로 나눠 정리했습니다. "
+        f"청주공항 활주로, 오송 국가산단, 오창 테크노폴리스, 도시개발·재개발, 광역철도(CTX·JTX) 등이 포함됩니다.</p>",
+        f"<p>사업 내용은 청주시·충북도·국토교통부 보도자료와 고시를 확인해 정리했고, 카드에 원문 링크를 함께 넣었습니다. "
+        f"청약·분양 일정은 <a href=\"/news/cheongyak/\">청주 청약·분양 일정 페이지</a>, 청주 전체 소식은 <a href=\"/news/\">청주 소식·혜택 페이지</a>에 있습니다.</p>",
+    ]
+    sections = [
+        sec("confirmed", f"개발 확정 {len(conf)}건", dev_table(conf),
+            note=f"{ko_date(news_doc['updated'])} 기준 확인 · 사업 기간·규모는 원문 보도자료 기준"),
+        sec("planned", f"개발 예정·추진 {len(plan)}건", dev_table(plan),
+            note="계획·용역·협의 단계 사업이라 일정과 규모가 바뀔 수 있습니다."),
+        sec("by-gu", "지역별 개발 소식",
+            table(["지역", "전체", "확정", "예정"], gu_rows, num_cols=(1, 2, 3))),
+        sec("cards", f"청주 개발 소식 {len(dev)}건 상세",
+            '<div class="sx-cards">' + "".join(news_card(n) for n in dev) + "</div>",
+            note=f"{ko_date(news_doc['updated'])} 기준"),
+    ]
+    conf_titles = ", ".join(n.get("title", "").replace("[개발 확정] ", "").split(" — ")[0] for n in conf[:4])
+    plan_titles = ", ".join(n.get("title", "").replace("[개발 예정] ", "").split(" — ")[0] for n in plan[:4])
+    faq = [
+        ("청주에서 확정된 개발 사업은 무엇이 있나요?",
+         f"{conf_titles} 등 개발 확정 {len(conf)}건입니다. 자세한 일정과 규모는 표와 카드의 원문 링크에서 확인하세요."),
+        ("청주에서 추진 중인 개발 계획(예정)은 무엇이 있나요?",
+         f"{plan_titles} 등 개발 예정 {len(plan)}건입니다. 용역·협의 단계라 일정과 규모가 바뀔 수 있습니다."),
+        ("청주 개발 소식은 어디서 확인한 내용인가요?",
+         f"청주시·충북도·국토교통부 보도자료와 고시, 언론 보도를 {ko_date(news_doc['updated'])} 기준으로 확인한 내용만 담았습니다."),
+    ]
+    il_items = [{
+        "name": n.get("title", ""),
+        "url": n.get("link") if str(n.get("link", "")).startswith("http") else SITE + "/#/news",
+        "description": clip(f"{n.get('date', '')} · {'확정' if n.get('dev') == 'confirmed' else '예정'} · {n.get('meta', '')}", 140),
+    } for n in dev[:12]]
+    return {
+        "path": "news/dev/", "url": SITE + "/news/dev/", "updated": news_doc["updated"],
+        "title": f"청주 개발 소식 {len(dev)}건 총정리 (확정 {len(conf)}·예정 {len(plan)}) | 청주픽",
+        "desc": f"청주 개발 확정 {len(conf)}건과 개발 예정 {len(plan)}건을 정리했습니다. 청주공항 활주로, 오송 제3생명과학 국가산단, 오창 테크노폴리스·한국새빛가속기, 가경홍골2지구·사직1·3구역 재개발, CTX·JTX, 세종~오송 BRT 등 사업 위치와 일정을 확인하세요. {news_doc['updated']} 기준.",
+        "ogdesc": f"청주 개발 소식 {len(dev)}건(확정 {len(conf)}·예정 {len(plan)}). 청주공항·오송 산단·오창 테크노폴리스·재개발·광역철도 사업 정리.",
+        "keywords": "청주 개발, 청주 개발 소식, 청주 개발 확정, 청주 개발 계획, 청주 도시개발, 청주 재개발, 오송 국가산단, 오창 테크노폴리스, 청주공항 활주로, 청주 CTX, 청주 JTX, 청주픽",
+        "kicker": "🏗️ 청주 개발 소식",
+        "h1": f"청주 개발 소식 {len(dev)}건 총정리",
+        "lead": f"청주에서 확정됐거나 추진 중인 개발 사업 {len(dev)}건을 한곳에 모았습니다. 확정 {len(conf)}건·예정 {len(plan)}건의 위치, 일정, 규모를 표와 카드로 확인하세요.",
+        "meta_line": f"개발 소식 {len(dev)}건 · 확정 {len(conf)}·예정 {len(plan)} · {news_doc['updated']} 기준",
+        "cta_href": "/#/news", "cta_label": "청주픽 메인에서 청주 소식 보기 →",
+        "hd_meta": f"청주 개발 소식 {len(dev)}건 · {news_doc['updated']}",
+        "crumbs": [("청주픽", SITE + "/"), ("청주 소식·혜택", SITE + "/news/"), ("개발 소식", SITE + "/news/dev/")],
+        "tiles": tiles, "intro": intro, "sections": sections, "faq": faq,
+        "itemlist": {"name": "청주 개발 소식", "items": il_items, "desc": True},
+        "related": [
+            ("/news/", "청주 소식·혜택 전체", f"{n_news}건 · 개발·청약·행사"),
+            ("/news/cheongyak/", "청주 청약·분양 일정", f"{n_cy}건 · 2026.12~2027.05"),
+            ("/benefits/", "청주 할인·이벤트", f"{n_ben}건"),
+            ("/life/", "청주 생활정보", f"장소 {n_places:,}곳"),
+            ("/bus/", "청주 버스 첫차·막차", f"{n_bus}개 노선"),
+            ("/gas/", "청주 최저가 주유소·LPG", f"{gas_counts['total']}곳"),
+        ],
+        "source": "청주시·충북도·국토교통부 보도자료와 고시, 언론 보도로 확인했습니다.",
+        "disclaimer": "개발 계획은 용역·협의·고시 과정에서 일정과 규모가 바뀔 수 있으니 원문 공고를 확인하세요.",
+        "priority": "0.8", "changefreq": "weekly",
+    }
+
+
+# ══════════════════════════════════════════════════════════════
 # llms.txt — AI 검색·LLM 안내용 요약 (build_seo.py가 자동 생성)
 # ══════════════════════════════════════════════════════════════
 def build_llms(pages):
@@ -3036,6 +3762,37 @@ def build_llms(pages):
     for c in BEN_CAT_ORDER:
         n = len([b for b in ben_items if b.get("category") == c])
         out.append(f"- {BEN_CAT[c]}: {SITE}/benefits/{c}/ — {n}건")
+    out += [
+        "",
+        "## 유종별 주유소 최저가 페이지",
+        "",
+    ]
+    for prod in GAS_PROD_KEYS:
+        pxs = gas_by_prod[prod]
+        out.append(
+            f"- 청주 {GAS_LABEL[prod]} 최저가: {SITE}/gas/{prod}/ — {len(pxs)}곳 · 최저 {fmt(pxs[0]['prices'][prod])}원({pxs[0]['name']}, {pxs[0].get('gu', '')})"
+        )
+    out += [
+        "",
+        "## 동·생활권 생활정보 페이지",
+        "",
+    ]
+    for ak, aname, _agk in AREA_SPECS:
+        an = sum(1 for x in places if place_dong(x) == aname)
+        ag = len([x for x in gas_items if gas_station_dong(x) == aname])
+        out.append(f"- 청주 {aname}: {SITE}/life/{ak}/ — 장소 {fmt(an)}곳 · 주유소 {ag}곳 (맛집·카페·약국·주유소)")
+    out += [
+        "",
+        "## 분야별 생활정보 페이지",
+        "",
+        f"- 청주 치과: {SITE}/life/dental/ — {fmt(len([x for x in med if (x.get('sub') or '') == '치과']))}곳",
+        f"- 청주 한의원: {SITE}/life/hanuiwon/ — {fmt(len([x for x in med if (x.get('sub') or '') == '한의원']))}곳",
+        f"- 청주 빵집·베이커리: {SITE}/life/bakery/ — {fmt(len([x for x in places_by['cafe'] if main_rel(x.get('sub', '')) in ('빵집', '베이커리')]))}곳",
+        "",
+        "## 청주 개발 소식",
+        "",
+        f"- 청주 개발 소식·계획: {SITE}/news/dev/ — {len([n for n in news if n.get('dev')])}건 (확정 {len([n for n in news if n.get('dev') == 'confirmed'])}·예정 {len([n for n in news if n.get('dev') == 'planned'])})",
+    ]
     out += [
         "",
         "## 갱신 주기",
@@ -3264,6 +4021,10 @@ def main():
         *[build_life_gu(gk) for gk in REGION_KEYS],
         *[build_bus_group(g) for g in BUS_GROUP_ORDER],
         *[build_benefits_cat(c) for c in BEN_CAT_ORDER],
+        *[build_gas_prod(p) for p in GAS_PROD_KEYS],
+        *[build_area(spec) for spec in AREA_SPECS],
+        *[build_place_topic(k) for k in PLACE_TOPIC_KEYS],
+        build_news_dev(),
     ]
     # 경로 중복 방지
     paths = [p["path"] for p in pages]
