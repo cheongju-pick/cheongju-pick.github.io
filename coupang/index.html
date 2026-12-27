@@ -215,13 +215,16 @@
 <script>
 (function () {
   var PARTNER_URL = 'https://link.coupang.com/a/i2Ad2dkV3s';
-  var COUPANG_APP_SCHEME = 'coupang://home?src=1139000&spec=10799999&addtag=900&ctag=HOME&lptag=AF6915822&pageType=HOME&pageValue=HOME';
+  // 쿠팡이 매번 새로 발급하는 traceid·mcid·itime·wPcid·lptag=AF6915822가 담긴
+  // coupang:// 앱 딥링크를 중계해 주는 Cloudflare Worker (웹 자동 전환 없음)
+  var WORKER_URL = 'https://coupang.tongki-go.workers.dev/';
   var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   var isLaunch = document.documentElement.classList.contains('is-launch');
   var panelInstall = document.getElementById('panelInstall');
 
-  // 모바일에서는 순수 coupang:// 딥링크로 쿠팡 앱만 직행 호출하고, 데스크톱에서만 제휴 웹 링크로 엽니다.
-  var openHref = isMobile ? COUPANG_APP_SCHEME : PARTNER_URL;
+  // 모바일에서는 Worker를 거쳐 추적값이 붙은 coupang:// 딥링크로 앱 직행,
+  // 데스크톱에서만 제휴 웹 링크로 엽니다.
+  var openHref = isMobile ? WORKER_URL : PARTNER_URL;
   var launchBtn = document.getElementById('launchBtn');
   var openDirectBtn = document.getElementById('openDirectBtn');
   if (launchBtn) launchBtn.setAttribute('href', openHref);
@@ -230,7 +233,7 @@
   function handleAppOpen(e) {
     if (!isMobile) return;
     e.preventDefault();
-    window.location.href = COUPANG_APP_SCHEME;
+    window.location.href = WORKER_URL;
   }
   if (launchBtn) launchBtn.addEventListener('click', handleAppOpen);
   if (openDirectBtn) openDirectBtn.addEventListener('click', handleAppOpen);
