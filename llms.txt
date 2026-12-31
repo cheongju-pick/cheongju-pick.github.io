@@ -11,9 +11,9 @@
 - 주유소·LPG 충전소: 243곳 (주유소 212·LPG 31) — 휘발유 210곳·경유 212곳·고급휘발유 45곳·LPG 40곳, 2026년 12월 31일 03:23 오피넷 공시 기준 휘발유 최저 1,755원(거북이주유소, 청원구)
 - 전기차 충전소: 1,681곳 (충전기 9,268기 · 급속 1,071기·완속 8,189기, 급속 충전소 441곳) · 수소충전소: 8곳
 - 버스: 119개 노선 — 급행·공항 4·광역(세종·대전) 14·간선 50·지선·읍면 28·순환 22·콜버스 1
-- 할인·이벤트: 77건 — 청주전용 7·배달앱 10·프랜차이즈 32·편의점 22·통신사 4·올리브영 2
+- 할인·이벤트: 73건 — 청주전용 7·배달앱 10·프랜차이즈 28·편의점 24·통신사 4·올리브영 0
 - 축제·행사: 133건 (2026년 12월 ~ 2027년 2월)
-- 청주 소식·혜택: 67건 (청약·분양 12건)
+- 청주 소식·혜택: 68건 (청약·분양 12건)
 - 오늘의 쿠팡 특가: 75건 (쿠팡 파트너스 링크 포함, 대가성 문구 표시)
 
 ## 핵심 섹션 URL
@@ -32,9 +32,9 @@
 - 청주 아이랑·나들이: https://cheongju-pick.github.io/life/outing/ — 509곳 (청주 23곳)
 - 청주 생활·행정: https://cheongju-pick.github.io/life/admin/ — 123곳
 - 청주 버스 첫차·막차: https://cheongju-pick.github.io/bus/ — 119개 노선
-- 청주 할인·이벤트: https://cheongju-pick.github.io/benefits/ — 77건
+- 청주 할인·이벤트: https://cheongju-pick.github.io/benefits/ — 73건
 - 전국 축제·행사: https://cheongju-pick.github.io/festivals/ — 133건 (2026년 12월 ~ 2027년 2월)
-- 청주 소식·혜택: https://cheongju-pick.github.io/news/ — 67건 (개발·청약·전시·공연·행사·혜택·생활)
+- 청주 소식·혜택: https://cheongju-pick.github.io/news/ — 68건 (개발·청약·전시·공연·행사·혜택·생활)
 - 청주 청약·분양 일정: https://cheongju-pick.github.io/news/cheongyak/ — 12건
 - 오늘의 쿠팡 특가: https://cheongju-pick.github.io/deals/ — 75건
 
@@ -70,10 +70,10 @@
 
 - 청주전용: https://cheongju-pick.github.io/benefits/cheongju/ — 7건
 - 배달앱: https://cheongju-pick.github.io/benefits/delivery/ — 10건
-- 프랜차이즈: https://cheongju-pick.github.io/benefits/franchise/ — 32건
+- 프랜차이즈: https://cheongju-pick.github.io/benefits/franchise/ — 28건
 - 통신사: https://cheongju-pick.github.io/benefits/telecom/ — 4건
-- 올리브영: https://cheongju-pick.github.io/benefits/oliveyoung/ — 2건
-- 편의점: https://cheongju-pick.github.io/benefits/cvs/ — 22건
+- 올리브영: https://cheongju-pick.github.io/benefits/oliveyoung/ — 0건
+- 편의점: https://cheongju-pick.github.io/benefits/cvs/ — 24건
 
 ## 유종별 주유소 최저가 페이지
 
@@ -100,7 +100,7 @@
 
 ## 청주 개발 소식
 
-- 청주 개발 소식·계획: https://cheongju-pick.github.io/news/dev/ — 23건 (확정 14·예정 9)
+- 청주 개발 소식·계획: https://cheongju-pick.github.io/news/dev/ — 24건 (확정 14·예정 10)
 
 ## 갱신 주기
 
