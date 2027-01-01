@@ -6,13 +6,13 @@
 
 ## 공식 데이터 범위 (2027-01-01 기준)
 
-- 생활정보 장소: 9,834곳 — 식당·맛집 6,839, 카페·빵집 630, 술집·야식 498, 병의원 1,198, 약국 438, 마트·시장 108, 생활·행정 123
+- 생활정보 장소: 9,835곳 — 식당·맛집 6,839, 카페·빵집 630, 술집·야식 498, 병의원 1,198, 약국 438, 마트·시장 109, 생활·행정 123
 - 아이랑·나들이: 509곳 (청주 23곳)
 - 주유소·LPG 충전소: 242곳 (주유소 211·LPG 31) — 휘발유 209곳·경유 211곳·고급휘발유 45곳·LPG 40곳, 2027년 1월 1일 03:23 오피넷 공시 기준 휘발유 최저 1,739원(SK에너지(주) 황금주유소, 청원구)
 - 전기차 충전소: 1,681곳 (충전기 9,268기 · 급속 1,071기·완속 8,189기, 급속 충전소 441곳) · 수소충전소: 8곳
 - 버스: 119개 노선 — 급행·공항 4·광역(세종·대전) 14·간선 50·지선·읍면 28·순환 22·콜버스 1
 - 할인·이벤트: 73건 — 청주전용 7·배달앱 10·프랜차이즈 28·편의점 24·통신사 4·올리브영 0
-- 축제·행사: 133건 (2026년 12월 ~ 2027년 2월)
+- 축제·행사: 69건 (2027년 1월 ~ 2027년 2월)
 - 청주 소식·혜택: 68건 (청약·분양 12건)
 - 오늘의 쿠팡 특가: 75건 (쿠팡 파트너스 링크 포함, 대가성 문구 표시)
 
@@ -22,18 +22,18 @@
 - 청주 최저가 주유소·LPG: https://cheongju-pick.github.io/gas/ — 242곳, 휘발유 1,739원~
 - 청주 전기차 충전소: https://cheongju-pick.github.io/gas/ev/ — 1,681곳·충전기 9,268기
 - 청주 수소충전소: https://cheongju-pick.github.io/gas/h2/ — 8곳
-- 청주 생활정보 허브: https://cheongju-pick.github.io/life/ — 장소 9,834곳
+- 청주 생활정보 허브: https://cheongju-pick.github.io/life/ — 장소 9,835곳
 - 청주 맛집: https://cheongju-pick.github.io/life/food/ — 6,839곳
 - 청주 카페·빵집: https://cheongju-pick.github.io/life/cafe/ — 630곳
 - 청주 술집·야식: https://cheongju-pick.github.io/life/bar/ — 498곳
 - 청주 병원·의원: https://cheongju-pick.github.io/life/medical/ — 1,198곳, 응급실 9곳
 - 청주 약국: https://cheongju-pick.github.io/life/pharmacy/ — 438곳, 24시간 2곳
-- 청주 마트·시장: https://cheongju-pick.github.io/life/mart/ — 108곳
+- 청주 마트·시장: https://cheongju-pick.github.io/life/mart/ — 109곳
 - 청주 아이랑·나들이: https://cheongju-pick.github.io/life/outing/ — 509곳 (청주 23곳)
 - 청주 생활·행정: https://cheongju-pick.github.io/life/admin/ — 123곳
 - 청주 버스 첫차·막차: https://cheongju-pick.github.io/bus/ — 119개 노선
 - 청주 할인·이벤트: https://cheongju-pick.github.io/benefits/ — 73건
-- 전국 축제·행사: https://cheongju-pick.github.io/festivals/ — 133건 (2026년 12월 ~ 2027년 2월)
+- 전국 축제·행사: https://cheongju-pick.github.io/festivals/ — 69건 (2027년 1월 ~ 2027년 2월)
 - 청주 소식·혜택: https://cheongju-pick.github.io/news/ — 68건 (개발·청약·전시·공연·행사·혜택·생활)
 - 청주 청약·분양 일정: https://cheongju-pick.github.io/news/cheongyak/ — 12건
 - 오늘의 쿠팡 특가: https://cheongju-pick.github.io/deals/ — 75건
@@ -55,7 +55,7 @@
 - 상당구: https://cheongju-pick.github.io/life/sangdang/ — 장소 2,254곳 (맛집·카페·병원·약국·마트·주유소 최저가)
 - 서원구: https://cheongju-pick.github.io/life/seowon/ — 장소 2,006곳 (맛집·카페·병원·약국·마트·주유소 최저가)
 - 흥덕구: https://cheongju-pick.github.io/life/heungdeok/ — 장소 3,349곳 (맛집·카페·병원·약국·마트·주유소 최저가)
-- 청원구: https://cheongju-pick.github.io/life/cheongwon/ — 장소 2,225곳 (맛집·카페·병원·약국·마트·주유소 최저가)
+- 청원구: https://cheongju-pick.github.io/life/cheongwon/ — 장소 2,226곳 (맛집·카페·병원·약국·마트·주유소 최저가)
 
 ## 버스 노선 종류별 페이지
 
@@ -88,7 +88,7 @@
 - 청주 오송읍: https://cheongju-pick.github.io/life/osong/ — 장소 437곳 · 주유소 5곳 (맛집·카페·약국·주유소)
 - 청주 복대동: https://cheongju-pick.github.io/life/bokdae/ — 장소 797곳 · 주유소 4곳 (맛집·카페·약국·주유소)
 - 청주 가경동: https://cheongju-pick.github.io/life/gagyeong/ — 장소 591곳 · 주유소 2곳 (맛집·카페·약국·주유소)
-- 청주 율량동: https://cheongju-pick.github.io/life/yullyang/ — 장소 479곳 · 주유소 2곳 (맛집·카페·약국·주유소)
+- 청주 율량동: https://cheongju-pick.github.io/life/yullyang/ — 장소 480곳 · 주유소 2곳 (맛집·카페·약국·주유소)
 - 청주 봉명동: https://cheongju-pick.github.io/life/bongmyeong/ — 장소 452곳 · 주유소 4곳 (맛집·카페·약국·주유소)
 - 청주 산남동: https://cheongju-pick.github.io/life/sannam/ — 장소 244곳 · 주유소 0곳 (맛집·카페·약국·주유소)
 

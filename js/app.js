@@ -755,7 +755,7 @@
     <section class="section" style="margin-top:14px" aria-labelledby="festTitle">
       <div class="section-head">
         <div class="titles"><span class="eyebrow">FESTIVAL · 전국</span><h2 id="festTitle">🎉 전국 축제·행사</h2>
-        <span class="sub">${esc(DATA.festivals.range || '2026년 12월 ~ 2027년 2월')} · ${all.length}건 · ${esc(DATA.festivals.updatedLabel || '')} 확인</span></div>
+        <span class="sub">${esc(DATA.festivals.range || '2027년 1월 ~ 2027년 2월')} · ${all.length}건 · ${esc(DATA.festivals.updatedLabel || '')} 확인</span></div>
       </div>
 
       <div class="fest-sum">
@@ -1361,7 +1361,7 @@
 
     <section class="section" aria-labelledby="festHomeTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">FESTIVAL · 전국</span><h2 id="festHomeTitle">🎉 이달의 전국 축제</h2><span class="sub">지금 진행 중 ${festOngoing}곳 · 12월~2월 ${DATA.festivals.items.length}건</span></div>
+        <div class="titles"><span class="eyebrow">FESTIVAL · 전국</span><h2 id="festHomeTitle">🎉 이달의 전국 축제</h2><span class="sub">지금 진행 중 ${festOngoing}곳 · ${esc(DATA.festivals.range || '2027년 1월 ~ 2027년 2월')} ${DATA.festivals.items.length}건</span></div>
         <a class="more" href="#/festivals">전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       </div>
       <div class="fest-mini-grid">${festPicks.map(festMini).join('')}</div>

@@ -1108,7 +1108,7 @@ def build_bus():
             ("/life/", "청주 생활정보", f"장소 {n_places:,}곳"),
             ("/benefits/", "청주 할인·이벤트", f"{n_ben}건"),
             ("/news/", "청주 소식·혜택", f"{n_news}건 · 개발·청약·행사"),
-            ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2026.12~2027.02"),
+            ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2027.01~2027.02"),
         ],
         "source": "국토교통부 대중교통정보(TAGO) 기반 공개 노선 데이터와 청주시 공개 정보를 바탕으로 정리했습니다.",
         "disclaimer": "첫차·막차와 배차 간격은 노선 개편·교통 상황에 따라 달라질 수 있으니 실시간 도착 정보를 함께 확인하세요.",
@@ -1209,7 +1209,7 @@ def build_benefits():
         "related": [
             ("/deals/", "오늘의 쿠팡 특가", f"{n_deals}건 · 최대 70% 할인"),
             ("/life/", "청주 생활정보", f"장소 {n_places:,}곳"),
-            ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2026.12~2027.02"),
+            ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2027.01~2027.02"),
             ("/news/", "청주 소식·혜택", f"{n_news}건"),
             ("/gas/", "청주 최저가 주유소", f"{gas_counts['total']}곳 · 휘발유 1,757원~"),
         ],
@@ -1257,8 +1257,8 @@ def build_festivals():
          ", ".join(f.get("name", "") for f in chungbuk) + f" 등 충북 지역 {len(chungbuk)}건입니다."),
         ("무료로 즐길 수 있는 축제는 몇 건인가요?",
          f"입장료에 무료가 포함된 축제는 {free}건입니다. 일부 체험만 유료인 축제도 있으니 방문 전 공식 안내를 확인하세요."),
-        ("12월 크리스마스 축제는 몇 건인가요?",
-         f"크리스마스 종류 축제가 {kinds.get('크리스마스', 0)}건, 빛 축제가 {kinds.get('빛', 0)}건입니다. 12월 말~1월 초 일정은 표의 기간을 확인하세요."),
+        ("빛·눈·해맞이 축제는 몇 건인가요?",
+         f"빛 축제가 {kinds.get('빛', 0)}건, 눈·얼음 축제가 {kinds.get('눈·얼음', 0)}건, 해맞이 행사가 {kinds.get('해맞이', 0)}건입니다. 일정은 표의 기간을 확인하세요."),
         ("축제 데이터 기준일은 언제인가요?",
          f"{ko_date(fest_doc['updated'])} 확인 기준이며, {fest_doc.get('range', '')} 범위의 축제를 담았습니다. 일정은 주최 측 사정으로 바뀔 수 있습니다."),
     ]
@@ -1271,27 +1271,27 @@ def build_festivals():
         })
     return {
         "path": "festivals/", "url": SITE + "/festivals/", "updated": fest_doc["updated"],
-        "title": f"전국 축제·행사 {n_fest}건 총정리 ({fest_doc.get('range', '2026년 12월~2027년 2월')}) | 청주픽",
-        "desc": f"{fest_doc.get('range', '2026년 12월~2027년 2월')} 전국 축제·행사 {n_fest}건을 지역·기간·입장료별로 정리했습니다. 크리스마스 {kinds.get('크리스마스', 0)}건, 빛 축제 {kinds.get('빛', 0)}건, 해맞이 {kinds.get('해맞이', 0)}건, 눈·얼음 {kinds.get('눈·얼음', 0)}건. 청주·충북 {len(chungbuk)}건과 무료 축제 {free}건도 함께 확인하세요.",
-        "ogdesc": f"{fest_doc.get('range', '2026년 12월~2027년 2월')} 전국 축제·행사 {n_fest}건. 크리스마스 {kinds.get('크리스마스', 0)}·빛 {kinds.get('빛', 0)}·해맞이 {kinds.get('해맞이', 0)}·눈·얼음 {kinds.get('눈·얼음', 0)}건, 청주·충북 {len(chungbuk)}건, 무료 {free}건.",
-        "keywords": "전국 축제, 12월 축제, 2027 해맞이, 크리스마스 축제, 빛 축제, 눈축제, 청주 축제, 충북 축제, 제천 겨울왕국, 청주픽",
-        "kicker": "🎉 2026년 12월 ~ 2027년 2월",
+        "title": f"전국 축제·행사 {n_fest}건 총정리 ({fest_doc.get('range', '2027년 1월 ~ 2027년 2월')}) | 청주픽",
+        "desc": f"{fest_doc.get('range', '2027년 1월 ~ 2027년 2월')} 전국 축제·행사 {n_fest}건을 지역·기간·입장료별로 정리했습니다. 크리스마스 {kinds.get('크리스마스', 0)}건, 빛 축제 {kinds.get('빛', 0)}건, 해맞이 {kinds.get('해맞이', 0)}건, 눈·얼음 {kinds.get('눈·얼음', 0)}건. 청주·충북 {len(chungbuk)}건과 무료 축제 {free}건도 함께 확인하세요.",
+        "ogdesc": f"{fest_doc.get('range', '2027년 1월 ~ 2027년 2월')} 전국 축제·행사 {n_fest}건. 크리스마스 {kinds.get('크리스마스', 0)}·빛 {kinds.get('빛', 0)}·해맞이 {kinds.get('해맞이', 0)}·눈·얼음 {kinds.get('눈·얼음', 0)}건, 청주·충북 {len(chungbuk)}건, 무료 {free}건.",
+        "keywords": "전국 축제, 2027년 1월 축제, 2월 축제, 겨울 축제, 해맞이, 빛 축제, 눈축제, 청주 축제, 충북 축제, 청주 눈썰매장, 청주픽",
+        "kicker": f"🎉 {fest_doc.get('range', '2027년 1월 ~ 2027년 2월')}",
         "h1": f"전국 축제·행사 {n_fest}건 총정리",
-        "lead": f"{fest_doc.get('range', '2026년 12월~2027년 2월')}에 열리는 전국 축제·행사를 지역과 종류, 기간, 입장료 기준으로 정리했습니다. 청주·충북 축제 {len(chungbuk)}건과 무료로 즐길 수 있는 축제도 표로 모았습니다.",
+        "lead": f"{fest_doc.get('range', '2027년 1월 ~ 2027년 2월')}에 열리는 전국 축제·행사를 지역과 종류, 기간, 입장료 기준으로 정리했습니다. 청주·충북 축제 {len(chungbuk)}건과 무료로 즐길 수 있는 축제도 표로 모았습니다.",
         "meta_line": f"축제·행사 {n_fest}건 · {fest_doc.get('range', '')} · {fest_doc['updated']} 기준",
         "cta_href": "/#/festivals", "cta_label": "청주픽 메인에서 축제 지도 보기 →",
         "hd_meta": f"축제·행사 {n_fest}건 · {fest_doc.get('range', '')}",
         "crumbs": [("청주픽", SITE + "/"), ("축제·행사", SITE + "/festivals/")],
         "tiles": [
-            ("축제·행사", f"{n_fest}건", "2026.12~2027.02"),
-            ("크리스마스", f"{kinds.get('크리스마스', 0)}건", "12월 시즌"),
+            ("축제·행사", f"{n_fest}건", "2027.01~2027.02"),
+            ("눈·얼음", f"{kinds.get('눈·얼음', 0)}건", "겨울 시즌"),
             ("해맞이", f"{kinds.get('해맞이', 0)}건", "2027년 1월"),
             ("충북·청주", f"{len(chungbuk)}건", "충북 지역"),
         ],
         "intro": [
             f"<p>{ko_date(fest_doc['updated'])} 기준으로 확인한 {fest_doc.get('range', '')} 전국 축제·행사는 모두 <b>{n_fest}건</b>입니다. "
             f"크리스마스 {kinds.get('크리스마스', 0)}건, 빛 축제 {kinds.get('빛', 0)}건, 해맞이 {kinds.get('해맞이', 0)}건, 문화 {kinds.get('문화', 0)}건, 가족 {kinds.get('가족', 0)}건, 눈·얼음 {kinds.get('눈·얼음', 0)}건, 먹거리 {kinds.get('먹거리', 0)}건, 전통 {kinds.get('전통', 0)}건입니다.</p>",
-            f"<p>충북 지역 축제는 {len(chungbuk)}건으로, 청주 도서관·시장·음악회 행사와 제천 겨울왕국 페스티벌, 영동곶감축제 등이 포함됩니다. "
+            f"<p>충북 지역 축제·행사는 {len(chungbuk)}건으로, {esc(', '.join(x.get('name', '') for x in chungbuk[:4]))} 등이 포함됩니다. "
             f"입장료에 무료가 포함된 축제는 {free}건입니다. 일정과 장소는 주최 측 공지에 따라 바뀔 수 있으니 방문 전 공식 안내를 확인하세요. "
             f"청주 지역 소식은 <a href=\"/news/\">청주 소식·혜택</a> 페이지와 함께 보면 좋습니다.</p>",
         ],
@@ -1419,7 +1419,7 @@ def build_news():
             ("/news/dev/", "청주 개발 소식", f"{len(dev)}건 · 확정 {len(dev_conf)}·예정 {len(dev_plan)}"),
             ("/news/cheongyak/", "청주 청약·분양 일정", f"{n_cy}건 · 2026.12~2027.05"),
             ("/benefits/", "청주 할인·이벤트", f"{n_ben}건"),
-            ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2026.12~2027.02"),
+            ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2027.01~2027.02"),
             ("/life/", "청주 생활정보", f"장소 {n_places:,}곳"),
             ("/deals/", "오늘의 쿠팡 특가", f"{n_deals}건"),
         ],
@@ -2206,7 +2206,7 @@ def build_outing():
         "itemlist": {"name": "청주 아이랑 가볼만한곳", "items": il_items, "desc": True},
         "related": [
             ("/life/", "청주 생활정보 전체", f"장소 {n_places:,}곳"),
-            ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2026.12~2027.02"),
+            ("/festivals/", "전국 축제·행사", f"{n_fest}건 · 2027.01~2027.02"),
             ("/life/food/", "청주 맛집", f"{fmt(len(places_by['food']))}곳"),
             ("/life/cafe/", "청주 카페·빵집", f"{fmt(len(places_by['cafe']))}곳"),
             ("/bus/", "청주 버스 첫차·막차", f"{n_bus}개 노선"),
@@ -3875,7 +3875,7 @@ HOME_SECTIONS = [
     ("청주 병원·의원", "/life/medical/", lambda s: f"{fmt(s['med'])}곳 · 응급실 9곳"),
     ("청주 버스 첫차·막차", "/bus/", lambda s: f"{s['bus']}개 노선"),
     ("청주 할인·이벤트", "/benefits/", lambda s: f"{s['ben']}건 · 청주페이·배달앱·편의점"),
-    ("전국 축제·행사", "/festivals/", lambda s: f"{s['fest']}건 · 2026.12~2027.02"),
+    ("전국 축제·행사", "/festivals/", lambda s: f"{s['fest']}건 · 2027.01~2027.02"),
     ("청주 소식·혜택", "/news/", lambda s: f"{s['news']}건 · 개발·청약·행사"),
     ("청주 청약·분양 일정", "/news/cheongyak/", lambda s: f"{s['cy']}건 · 2026.12~2027.05"),
     ("오늘의 쿠팡 특가", "/deals/", lambda s: f"{s['deals']}건 · 최대 70% 할인"),
